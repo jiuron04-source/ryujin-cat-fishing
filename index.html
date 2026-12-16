@@ -1,5 +1,12 @@
 <!DOCTYPE html><html lang="ja"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#0b1830">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="猫の釣り日和">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="assets/icon-192.png">
 <title>竜神の海と猫の釣り日和</title>
 <link href="https://fonts.googleapis.com/css2?family=DotGothic16&display=swap" rel="stylesheet">
 <style>
@@ -47,7 +54,7 @@ body.in-dungeon #hud{display:none}body.in-dungeon #questTracker{top:8px;bottom:a
 /* タイトル文字は元のシンプルな表示に戻す。演出の主役は背景の昇り龍 */
 #title{z-index:2}
 #title h1{font-style:normal;font-weight:400}
-#title video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+#title video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}@media(orientation:portrait){#title{background:linear-gradient(#9fd3ec 0%,#cfeaf5 12%,#2e7fa8 34%,#1c5d84 100%)}#title video{object-fit:contain!important;object-position:center 16%}}
 
 #title button{position:relative;z-index:1;width:210px;padding:11px;border:0;border-radius:3px;background:#ff7aa8;color:#fff;font-size:18px;font-family:inherit;box-shadow:0 4px 0 #b8406a;transition:transform .06s,box-shadow .06s}
 #title button:active{transform:translateY(3px);box-shadow:0 1px 0 #b8406a;filter:brightness(1.12)}
@@ -267,10 +274,12 @@ document.querySelectorAll('[data-k]').forEach(el=>{const k=el.dataset.k;el.addEv
 /* スマホのピンチ・ダブルタップ拡大防止（連打しても拡大しないように） */
 document.addEventListener('gesturestart',e=>e.preventDefault());
 document.addEventListener('gesturechange',e=>e.preventDefault());
-document.addEventListener('touchstart',e=>{if(e.touches.length>1)e.preventDefault()},{passive:false});
-document.addEventListener('touchmove',e=>{if(e.touches.length>1)e.preventDefault()},{passive:false});
+const _zoomed=()=>window.visualViewport&&window.visualViewport.scale>1.01;
+document.addEventListener('touchstart',e=>{if(e.touches.length>1&&!_zoomed())e.preventDefault()},{passive:false});
+document.addEventListener('touchmove',e=>{if(e.touches.length>1&&!_zoomed())e.preventDefault()},{passive:false});
+document.addEventListener('dblclick',e=>e.preventDefault());
 let _lastTE=0;const _zoomSafeSel='#menu,#monsterDexView,#statusView,#inventoryView,#fishDetailView';
-document.addEventListener('touchend',e=>{const n=Date.now();const inMenu=e.target&&e.target.closest&&e.target.closest(_zoomSafeSel);if(n-_lastTE<350&&!inMenu)e.preventDefault();_lastTE=n},{passive:false});
+document.addEventListener('touchend',e=>{const n=Date.now();if(n-_lastTE<350&&!_zoomed())e.preventDefault();_lastTE=n},{passive:false});
 let _tapPulse=0;
 cv.addEventListener('pointerdown',()=>{_tapPulse++});
 const _stkEl=$('stk');if(_stkEl)_stkEl.addEventListener('pointerdown',()=>{_tapPulse++});
@@ -4196,6 +4205,7 @@ function dungeonUpdateFirstPerson(dt){
  if(P.a){const q=dungeonForwardPoint(16),near=(arr,range)=>arr.find(v=>Math.hypot(v.x-q.x,v.y-q.y)<range);
   const loot=near(dungeon.items.filter(v=>!v.taken),19);if(loot){dungeonLoot(loot);return}
   const chest=near(dungeon.chests.filter(c=>!c.opened),20);if(chest){openDungeonChest(chest);return}
+  if(dungeon.peddler&&(Math.hypot(q.x-dungeon.peddler.x,q.y-dungeon.peddler.y)<34||Math.hypot(dungeon.x-dungeon.peddler.x,dungeon.y-dungeon.peddler.y)<36)){peddlerMenu();return}
   if(Math.hypot(q.x-dungeon.stair.x,q.y-dungeon.stair.y)<23){dungeonStairChoice();return}
   const puddle=near(dungeon.puddles,22);if(puddle||dungeon.isFishingArea){dungeonPuddleFish();return}
   const target=dungeon.enemies.find(e=>{const dx=e.x-dungeon.x,dy=e.y-dungeon.y,d=Math.hypot(dx,dy),dot=(dx*Math.cos(dungeon.dir)+dy*Math.sin(dungeon.dir))/Math.max(1,d);return dot>0&&d<34});
@@ -6725,7 +6735,7 @@ function drawDayNight(cx,cy){
  const du=Math.max(0,1-Math.abs(sunH)/.45);
  const dk=[10,14,40],dy_=[255,110,30];
  const c=[0,1,2].map(i=>Math.round(dk[i]+(dy_[i]-dk[i])*du));
- const a=.03+Math.pow(1-k,1.6)*.80;
+ const a=.03+Math.pow(1-k,1.6)*.64;
  if(a<.02)return;
  if(!dnCv)dnCv=document.createElement('canvas');
  if(dnCv.width!==VW||dnCv.height!==VH){dnCv.width=VW;dnCv.height=VH}
@@ -6920,4 +6930,4 @@ function begin(ld,slotIndex=0){ac();bgmInit();activeSaveSlot=slotIndex;S=newS();
 $('b1').onclick=()=>{pon();begin(false)};$('b2').onclick=()=>{if(hasSave()){pon();slotMenu('load')}else{bp(180,.12);$('b2').textContent='セーブなし'}};
 S=newS();rs();let lt=performance.now();function loop(n){const dt=Math.min(.05,(n-lt)/1000);lt=n;try{update(dt);P={};draw();if(document.body.classList.contains('in-dungeon')!==(mode==='dungeon'))document.body.classList.toggle('in-dungeon',mode==='dungeon');bgmTick();uiBackBtnTick();weatherTick(dt);achTick(dt);storyTick(dt)}catch(e){if(!window.__loopErrAt||performance.now()-window.__loopErrAt>3000){window.__loopErrAt=performance.now();try{let eb=document.getElementById('errbox');if(!eb){eb=document.createElement('div');eb.id='errbox';eb.style.cssText='position:fixed;top:0;left:0;z-index:99999;background:#c00;color:#fff;font-size:13px;padding:4px 8px;max-width:96vw';document.body.appendChild(eb)}eb.textContent='エラー: '+(e&&e.message?e.message:e)}catch(_){}}}requestAnimationFrame(loop)}
 (document.fonts&&document.fonts.load?document.fonts.load('12px DotGothic16'):Promise.resolve()).catch(()=>{}).then(()=>requestAnimationFrame(loop));
-</script><script>(function(){var t=document.getElementById('title');if(!t)return;var v=t.querySelector('video');function ready(){t.classList.add('ready')}if(v){v.addEventListener('canplay',ready);v.addEventListener('playing',ready);if(v.readyState>=3)ready()}setTimeout(ready,4000);})();</script></body></html>
+</script><script>(function(){var t=document.getElementById('title');if(!t)return;var v=t.querySelector('video');function ready(){t.classList.add('ready')}if(v){v.addEventListener('canplay',ready);v.addEventListener('playing',ready);if(v.readyState>=3)ready()}setTimeout(ready,4000);})();</script><script>if('serviceWorker' in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('sw.js').catch(()=>{});</script></body></html>
