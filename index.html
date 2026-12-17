@@ -670,7 +670,7 @@ function fishExpGain(f,len,isNew,isRecord){
 }
 function gainFishingExp(f,len,isNew,isRecord){
  ensureFishingLevel(false);
- const before=S.fishLv,secretBonus=(typeof fs!=='undefined'&&fs&&fs.poachArea>=101&&fs.poachArea<=106)?1.3:1,gain=Math.round(fishExpGain(f,len,isNew,isRecord)*(hasCurio('ryurin')?1.2:1)*secretBonus);
+ const before=S.fishLv,secretBonus=(typeof fs!=='undefined'&&fs&&fs.poachArea>=101&&fs.poachArea<=106)?1.3:1,gain=Math.round(fishExpGain(f,len,isNew,isRecord)*(hasCurio('ryurin')?1.2:1)*secretBonus*(1+(S.dragonBless||0)*.04));
  S.fishExp+=gain;syncFishingUnlocks();
  const after=S.fishLv;
  return {gain,before,after,levelUp:after>before,
@@ -1217,6 +1217,11 @@ const NP=[
  {x:40,y:40,k:'dragon',name:'巨龍の番人',talk:['この川の 奥底に 古代の超巨龍が 眠っておるニャ。'],p:['#3a3f4a','#191c22','#cfd6e4','#d8344a']},
  {x:15320,y:6360,k:'dexsage',name:'図鑑の賢者',talk:['よくぞ ここまで たどり着いたニャ。'],p:['#e8dcc0','#6a5a3a','#fff','#c9a85c']},
  {x:2944,y:4352,k:'guide',name:'みなみの案内人',talk:['南の大陸へ ようこそ！ 物語の目標なら わたしに聞いてね。'],p:['#a8d8a8','#3a6a3a','#fff','#e0ad48']},
+ {x:392,y:336,k:'vferry',name:'船頭のゴン太',talk:['船頭「どこへ行く？ 運賃を払えば舟で送るよ」'],p:['#7fb3d5','#1a3a5a','#fff','#f4d03f']},
+ {x:9430,y:1560,k:'vferry',name:'船頭のゴン太',talk:['船頭「帰りも任せな」'],p:['#7fb3d5','#1a3a5a','#fff','#f4d03f']},
+ {x:2860,y:330,k:'vferry',name:'船頭のゴン太',talk:['船頭「雪道は舟が楽だよ」'],p:['#7fb3d5','#1a3a5a','#fff','#f4d03f']},
+ {x:2940,y:4470,k:'vferry',name:'船頭のゴン太',talk:['船頭「砂漠の向こうまで送るよ」'],p:['#7fb3d5','#1a3a5a','#fff','#f4d03f']},
+ {x:4500,y:880,k:'vferry',name:'船頭のゴン太',talk:['船頭「社への行き帰りは任せな」'],p:['#7fb3d5','#1a3a5a','#fff','#f4d03f']},
  {x:9464,y:1456,k:'ferry',name:'港の船頭',talk:['沖の深海まで 舟を出すよ。'],p:['#7fb3d5','#1a3a5a','#fff','#f4d03f']},
  {x:368,y:258,k:'merchant',name:'行商人',talk:['旅の行商人だよ。品揃えは 日替わりさ。'],p:['#e8a87c','#7a3a1a','#fff','#85cdca']},
  {x:352,y:320,k:'npc',name:'村の子猫ミー',talk:['あのね、きのう カエルを つかまえたんだよ！','…にげられたけどね。','ミケおにいちゃん、つぎは おおきな さかな 見せてね！'],p:['#f7c8d8','#a85a7a','#fff','#ffd93d']},
@@ -1420,7 +1425,7 @@ function spinBatch(b,maxCount){
  step()
 }
 function judge(){openMenu('🏆 釣り大会 (参加費100G)',[['さんかする',()=>{if(S.tour)say('もう さんかしてるにゃ！');else if(S.gold<100)say('Gが たりないにゃ…');else{S.gold-=100;S.tour={t:120,s:0};$('tm').style.display='';say(['120びょうで つった さかなの ながさ ごうけいで しょうぶにゃ！','1いで1500G！ スタート！'])}}],['ルール',()=>say('解放済みの釣り場なら どこでも OK。エサも つかうから じゅんびしてにゃ。釣り経験値も入るよ。')],['やめる']])}
-function tourEnd(){const t=S.tour;S.tour=null;$('tm').style.display='none';const rv=[0,0,0].map(()=>100+Math.random()*380|0),rk=1+rv.filter(v=>v>t.s).length,pr=[1500,600,250,0][rk-1];S.gold+=pr;jg(rk<4?[784,988,1175,1568]:[300,250]);say(['しゅうりょう！ ミケの きろく '+t.s+'cm','ライバル: '+rv.join(' / ')+'cm',rk+'いだにゃ！'+(pr?pr+'G ゲット！':'ざんねん…')])}
+function tourEnd(){const t=S.tour;S.tour=null;const _season=t.season;if(t.speed){$('tm').style.display='none';const best=S.speedBest||0;if(t.s>best){S.speedBest=t.s;S.gold+=3000;say('⏱ 記録更新！ '+t.s+'匹！ 賞金3,000G')}else say('⏱ '+t.s+'匹だった（最高記録'+best+'匹）');return}$('tm').style.display='none';const rv=[0,0,0].map(()=>100+Math.random()*380|0),rk=1+rv.filter(v=>v>t.s).length,pr=[1500,600,250,0][rk-1];S.gold+=pr;jg(rk<4?[784,988,1175,1568]:[300,250]);say(['しゅうりょう！ ミケの きろく '+t.s+'cm','ライバル: '+rv.join(' / ')+'cm',rk+'いだにゃ！'+(pr?pr+'G ゲット！':'ざんねん…')]);if(_season&&rk===1){S.tourWins=(S.tourWins||0)+1;S.tourTitle=_season+'の釣り王';S.gold+=20000;say('🏆 '+_season+'の釣り大会 優勝！ 称号「'+S.tourTitle+'」と賞金20,000G！')}}
 const FISH_DETAIL={
  '遺跡メダカ':'古代遺跡の石の隙間に群れる小魚。石粉を食べ、光が当たると銀色に輝く。','石紋ナマズ':'背中に石のような模様を持つ大型魚。暗い水底でひげを使って餌を探す。','水晶ウナギ':'水晶洞窟の割れ目に潜む透明感のあるウナギ。体内に青い光を宿す。','結晶クラゲ':'水晶の粒をまとったクラゲ。刺激を受けると淡い光を放つ。','溶岩ウナギ':'熱い地底水路を泳ぐ赤黒い魚。高温に強く、体表に熱をため込む。','氷晶イトウ':'氷結神殿の凍った湖に住む希少魚。冷気を帯びた大きな鱗が特徴。','深淵リュウグウノツカイ':'深海世界の底を漂う巨大魚。長い背びれが暗闇で青白く光る。','竜神の幼魚':'竜神の深層でごく稀に見つかる伝説の幼魚。成長すると海流を操ると伝わる。'
 };
@@ -1514,9 +1519,10 @@ function townMenu(t){
  if(t.art==='cottage'){cottageMenu(t);return}
  const rows=[];
  const back=()=>townMenu(t);
- if(t.art==='port')rows.push(['⛵ 船大工ゴロー（船のイベント・乗り物屋）',()=>boatEvent(back)],['⚔ 武器屋',()=>weaponShopMenu(back)],['🎣 漁業組合（本部）',()=>gyokyoMenu(back)]);
+ rows.push(['📋 依頼掲示板',()=>requestBoardMenu(t.name,back)],['👂 巨大魚の噂を聞く',()=>rumorMenu(back)],['🎆 祭り',()=>festivalMenu(t.name,back)]);
+ if(t.art==='port')rows.push(['⛵ 船大工ゴロー（船のイベント・乗り物屋）',()=>boatEvent(back)],['⚔ 武器屋',()=>weaponShopMenu(back)],['🎣 漁業組合（本部）',()=>gyokyoMenu(back)],['🔨 朝の競り市',()=>auctionMenu(back)]);
  if(t.art==='snow')rows.push(['🛏️ 宿屋で休む（'+innPrice()+'G）',()=>innRest(back)],['🛡 防具屋',()=>armorShopMenu(back)],['おまもり',()=>charm(back)]);
- if(t.art==='bazaar')rows.push(['迷宮用品を買う',()=>dungeonSupplyShop(back)],['✨ とんでもアイテム',()=>curioMenu(back)],['🐟 魚を売る',()=>sell(back)]);
+ if(t.art==='bazaar')rows.push(['迷宮用品を買う',()=>dungeonSupplyShop(back)],['✨ とんでもアイテム',()=>curioMenu(back)],['🐟 魚を売る',()=>sell(back)],['📦 密輸品を売る（所持'+(S.smuggle||0)+'個・1個25,000G）',()=>{if((S.smuggle||0)>0){const n=S.smuggle;S.smuggle=0;S.gold+=n*25000;say('📦 密輸品'+n+'個を '+(n*25000).toLocaleString()+'G で売った！',back)}else say('密輸品を持っていない。海賊船を倒すと手に入るよ。',back)}]);
  if(t.art==='shrine')rows.push(['🛏️ 社で休む（全回復・'+innPrice()+'G）',()=>innRest(back)],['🍶 旅の酒場',()=>tavernMenu(back)],['おまもり',()=>charm(back)]);
  rows.push([t.npc+'と話す',()=>say([t.npc+'「'+t.name+'へようこそ。'+t.desc+'だよ」','「ファストトラベルはこの街の石碑からも使えるよ」'],()=>townMenu(t))]);
  rows.push(['🗿 ファストトラベル',fastTravelMenu]);
@@ -1578,7 +1584,7 @@ function peddlerMenu(){
 }
 function fastTravelMenu(){
  ensureTravel();
- const rows=TRAVEL_POINTS.filter(p=>S.travelUnlocked.includes(p[0])).map(([name,x,y])=>[name,()=>{
+ const ALIAS={'東大陸の港':'港町ミャオポート（ゴロー）','風車高原':'雪国宿ユキノヤ','南の大陸の村':'砂漠バザール'};const rows=TRAVEL_POINTS.filter(p=>S.travelUnlocked.includes(p[0])).map(([name,x,y])=>[ALIAS[name]||name,()=>{
   // 目的地の地形を調べ、障害物の上に出ないよう近くの安全な足場へ着地
   let tx=x,ty=y,found=false;
   for(let r=0;r<=12&&!found;r++)for(let dy=-r;dy<=r&&!found;dy++)for(let dx=-r;dx<=r&&!found;dx++){
@@ -1635,7 +1641,7 @@ function menuColorSettings(){
  fields.forEach(([label,key])=>{const row=document.createElement('label');row.className='color-row';const name=document.createElement('span');name.textContent=label;const input=document.createElement('input');input.type='color';input.value=current[key];input.setAttribute('aria-label',label);input.addEventListener('input',()=>{current[key]=input.value;applyMenuColors(current)});row.append(name,input);panel.appendChild(row)});
  const note=document.createElement('div');note.className='color-note';note.textContent='色を選ぶとすぐ反映され、自動で保存されるにゃ。次回起動時もこの色になるよ。';panel.appendChild(note);$('menu').appendChild(panel);
 }
-function mainMenu(){ensureRPG();openMenu('メニュー',[['📜 クエスト詳細',activeQuestDetails],['ステータス',playerStatusMenu],['なかまたち',partyMenu],['まほう',dungeonMagicMenu],['✨ とくぎを使う',fieldSkillMenu],['もちもの',inventoryWindow],['🎒 回復アイテム',fieldItemMenu],['生物図鑑',fishDexMenu],['モンスター図鑑',monsterDexMenu],['🏆 実績',achMenu],['エサ：'+BAITS[S.sel][0],baitSelectMenu],['竿・仕掛け・釣り方',()=>tackleGearMenu(mainMenu)],['🎣 釣りレベル Lv'+(S.fishLv||1),()=>fishingLevelMenu(mainMenu)],['釣り方式：'+fishingModeName(),fishingModeMenu],['🚩 ファストトラベル',fastTravelMenu],['⛵ '+(S.boat?'船をおりる':'船に乗る'),boatMenu],['🛵 '+(S.riding?'乗り物から降りる':'乗り物に乗る'),rideToggle],['🛩 '+(S.flying?'着陸する':'飛空艇で飛ぶ'),airshipToggle],['🏃 移動速度：×'+(S.speedMult||1),()=>{cycleSpeed();say('移動速度を ×'+S.speedMult+' にしたにゃ！',mainMenu)}],['ちず',openMap],['おしえて',sensei],['もじサイズ',uiSize],['🎨 メニュー色を変更',menuColorSettings],['🎵 BGM ON/OFF',bgmToggle],['📜 クレジット',()=>say('🎵 BGMクレジット\n戦闘：Prairie ／ ボス戦：EpicBattle_Deity\n宿・お店：Pastorale\nby PeriTune（https://peritune.com）\nフィールド・釣り・ダンジョン：ケイスケ作曲',mainMenu)],['🔦 明かり',fieldLightMenu],['⚔ フィールド戦闘：'+fieldStyleName(),fieldStyleToggle],['セーブ',save],['ロード',()=>slotMenu('load')],['とじる']])}
+function mainMenu(){ensureRPG();openMenu('メニュー',[['📜 クエスト詳細',activeQuestDetails],['ステータス',playerStatusMenu],['なかまたち',partyMenu],['まほう',dungeonMagicMenu],['✨ とくぎを使う',fieldSkillMenu],['もちもの',inventoryWindow],['🎒 回復アイテム',fieldItemMenu],['生物図鑑',fishDexMenu],['モンスター図鑑',monsterDexMenu],['🏆 実績',achMenu],['エサ：'+BAITS[S.sel][0],baitSelectMenu],['竿・仕掛け・釣り方',()=>tackleGearMenu(mainMenu)],['🎣 釣りレベル Lv'+(S.fishLv||1),()=>fishingLevelMenu(mainMenu)],['釣り方式：'+fishingModeName(),fishingModeMenu],['🚩 ファストトラベル',fastTravelMenu],['🌟 暮らしと冒険',()=>lifeHubMenu(mainMenu)],['📖 物語と発見',()=>storyHubMenu(mainMenu)],['🗺 宝の地図',()=>treasureMapMenu(mainMenu)],['🎁 仲間に魚をプレゼント',()=>companionGiftMenu(mainMenu)],['⚔ ボスラッシュ',()=>bossRushMenu(mainMenu)],['🕳 深淵ダンジョン',()=>abyssMenu(mainMenu)],['⛵ '+(S.boat?'船をおりる':'船に乗る'),boatMenu],['🛵 '+(S.riding?'乗り物から降りる':'乗り物に乗る'),rideToggle],['🛩 '+(S.flying?'着陸する':'飛空艇で飛ぶ'),airshipToggle],['🏃 移動速度：×'+(S.speedMult||1),()=>{cycleSpeed();say('移動速度を ×'+S.speedMult+' にしたにゃ！',mainMenu)}],['ちず',openMap],['おしえて',sensei],['もじサイズ',uiSize],['🎨 メニュー色を変更',menuColorSettings],['🎵 BGM ON/OFF',bgmToggle],['📜 クレジット',()=>say('🎵 BGMクレジット\n戦闘：Prairie ／ ボス戦：EpicBattle_Deity\n宿・お店：Pastorale\nby PeriTune（https://peritune.com）\nフィールド・釣り・ダンジョン：ケイスケ作曲',mainMenu)],['🔦 明かり',fieldLightMenu],['⚔ フィールド戦闘：'+fieldStyleName(),fieldStyleToggle],['セーブ',save],['ロード',()=>slotMenu('load')],['とじる']])}
 const TALK=['川と 湖と 海には「ぬし」が おるぞ。','夜になると 月の池に ふしぎな さかなが あらわれるそうじゃ。','ファイトは さかなが ひく ほうと ぎゃくに たおすんじゃ。ひく さかなは つかれるぞい。'];
 
 const NPC_QUESTS={
@@ -1879,7 +1885,7 @@ function pick(a,bm){
  ensureFishingLevel(false);const fishingArea=(forceArea!=null?forceArea:((S.boat&&a===2&&fishAreaUnlocked(9))?9:a));
  const zone=forceArea!=null?null:fishingZone(),zid=zone&&fishAreaUnlocked(zone.id)?zone.id:-1;
  const ids=FISH.map((f,i)=>i).filter(i=>{const f=FISH[i],fl=f[7]|0;return (f[1]===fishingArea||f[1]===zid)&&!(fishingArea===9&&!S.boat&&forceArea==null)&&!(fl&4&&timeBand()!=='asa')&&!(fl&2&&timeBand()!=='yoru'&&!hasCurio('moon'))&&!(fl&8&&S.weather!=='rain')&&!((fl&240)&&!(fl&seasonBit()))&&!(fl&1&&S.rod<(f[0]==='竜神'?3:a===3?2:1))&&!(f[0]==='古代の超巨龍'&&S.fishLv<22)&&!(f[0]==='竜神'&&S.fishLv<20)});if(!ids.length)return 0;
- const bait=BAITS[S.sel]?.[0]||'ミミズ',rod=RODS[S.rod]||RODS[0];const weights=ids.map(i=>{const f=FISH[i];let w=f[5]*fishStyleAffinity(f,bait)*(1+(bm-1)*f[6]/6);if(S.aleBuff>0&&((f[7]&1)||f[3]>=90))w*=2.2;if((f[6]||1)>rod[2])w*=Math.max(.12,rod[2]/f[6]);if(f[5]<=3||f[6]>=8)w*=(1+Math.min(.55,(S.fishLv-1)*.02))*lineDef().rare*(hasCurio('compass')?1.25:1);if(f[3]>=100)w*=1+Math.min(.45,(S.fishLv-1)*.016);if(f[7]&1)w*=(1+Math.min(.35,Math.max(0,S.fishLv-20)*.035))*(hasCurio('nekomata')?1.6:1);if((f[7]&2)&&timeBand()!=='yoru')w*=.25;if(forceArea==null&&(f[5]<=3||f[6]>=8||(f[7]&1)))w*=(1+poachDanger(zid>=0?zid:fishingArea)*.01)*((zid>=0?zid:fishingArea)===gyokyoClosedArea()?1.5:1);return Math.max(.001,w)});
+ const bait=BAITS[S.sel]?.[0]||'ミミズ',rod=RODS[S.rod]||RODS[0];const weights=ids.map(i=>{const f=FISH[i];let w=f[5]*fishStyleAffinity(f,bait)*(1+(bm-1)*f[6]/6);if(S.observe&&S.observe[f[0]]>=3)w*=1.5;if(S.aleBuff>0&&((f[7]&1)||f[3]>=90))w*=2.2;if((f[6]||1)>rod[2])w*=Math.max(.12,rod[2]/f[6]);if(f[5]<=3||f[6]>=8)w*=((S.fishermanBlessDay===gameDayNum()||S.rumorDay===gameDayNum()||S.migrationDay===gameDayNum()||S.stormDay===gameDayNum()||S.luckDay===gameDayNum())?1.6:1)*(1+Math.min(.55,(S.fishLv-1)*.02))*lineDef().rare*(hasCurio('compass')?1.25:1);if(f[3]>=100)w*=1+Math.min(.45,(S.fishLv-1)*.016);if(f[7]&1)w*=(1+Math.min(.35,Math.max(0,S.fishLv-20)*.035))*(hasCurio('nekomata')?1.6:1);if((f[7]&2)&&timeBand()!=='yoru')w*=.25;if(forceArea==null&&(f[5]<=3||f[6]>=8||(f[7]&1)))w*=(1+poachDanger(zid>=0?zid:fishingArea)*.01)*((zid>=0?zid:fishingArea)===gyokyoClosedArea()?1.5:1);return Math.max(.001,w)});
  let r=Math.random()*weights.reduce((x,y)=>x+y,0);for(let k=0;k<ids.length;k++){r-=weights[k];if(r<=0)return ids[k]}return ids[ids.length-1]
 }
 function waterAhead(){const dx=DX[pl.d],dy=DY[pl.d];for(let d=6;d<30;d+=3){const t=wat(pl.x+dx*d,pl.y-4+dy*d);if(t>=0)return{a:t,dx,dy,d}}return null}
@@ -1896,11 +1902,591 @@ function guideNpcTalk(){const q=storyQuest();
  else if(c.type==='clear')hint='案内人「迷宮99階の ボスが 目標だよ。武器と お守りを 整えてから 挑んでね」';
  else if(c.type==='ura')hint='案内人「裏ダンジョン『深淵』の 最深部が 目標。クリア後の さらなる 試練だよ」';
  say(['みなみの案内人「いまの 物語の目標は これだよ」','📖 「'+q.title+'」'+q.target,hint,'みなみの案内人「時間帯や 天気で 出る魚が 変わることも あるから、図鑑の 出現条件も 見てみてね」'])}
+
+function ferryDiscount(){return Math.min(.5,(S.ferryFriend||0)*.02)}
+/* ===== 追加コンテンツ：大会/競り/噂/宝/旗/依頼/好物/祭り/ボスラッシュ/深淵 ===== */
+function seasonTournamentMenu(back){
+ const fee=1000*(1+(S.fishLv||1));
+ openMenu('🏆 '+seasonOf()+'の釣り大会（参加費 '+fee.toLocaleString()+'G・3分間）',[
+  ['参加する（合計の長さで勝負）',()=>{
+   if(S.tour){say('もう参加してるにゃ！',()=>seasonTournamentMenu(back));return}
+   if(S.gold<fee){say('参加費が足りないにゃ…',()=>seasonTournamentMenu(back));return}
+   S.gold-=fee;S.tour={t:180,s:0,season:seasonOf()};$('tm').style.display='';
+   say(['🏆 '+seasonOf()+'の釣り大会スタート！','3分間で釣った魚の合計の長さで勝負。ライバルは強敵だよ！']);
+  }],
+  ['🏅 優勝記録：'+(S.tourWins||0)+'回'+(S.tourTitle?'（称号：'+S.tourTitle+'）':''),()=>seasonTournamentMenu(back)],
+  ['もどる',back],
+ ]);
+}
+function auctionMenu(back){
+ const hour=(tod*24)%24;
+ if(!(hour>=6&&hour<11)){say('競り市は朝6〜11時だよ。朝に来てね',back);return}
+ if(!S.inv.length&&!(S.smuggle>0)){say('競りに出す魚も密輸品も無いよ',back);return}
+ const rows=S.inv.slice(0,12).map((f,i)=>{const base=price(f);return ['🐟 '+f.name+' '+f.len+'cm（基準 '+base.toLocaleString()+'G）',()=>{
+   const mul=.8+Math.random()*1.4+(f.len>100?.6:0);const got=Math.round(base*mul);
+   S.inv.splice(i,1);S.gold+=got;
+   say(['🔨 競り開始…「'+base.toLocaleString()+'Gから！」','🔨 落札！ '+got.toLocaleString()+'G（'+mul.toFixed(1)+'倍）'],()=>auctionMenu(back));
+ }]});
+ if(S.smuggle>0)rows.push(['📦 密輸品×'+S.smuggle+'を競りに出す',()=>{
+  const got=Math.round(S.smuggle*25000*(.7+Math.random()*1.1));S.smuggle=0;S.gold+=got;
+  say('🔨 密輸品が '+got.toLocaleString()+'G で落札された！',()=>auctionMenu(back));
+ }]);
+ rows.push(['もどる',back]);
+ openMenu('🔨 朝の競り市（値段は運次第）',rows);
+}
+function rumorMenu(back){
+ const rumors=[
+  ['水晶湖','夜','水晶湖の主は夜にだけ姿を見せるらしい'],
+  ['南の海','雨','南の海の巨大魚は雨の日に浅瀬へ来るらしい'],
+  ['竜骨海岸','夕方','竜骨海岸の主は夕方の潮で動くらしい'],
+ ];
+ const r=rumors[gameDayNum()%rumors.length];
+ S.rumorDay=gameDayNum();S.rumorArea=r[0];
+ say(['👂 噂を聞いた…','「'+r[2]+'」','今日その場所で釣ると、主に出会えるかも（レア魚率アップ）'],back);
+}
+function treasureMapMenu(back){
+ if(!S.treasureMap){say('宝の地図を持っていない。海賊船を倒すと手に入ることがあるよ',back);return}
+ const spots=[[4880,1780,'忘れられた島'],[7000,2900,'最南端の灯台'],[11800,700,'最東端の岬']];
+ const spot=spots[(S.treasureSeed||0)%spots.length];
+ const d=Math.round(Math.hypot(pl.x-spot[0],pl.y-spot[1]));
+ openMenu('🗺 宝の地図：'+spot[2]+'の近く（あと約'+d+'m）',[
+  ['⛏ ここを掘る',()=>{
+   if(d>160){say('まだ宝の場所じゃないみたい…地図の場所に近づいて掘ってね',()=>treasureMapMenu(back));return}
+   S.treasureMap=false;
+   if(Math.random()<.35){const lost=Math.min(S.gold,3000+Math.round(Math.random()*7000));S.gold-=lost;say(['💀 罠だ！ 宝箱はニセモノだった…','逃げる途中で '+lost.toLocaleString()+'G 落としてしまった'],back);return}
+   const gold=20000+Math.round(Math.random()*60000);S.gold+=gold;
+   say(['🎉 宝箱を掘り当てた！','💰 '+gold.toLocaleString()+'G を手に入れた！'],back);
+  }],
+  ['もどる',back],
+ ]);
+}
+function shipFlagMenu(back){
+ const flags=[['🏴 海賊旗（海賊が寄ってくる）','pirate',30000],['🎣 漁師旗（漁師と仲良し）','fisherman',30000],['🐱 猫旗（普通）','cat',10000]];
+ openMenu('🚩 船の旗（現在：'+(S.shipFlag||'なし')+'）',flags.map(([label,key,cost])=>[label+' '+cost.toLocaleString()+'G',()=>{
+  if(S.gold<cost){say('お金が足りないね',()=>shipFlagMenu(back));return}
+  S.gold-=cost;S.shipFlag=key;say('🚩 旗を替えた！',()=>shipFlagMenu(back));
+ }]).concat([['もどる',back]]));
+}
+function requestBoardMenu(town,back){
+ S.requests=S.requests||{};S.townRep=S.townRep||{};
+ const day=gameDayNum();
+ if(!S.requests[town]||S.requests[town].day!==day){
+  const kinds=['fish','fish','deliver'];
+  S.requests[town]={day,kind:kinds[Math.floor(Math.random()*kinds.length)],need:3+Math.floor(Math.random()*4),done:false};
+ }
+ const q=S.requests[town];
+ const rep=S.townRep[town]||0;
+ openMenu('📋 '+town+'の依頼掲示板（評判 Lv'+rep+'）',[
+  [q.done?'✅ 今日の依頼は完了済み':'依頼：'+(q.kind==='deliver'?'配達用に':'')+'魚を'+q.need+'匹届ける（報酬 '+(q.need*800).toLocaleString()+'G＋評判。評判が上がるとゴン太の運賃が安くなる）',()=>{
+   if(q.done){say('また明日来てね',()=>requestBoardMenu(town,back));return}
+   if(S.inv.length<q.need){say('魚が足りないよ（所持'+S.inv.length+'匹）',()=>requestBoardMenu(town,back));return}
+   S.inv.splice(0,q.need);q.done=true;S.townRep[town]=rep+1;S.gold+=q.need*800;
+   say(['✅ 依頼完了！ '+(q.need*800).toLocaleString()+'G もらった','町の評判が上がった（Lv'+S.townRep[town]+'）'],()=>requestBoardMenu(town,back));
+  }],
+  ['もどる',back],
+ ]);
+}
+function companionGiftMenu(back){
+ ensureRPG();
+ const members=(S.party||[]).filter(m=>m!==S.rpg);
+ if(!members.length){say('仲間がいないよ。酒場で仲間を増やそう',back);return}
+ if(!S.inv.length){say('プレゼントする魚が無いよ',back);return}
+ openMenu('🎁 誰に魚をプレゼントする？',members.map(m=>{
+  const fav=m.favFish||(m.favFish=['アジ','サバ','タイ','マグロ','サケ','ブリ'][Math.floor(Math.random()*6)]);
+  return [(m.name||'仲間')+'（好物：'+fav+'・絆 '+(m.bond||0)+'）',()=>{
+   const i=S.inv.findIndex(f=>f.name.includes(fav));
+   if(i>=0){const f=S.inv.splice(i,1)[0];m.bond=(m.bond||0)+3;
+    say(['🎁 '+f.name+'をプレゼントした！','「好物だ！ありがとう！」絆+3（合計'+m.bond+'）'+(m.bond>=10?'　✨ 絆スキル解放！攻撃力アップ':'')],()=>companionGiftMenu(back));
+   }else{const f=S.inv.splice(0,1)[0];m.bond=(m.bond||0)+1;
+    say(['🎁 '+f.name+'をプレゼントした','「ありがとう」絆+1（好物は'+fav+'だよ）'],()=>companionGiftMenu(back));}
+  }];
+ }).concat([['もどる',back]]));
+}
+function festivalMenu(town,back){
+ ensureDate();const isFest=(S.date.d===1||S.date.d===15);
+ if(!isFest){say('祭りは毎月1日と15日だよ。今日は屋台の準備中',back);return}
+ openMenu('🎆 '+town+'の祭り！',[
+  ['🍡 屋台で食べる（500G・HP全回復）',()=>{if(S.gold>=500){S.gold-=500;healPartyFull();say('🍡 美味しい！ みんなHPが全回復した',()=>festivalMenu(town,back))}else say('お金が足りないよ',()=>festivalMenu(town,back))}],
+  ['🎯 射的（300G・当たれば賞品）',()=>{if(S.gold<300){say('お金が足りないよ',()=>festivalMenu(town,back));return}S.gold-=300;
+   if(Math.random()<.4){const gold=1000+Math.round(Math.random()*3000);S.gold+=gold;say('🎯 当たり！ 賞品 '+gold.toLocaleString()+'G',()=>festivalMenu(town,back))}
+   else say('🎯 外れた…',()=>festivalMenu(town,back))}],
+  ['もどる',back],
+ ]);
+}
+function bossRushMenu(back){
+ openMenu('⚔ ボスラッシュ（ボス再戦 勝利 '+(S.rematchWins||0)+'回）',[
+  ['挑戦する（ボス再戦・闘技場へ）',()=>bossRematchMenu()],
+  ['もどる',back],
+ ]);
+}
+function abyssMenu(back){
+ openMenu('🕳 深淵ダンジョン（最深記録 '+(S.abyssBest?'裏'+S.abyssBest+'階':'なし')+'）',[
+  ['深淵へ潜る（裏ダンジョン101階〜）',()=>startDungeon(6,101)],
+  ['もどる',back],
+ ]);
+}
+
+/* ===== 暮らしと冒険：観察/マイスポット/予報/日常/家/料理/渡り/発展/本拠地/写真/ミニゲーム/二周目 ===== */
+function healPartyFull(){ensureRPG();S.hp=100;S.rpg.hp=S.rpg.max;S.rpg.mp=S.rpg.maxMp||20;(S.party||[]).forEach(a=>{a.hp=a.max;a.sp=a.maxSp||14})}
+function lifeHubMenu(back){
+ openMenu('🌟 暮らしと冒険',[
+  ['🔭 魚の生態観察',()=>observeMenu(()=>lifeHubMenu(back))],
+  ['📍 マイスポット（放流して育てる）',()=>mySpotMenu(()=>lifeHubMenu(back))],
+  ['🌦 天気予報を聞く',()=>forecastMenu(()=>lifeHubMenu(back))],
+  ['🐱 仲間の日常',()=>companionDailyMenu(()=>lifeHubMenu(back))],
+  ['🏠 猫の家',()=>catHouseMenu(()=>lifeHubMenu(back))],
+  ['🍳 魚を料理する',()=>cookingMenu(()=>lifeHubMenu(back))],
+  ['🐋 季節の渡りを追う',()=>migrationMenu(()=>lifeHubMenu(back))],
+  ['🏘 町に投資する',()=>townInvestMenu(()=>lifeHubMenu(back))],
+  ['🏝 無人島へ行く（宝箱と釣り場）',()=>{const g2=1500+Math.floor(Math.random()*4000);S.gold+=g2;S.rareDay=gameDayNum();toast('🏝 無人島で宝箱 '+g2.toLocaleString()+'G！ 今日はレア魚が出やすい')}],
+  ['🌙 海賊の隠れ家に潜入（夜のみ）',()=>pirateHideoutMenu()],
+  ['🏴‍☠️ 海賊団の本拠地',()=>pirateBaseMenu(()=>lifeHubMenu(back))],
+  ['📷 写真アルバム',()=>photoMenu(()=>lifeHubMenu(back))],
+  ['🎮 ミニゲーム',()=>miniGameMenu(()=>lifeHubMenu(back))],
+  ['🔁 二周目（強くてニューゲーム）',()=>newGamePlusMenu(()=>lifeHubMenu(back))],
+  ['もどる',back],
+ ]);
+}
+function observeMenu(back){
+ S.observe=S.observe||{};
+ const caught=Object.keys(S.dex||{}).filter(k=>(S.dex[k]||0)>0);
+ if(!caught.length){say('まだ魚を釣っていない。まず釣って図鑑を埋めよう',back);return}
+ const name=caught[Math.floor(Math.random()*caught.length)];
+ S.observe[name]=(S.observe[name]||0)+1;
+ const lv=S.observe[name];
+ say(['🔭 '+name+'の生態を観察した（観察Lv'+lv+'）',
+  lv>=3?'生態が分かってきた！ この魚が釣りやすくなった':'水面の動きや群れの様子をメモした'],back);
+}
+function mySpotMenu(back){
+ if(!S.mySpot){
+  openMenu('📍 マイスポット',[
+   ['今いる場所をマイスポットに登録',()=>{S.mySpot={x:pl.x,y:pl.y};S.released=[];say('📍 ここをマイスポットに登録した！ 魚を放流して育てよう',back)}],
+   ['もどる',back],
+  ]);return;
+ }
+ const d=Math.round(Math.hypot(pl.x-S.mySpot.x,pl.y-S.mySpot.y));
+ const grown=(S.released||[]).filter(f=>gameDayNum()-f.day>=3);
+ openMenu('📍 マイスポット（あと約'+d+'m・放流中 '+(S.released||[]).length+'匹）',[
+  ['🐟 魚を放流する',()=>{
+   if(d>160){say('マイスポットの近く（約160m以内）で放流してね。今は約'+d+'m離れてるよ',back);return}
+   const idx=S.inv.findIndex(f=>!f.grown);
+   if(idx<0){say(S.inv.length?'育てた魚はもう一度放流できないよ。普通の魚を持ってきてね':'放流する魚が無いよ',back);return}
+   const f=S.inv.splice(idx,1)[0];S.released=S.released||[];S.released.push({name:f.name,len:f.len,day:gameDayNum()});
+   say('🐟 '+f.name+'を放流した。3日後に大きくなって戻ってくるよ',back);
+  }],
+  ['🎣 育った魚を受け取る（'+grown.length+'匹）',()=>{
+   if(!grown.length){say('まだ育っていないよ。3日待ってね',back);return}
+   if(d>160){say('マイスポットの近く（約160m以内）で受け取ってね。今は約'+d+'m離れてるよ',back);return}
+   grown.forEach(f=>{const sp=FISH.find(x=>x[0]===f.name);const cap=sp?sp[3]:Math.round(f.len*1.8);S.inv.push({name:f.name,len:Math.min(cap,Math.round(f.len*1.8)),grown:true});S.released.splice(S.released.indexOf(f),1)});
+   say('🎉 大きくなった魚が戻ってきた！（サイズ1.8倍・その魚の最大サイズまで）',back);
+  }],
+  ['もどる',back],
+ ]);
+}
+function forecastMenu(back){
+ const w=['☀️ 晴れ','🌧 雨','⛈ 嵐の前','🌤 曇り'][gameDayNum()%4];
+ say(['🌦 明日の天気予報：'+w,
+  w.includes('嵐')?'嵐の前は大物が釣れるけど、海は危ないよ':w.includes('雨')?'雨の日は珍しい魚が出やすいよ':'釣り日和だね'],back);
+ if(w.includes('嵐'))S.stormDay=gameDayNum()+1;
+}
+function companionDailyMenu(back){
+ ensureRPG();
+ const members=(S.party||[]).filter(m=>m!==S.rpg);
+ if(!members.length){say('仲間がいないよ',back);return}
+ const m=members[Math.floor(Math.random()*members.length)];
+ const acts=['料理をしている','釣り糸を直している','昼寝している','武器を磨いている','歌を歌っている'];
+ const act=acts[Math.floor(Math.random()*acts.length)];
+ const firstToday=S.dailyCompanionDay!==gameDayNum();S.dailyCompanionDay=gameDayNum();
+ if(firstToday&&Math.random()<.4){S.gold+=300;say(['🐱 '+(m.name||'仲間')+'が'+act,'「これ、拾ったんだ」300Gもらった'],back)}
+ else say('🐱 '+(m.name||'仲間')+'が'+act+'。ほのぼのするね',back);
+}
+function catHouseMenu(back){
+ if(!S.catHouse){
+  openMenu('🏠 猫の家',[
+   ['最東の小屋を買う（500,000G）',()=>{
+    if(S.gold<500000){say('お金が足りないよ',back);return}
+    S.gold-=500000;S.catHouse=true;S.furniture=[];
+    say('🏠 最東の小屋が自分の家になった！ 家具や水槽を置けるよ',back);
+   }],
+   ['もどる',back],
+  ]);return;
+ }
+ openMenu('🏠 猫の家（家具 '+(S.furniture||[]).length+'点）',[
+  ['🛏 家具を買う（50,000G）',()=>{
+   if(S.gold<50000){say('お金が足りないよ',back);return}
+   S.gold-=50000;S.furniture=S.furniture||[];
+   const item=['ふかふかベッド','爪とぎタワー','暖炉','本棚','猫用ソファ'][S.furniture.length%5];
+   S.furniture.push(item);say('🛏 '+item+'を置いた！ 部屋が豪華になった',back);
+  }],
+  ['🐠 水槽に魚を飾る',()=>{
+   if(!S.inv.length){say('飾る魚が無いよ',back);return}
+   const f=S.inv.splice(0,1)[0];S.aquarium=S.aquarium||[];S.aquarium.push(f.name+' '+f.len+'cm');
+   say('🐠 '+f.name+'を水槽に飾った（現在'+S.aquarium.length+'匹）',back);
+  }],
+  ['🛌 家で休む（HP全回復）',()=>{healPartyFull();say('🛌 自分の家でぐっすり寝た。みんなHP全回復！',back)}],
+  ['もどる',back],
+ ]);
+}
+function cookingMenu(back){
+ if(!S.inv.length){say('料理する魚が無いよ',back);return}
+ const recipes=[['焼き魚','hp'],['刺身','atk'],['煮付け','exp'],['フライ','gold']];
+ openMenu('🍳 料理（魚を1匹使う）',recipes.map(([name,kind])=>[name,()=>{
+  const f=S.inv.splice(0,1)[0];S.recipes=S.recipes||{};S.recipes[name]=true;
+  if(kind==='hp'){healPartyFull();say('🍳 '+f.name+'の'+name+'！ みんなHP全回復',back)}
+  else if(kind==='atk'){S.cookBuffDay=gameDayNum();say('🍳 '+f.name+'の'+name+'！ 今日は攻撃力アップ',back)}
+  else if(kind==='exp'){S.fishExp=(S.fishExp||0)+500;syncFishingUnlocks();say('🍳 '+f.name+'の'+name+'！ 釣り経験値+500',back)}
+  else{const g=Math.round(price(f)*1.5);S.gold+=g;say('🍳 '+f.name+'の'+name+'を売って '+g.toLocaleString()+'G',back)}
+ }]).concat([['もどる',back]]));
+}
+function migrationMenu(back){
+ const spots={'春':[2192,420,'水晶湖'],'夏':[3600,3600,'南の海'],'秋':[2780,1190,'竜骨海岸'],'冬':[6100,900,'大樹海の湖']};
+ const s=spots[seasonOf()]||spots['春'];
+ const d=Math.round(Math.hypot(pl.x-s[0],pl.y-s[1]));
+ S.migrationDay=gameDayNum();
+ say(['🐋 '+seasonOf()+'の渡り：魚の群れは'+s[2]+'へ向かっている（あと約'+d+'m）','今日そこへ行くと大漁ポイントだよ（レア魚率アップ）'],back);
+}
+function townInvestMenu(back){
+ S.townDev=S.townDev||{};
+ openMenu('🏘 町に投資する',TOWNS.filter(t=>t.art!=='cottage').map(t=>{
+  const lv=S.townDev[t.name]||0;
+  return [t.name+' 発展Lv'+lv+'（投資 '+(100000*(lv+1)).toLocaleString()+'G）',()=>{
+   const cost=100000*(lv+1);
+   if(S.gold<cost){say('お金が足りないよ',back);return}
+   S.gold-=cost;S.townDev[t.name]=lv+1;
+   say('🏘 '+t.name+'に投資した！ 発展Lv'+(lv+1)+'。町が賑わってきた',back);
+  }];
+ }).concat([['もどる',back]]));
+}
+function pirateBaseMenu(back){
+ if((S.pirateStreak||0)<3&&!S.pirateBaseFound){
+  say('海賊を3連勝以上倒すと、本拠地の手がかりが得られるよ（現在 '+(S.pirateStreak||0)+'連勝）',back);return;
+ }
+ S.pirateBaseFound=true;
+ openMenu('🏴‍☠️ 海賊団の本拠地',[
+  ['乗り込んで親分と決戦',()=>{
+   say(['🏴‍☠️ 海賊団の本拠地に乗り込んだ！','親分「よく来たな、猫！」'],()=>{
+    S.boat=true;startSeaBattle('pirate');
+    if(seaBattle){seaBattle.ehp*=3;seaBattle.emax*=3;seaBattle.msg='🏴‍☠️ 海賊団の親分！ 最終決戦！';seaBattle.onWin=()=>{S.boat=false;S.pirateBaseCleared=(S.pirateBaseCleared||0)+1;S.gold+=50000;say('🏴‍☠️ 海賊団の本拠地を制圧した！ 親分の財宝 50,000G を手に入れた！')}}
+   });
+  }],
+  ['もどる',back],
+ ]);
+}
+function photoMenu(back){
+ S.photos=S.photos||[];
+ openMenu('📷 写真アルバム（'+S.photos.length+'枚）',[
+  ['📸 今の景色を撮る',()=>{
+   const cap=seasonOf()+'の'+(S.boat?'海':'フィールド')+'・'+dateLabel();
+   S.photos.push(cap);say('📸 写真を撮った！「'+cap+'」',back);
+  }],
+  ['アルバムを見る',()=>say(S.photos.length?S.photos.slice(-8):'まだ写真が無いよ',back)],
+  ['もどる',back],
+ ]);
+}
+function miniGameMenu(back){
+ openMenu('🎮 ミニゲーム',[
+  ['🃏 カードゲーム（運試し・100G）',()=>{
+   if(S.gold<100){say('お金が足りないよ',back);return}
+   S.gold-=100;const win=Math.random()<.45;
+   if(win){S.gold+=200;say('🃏 勝った！ 200Gゲット',back)}else say('🃏 負けた…',back);
+  }],
+  ['🎯 ダーツ（100G）',()=>{
+   if(S.gold<100){say('お金が足りないよ',back);return}
+   S.gold-=100;const score=Math.floor(Math.random()*100);
+   const prize=score>90?700:score>70?250:score>50?80:0;S.gold+=prize;
+   say('🎯 スコア'+score+'！ '+(prize?prize+'Gゲット':'はずれ…'),back);
+  }],
+  ['🐾 猫じゃらし反射神経（100G）',()=>{
+   if(S.gold<100){say('お金が足りないよ',back);return}
+   S.gold-=100;
+   say('🐾 猫じゃらしが揺れたら、すぐメニューを閉じて…ではなく、運で決まるよ',()=>{
+    const ms=200+Math.floor(Math.random()*600);
+    if(ms<350)S.gold+=300;
+    say('🐾 反応速度 '+ms+'ms！ '+(ms<350?'神速！ 300Gゲット':'もう少し！'),back);
+   });
+  }],
+  ['もどる',back],
+ ]);
+}
+function newGamePlusMenu(back){
+ openMenu('🔁 二周目（強くてニューゲーム）',[
+  ['二周目を始める（図鑑・称号・お金は引き継ぐ）',()=>{
+   S.ngPlus=(S.ngPlus||0)+1;
+   say(['🔁 二周目スタート！（'+S.ngPlus+'周目）','ダンジョンの敵が少し強くなったけど、図鑑と称号はそのままだよ'],back);
+  }],
+  ['もどる',back],
+ ]);
+}
+
+/* ===== 物語と発見 ===== */
+function storyHubMenu(back){
+ openMenu('📖 物語と発見',[
+  ['🐉 竜神の試練',()=>dragonTrialMenu(()=>storyHubMenu(back))],
+  ['🎣 失われた釣り竿の欠片',()=>rodFragmentMenu(()=>storyHubMenu(back))],
+  ['📜 猫の村の歴史',()=>villageHistoryMenu(()=>storyHubMenu(back))],
+  ['🦴 化石掘り・博物館',()=>fossilMenu(()=>storyHubMenu(back))],
+  ['🐚 貝殻コレクション',()=>shellMenu(()=>storyHubMenu(back))],
+  ['⭐ 星空観測',()=>starMenu(()=>storyHubMenu(back))],
+  ['🐱 迷子の子猫',()=>lostKittenMenu(()=>storyHubMenu(back))],
+  ['🐈 野良猫に餌やり',()=>strayCatMenu(()=>storyHubMenu(back))],
+  ['🕊 カモメの郵便',()=>seagullMailMenu(()=>storyHubMenu(back))],
+  ['🥋 一本釣り道場',()=>dojoMenu(()=>storyHubMenu(back))],
+  ['⏱ スピードフィッシング',()=>speedFishMenu(()=>storyHubMenu(back))],
+  ['🌙 闇市',()=>blackMarketMenu(()=>storyHubMenu(back))],
+  ['もどる',back],
+ ]);
+}
+function dragonTrialMenu(back){
+ const trials=[[5,'コイを1匹釣る'],[10,'80cm以上の魚を釣る'],[15,'ぬしを1匹釣る'],[20,'竜神を釣る'],[25,'150cm以上の魚を釣る']];
+ S.trialsDone=S.trialsDone||[];
+ const next=trials.find(t=>!S.trialsDone.includes(t[0]));
+ if(!next){say('🐉 竜神の試練は全てクリアした！ 加護 Lv'+S.trialsDone.length,back);return}
+ const lv=S.fishLv||1;
+ openMenu('🐉 竜神の試練（釣りLv'+next[0]+'）',[
+  [lv>=next[0]?'試練を受ける：'+next[1]:'🔒 釣りLv'+next[0]+'で解放（現在Lv'+lv+'）',()=>{
+   if(lv<next[0]){say('まだ早い。釣りレベルを上げて来い',back);return}
+   S.trialActive=next[0];
+   say(['🐉 竜神「試練じゃ。'+next[1]+'のじゃ」','達成したらここへ戻って来い。加護を授けよう'],back);
+  }],
+  ['達成を報告する',()=>{
+   if(S.trialActive!==next[0]){say('試練を受けていないよ',back);return}
+   if(!S.trialMet){say('🐉 竜神「まだ達成しておらんぞ」',back);return}
+   S.trialsDone.push(next[0]);S.trialActive=null;S.trialMet=false;S.dragonBless=S.trialsDone.length;
+   say(['🎉 試練クリア！ 竜神の加護 Lv'+S.dragonBless+' を授かった','釣り経験値が'+(S.dragonBless*4)+'%増えるようになった'],back);
+  }],
+  ['もどる',back],
+ ]);
+}
+function rodFragmentMenu(back){
+ S.rodFragments=S.rodFragments||0;
+ const spots=[[2192,420,'水晶湖のほとり'],[2780,1190,'竜骨海岸'],[6100,900,'大樹海の湖'],[3600,3600,'南の海の島'],[14900,3200,'最東端の岬']];
+ const spot=spots[S.rodFragments];
+ const d=spot?Math.round(Math.hypot(pl.x-spot[0],pl.y-spot[1])):0;
+ openMenu('🎣 竿の欠片 '+S.rodFragments+'/5',[
+  ['欠片を探す（'+(spot?spot[2]+'・あと約'+d+'m':'—')+'）',()=>{
+   if(S.rodFragments>=5){say('伝説の竿は復活済みだよ',back);return}
+   if(d>320){say('欠片の気配は'+spot[2]+'の方からする…行ってみよう',back);return}
+   if(Math.random()<.6){S.rodFragments++;
+    if(S.rodFragments>=5){S.ownedRods=S.ownedRods||[0];if(!S.ownedRods.includes(26))S.ownedRods.push(26);S.fishGrandfatherRods=S.fishGrandfatherRods||[];if(!S.fishGrandfatherRods.includes(26))S.fishGrandfatherRods.push(26);
+     say('🎉 欠片が揃った！ 伝説の竿「竜神の釣り竿」が復活して手に入った！',back);}
+    else say('欠片を見つけた！（'+S.rodFragments+'/5）',back);
+   }else say('ここには無かった…また探そう',back);
+  }],
+  ['もどる',back],
+ ]);
+}
+function villageHistoryMenu(back){
+ const pages=[
+  '昔、猫の村は竜神と約束を交わした。魚を獲りすぎないこと。それが村の掟になった。',
+  '漁業組合の始まりは、村の長老が海を守るために作った小さな集まりだった。',
+  '港町ミャオポートは、船大工ゴローの祖父が切り開いた港だという。',
+  '監視員ねこは、密猟から海を守るために代々受け継がれてきた役目だ。',
+  '竜神の社は、竜神が最初に姿を見せた場所に建てられた。',
+ ];
+ S.historyRead=S.historyRead||0;
+ if(S.historyRead>=pages.length){say('📜 村の歴史は全部読んだ。物語はまだ続く…',back);return}
+ const page=pages[S.historyRead];S.historyRead++;
+ say(['📜 古文書（'+S.historyRead+'/'+pages.length+'）',page],back);
+}
+function fossilMenu(back){
+ S.fossils=S.fossils||0;S.museum=S.museum||0;
+ openMenu('🦴 化石掘り（所持 '+S.fossils+'・博物館展示 '+S.museum+'）',[
+  ['海岸で化石を掘る（1日3回まで）',()=>{
+   if(S.fossilDay!==gameDayNum()){S.fossilDay=gameDayNum();S.fossilCount=0}
+   if((S.fossilCount||0)>=3){say('今日はもう掘り尽くした。また明日来よう',back);return}
+   S.fossilCount=(S.fossilCount||0)+1;
+   if(Math.random()<.55){S.fossils++;say('🦴 化石を見つけた！（所持'+S.fossils+'）',back)}
+   else say('貝殻ばかりだった…',back);
+  }],
+  ['博物館に寄贈する',()=>{
+   if(!S.fossils){say('寄贈する化石が無いよ',back);return}
+   const n=S.fossils;S.museum+=n;S.fossils=0;S.gold+=n*2000;
+   say('🏛 化石'+n+'点を寄贈した！ お礼 '+(n*2000).toLocaleString()+'G（展示合計'+S.museum+'点）',back);
+  }],
+  ['もどる',back],
+ ]);
+}
+function shellMenu(back){
+ const kinds=['桜貝','巻貝','二枚貝','星型の貝','虹色の貝','竜の爪貝'];
+ S.shells=S.shells||[];
+ openMenu('🐚 貝殻コレクション '+S.shells.length+'/'+kinds.length,[
+  ['浜辺で拾う（1日5回まで）',()=>{
+   if(S.shellDay!==gameDayNum()){S.shellDay=gameDayNum();S.shellCount=0}
+   if((S.shellCount||0)>=5){say('今日の浜辺は拾い尽くした。また明日',back);return}
+   S.shellCount=(S.shellCount||0)+1;
+   const k=kinds[Math.floor(Math.random()*kinds.length)];
+   if(!S.shells.includes(k)){S.shells.push(k);
+    say('🐚 '+k+'を拾った！（'+S.shells.length+'/'+kinds.length+'）'+(S.shells.length>=kinds.length?'　🏆 コンプリート！ 称号「浜辺の収集家」':''),back);
+   }else say('🐚 '+k+'を拾った（もう持ってる）',back);
+  }],
+  ['もどる',back],
+ ]);
+}
+function starMenu(back){
+ const hour=(tod*24)%24;
+ if(!(hour>=19||hour<5)){say('星は夜に見えるよ。19時以降に来てね',back);return}
+ const consts=['猫座','竜座','魚座','船座','釣り竿座','月猫座'];
+ S.stars=S.stars||[];
+ const c=consts[gameDayNum()%consts.length];
+ if(!S.stars.includes(c))S.stars.push(c);
+ const meteor=Math.random()<.25;
+ if(meteor)S.luckDay=gameDayNum();
+ say(['⭐ '+c+'を見つけた！（'+S.stars.length+'/'+consts.length+'）',
+  meteor?'🌠 流れ星だ！ 願い事をした。今日は運がいい（レア魚率アップ）':'静かな星空だね'],back);
+}
+function lostKittenMenu(back){
+ S.kittens=S.kittens||0;
+ const spots=[[1100,520,'ささやきの森'],[2920,260,'雪国宿の近く'],[3820,1660,'南の珊瑚浜'],[6100,900,'大樹海'],[9500,1500,'港町']];
+ const spot=spots[S.kittens%spots.length];
+ const d=Math.round(Math.hypot(pl.x-spot[0],pl.y-spot[1]));
+ openMenu('🐱 迷子の子猫（村に連れ帰った '+S.kittens+'匹）',[
+  ['子猫を探す（'+spot[2]+'・あと約'+d+'m）',()=>{
+   if(d>220){say('鳴き声が遠い…'+spot[2]+'へ行ってみよう',back);return}
+   S.kittens++;S.gold+=1000;
+   say(['🐱 子猫を見つけた！ 村に連れ帰った（合計'+S.kittens+'匹）','村の人がお礼に1,000Gくれた'],back);
+  }],
+  ['もどる',back],
+ ]);
+}
+function strayCatMenu(back){
+ S.strayBond=S.strayBond||0;
+ openMenu('🐈 野良猫（懐き度 '+S.strayBond+'）',[
+  ['魚をあげる（一番安い魚・1日1回）',()=>{
+   if(!S.inv.length){say('あげる魚が無いよ',back);return}
+   if(S.strayDay===gameDayNum()){say('野良猫はお腹いっぱいみたい。また明日',back);return}
+   S.strayDay=gameDayNum();
+   let bi=0;S.inv.forEach((v,i)=>{if(price(v)<price(S.inv[bi]))bi=i});
+   const f=S.inv.splice(bi,1)[0];S.strayBond++;
+   if(Math.random()<.35){const gold=500+Math.round(Math.random()*2000);S.gold+=gold;
+    say(['🐈 '+FISH[f.i][0]+'をあげた。野良猫が懐いた（懐き度'+S.strayBond+'）','お礼に '+gold.toLocaleString()+'G 相当の品を持ってきた！'],back);
+   }else say('🐈 '+FISH[f.i][0]+'をあげた。野良猫が懐いた（懐き度'+S.strayBond+'）',back);
+  }],
+  ['もどる',back],
+ ]);
+}
+function seagullMailMenu(back){
+ S.mail=S.mail||null;
+ if(!S.mail){
+  const towns=['港町ミャオポート','雪国宿ユキノヤ','砂漠バザール','竜神の社'];
+  const to=towns[Math.floor(Math.random()*towns.length)];
+  openMenu('🕊 カモメの郵便',[
+   ['手紙を預かる（宛先：'+to+'）',()=>{S.mail=to;say('🕊 '+to+'への手紙を預かった。届けに行こう',back)}],
+   ['もどる',back],
+  ]);return;
+ }
+ const town=TOWNS.find(t=>t.name===S.mail);
+ const d=town?Math.round(Math.hypot(pl.x-town.x,pl.y-town.y)):9999;
+ openMenu('🕊 手紙の宛先：'+S.mail+'（あと約'+d+'m）',[
+  ['手紙を届ける',()=>{
+   if(d>160){say('まだ宛先の町じゃないよ',back);return}
+   S.mail=null;S.gold+=2500;S.mailDone=(S.mailDone||0)+1;
+   say(['🕊 手紙を届けた！ お礼2,500G','「ありがとう。返事もお願いね」'],back);
+  }],
+  ['もどる',back],
+ ]);
+}
+function dojoMenu(back){
+ S.dojoRank=S.dojoRank||0;
+ const ranks=['無段','初段','二段','三段','四段','五段','名人'];
+ openMenu('🥋 一本釣り道場（現在：'+ranks[Math.min(S.dojoRank,ranks.length-1)]+'）',[
+  ['試験を受ける（1日1回）',()=>{
+   if(S.dojoDay===gameDayNum()){say('試験は1日1回まで。また明日挑戦しよう',back);return}
+   S.dojoDay=gameDayNum();
+   const ok=Math.random()<.55+(S.fishLv||1)*.012;
+   if(ok&&S.dojoRank<ranks.length-1){S.dojoRank++;S.gold+=2000*S.dojoRank;
+    say('🥋 合格！ '+ranks[S.dojoRank]+'になった。賞金 '+(2000*S.dojoRank).toLocaleString()+'G',back);
+   }else say('🥋 不合格…また挑戦しよう',back);
+  }],
+  ['もどる',back],
+ ]);
+}
+function speedFishMenu(back){
+ openMenu('⏱ スピードフィッシング（最高記録 '+(S.speedBest||0)+'匹）',[
+  ['挑戦する（60秒で何匹釣れるか）',()=>{
+   if(S.tour){say('大会中はできないよ',back);return}
+   S.tour={t:60,s:0,speed:true};$('tm').style.display='';
+   say('⏱ スタート！ 60秒でたくさん釣ろう！');
+  }],
+  ['もどる',back],
+ ]);
+}
+function blackMarketMenu(back){
+ const hour=(tod*24)%24;
+ if(!(hour>=20||hour<4)){say('闇市は夜20時〜朝4時だけ開くよ',back);return}
+ openMenu('🌙 闇市（見つかるリスクあり）',[
+  ['📦 密輸品を売る（所持'+(S.smuggle||0)+'・1個40,000G）',()=>{
+   if(!(S.smuggle>0)){say('密輸品が無いよ',back);return}
+   if(Math.random()<.25){const fine=Math.min(S.gold,10000);S.gold-=fine;S.smuggle=0;
+    say('👮 監視員に見つかった！ 密輸品は没収、罰金 '+fine.toLocaleString()+'G',back);return}
+   const got=S.smuggle*40000;S.smuggle=0;S.gold+=got;
+   say('🌙 密輸品を '+got.toLocaleString()+'G で売った…',back);
+  }],
+  ['🐟 魚を高く売る（通常の1.8倍）',()=>{
+   if(!S.inv.length){say('売る魚が無いよ',back);return}
+   if(Math.random()<.2){const fine=Math.min(S.gold,5000);S.gold-=fine;S.inv=[];
+    say('👮 監視員に見つかった！ 魚は没収、罰金 '+fine.toLocaleString()+'G',back);return}
+   const total=S.inv.reduce((a,f)=>a+price(f),0);const got=Math.round(total*1.8);
+   S.inv=[];S.gold+=got;say('🌙 魚を全部 '+got.toLocaleString()+'G で売った…',back);
+  }],
+  ['もどる',back],
+ ]);
+}
+
+function villageFerryMenu(){
+ const routes=[['猫の村',320,360,500],['港町ミャオポート',9500,1570,3000],['雪国宿ユキノヤ',2920,330,1200],['砂漠バザール',3000,4470,2000],['竜神の社',4568,878,1500]];
+ if((S.ferryFriend||0)>=10)routes.push(['最東の小屋の近く（特別便）',14800,3300,8000]);
+ const hour=(tod*24)%24;
+ const liner=(hour>=6&&hour<9)||(hour>=16&&hour<19);
+ say('船頭のゴン太「どこへ行く？ '+(liner?'今は定期船の時間だ。運賃は半額だよ':'定期船は朝6〜9時と夕方16〜19時で半額だよ')+'」'+((S.ferryFriend||0)>0?'（顔なじみ割引 '+Math.round(ferryDiscount()*100)+'%・乗船'+S.ferryFriend+'回）':''),()=>{
+  const rows=routes.filter(r=>Math.hypot(r[1]-pl.x,r[2]-pl.y)>200).map(([name,x,y,base])=>{
+   const townDisc=Math.min(.3,((S.townRep||{})[name]||0)*.02+((S.townDev||{})[name]||0)*.03);const fare=Math.max(100,Math.round(base*(liner?.5:1)*(1-ferryDiscount())*(1-townDisc)));
+   return ['⛵ '+name+'へ（運賃 '+fare.toLocaleString()+'G'+(liner?'・定期船':'')+'）',()=>{
+    if(S.gold<fare){say('船頭「お金が足りないね。歩いて行くかい？',villageFerryMenu);return}
+    S.gold-=fare;S.ferryFriend=(S.ferryFriend||0)+1;
+    const arrive=()=>{S.footTownDay=S.footTownDay||{};S.footTownDay[name]=gameDayNum();const safe=nearestLand(x,y,40);pl.x=safe.x;pl.y=safe.y;pl.mv=false;pl.idle=0;pl.d=2;inShop=false;S.boat=false;swimming=false;reveal();
+     say(['⛵ 船頭の舟で '+name+' へ向かった…','船頭「着いたよ。また乗ってな」'+(S.ferryFriend===10?'　…お前さんとは長い付き合いだ。特別便も出すよ':'')])};
+    // 道中イベント
+    const r=Math.random();
+    if((S.pirateStreak||0)>=5&&r<.5){
+     say(['🏴‍☠️ 海賊の親分がゴン太の舟を襲ってきた！','船頭「頼む、追い払ってくれ！」'],()=>{
+      S.boat=true;startSeaBattle('pirate');if(seaBattle){seaBattle.ehp*=2;seaBattle.emax*=2;seaBattle.msg='🏴‍☠️ 海賊の親分！ ゴン太の舟を守れ！';seaBattle.onWin=arrive}
+     });
+    }else if(r<.22){
+     const gold=500+Math.round(Math.random()*2500);S.gold+=gold;
+     say(['🌊 道中で漂流物を見つけた！','💰 '+gold.toLocaleString()+'G 相当の品を拾った'],arrive);
+    }else if(r<.34){
+     say(['🐋 大きなクジラが舟の横を泳いでいった…','船頭「こいつを見ると運がいいって言うよ」'],()=>{S.fishermanBlessDay=gameDayNum();arrive()});
+    }else if(r<.46){
+     say(['🎣 漁師船とすれ違った','漁師「おう、ゴン太。今日は南の海が荒れてるぞ」'],arrive);
+    }else arrive();
+   }]});
+  rows.push(['👣 旅の足跡ポイント交換（所持 '+(S.footPoints||0)+'pt）',()=>{
+   openMenu('旅の足跡ポイント '+(S.footPoints||0)+'pt（歩いて町に着くと貯まる）',[
+    ['👟 旅人の靴（移動速度アップ・30pt）',()=>{if((S.footPoints||0)>=30&&!S.travelShoes){S.footPoints-=30;S.travelShoes=true;say('👟 旅人の靴を手に入れた！ 歩くのが速くなった',villageFerryMenu)}else say(S.travelShoes?'もう持っているよ':'ポイントが足りないよ',villageFerryMenu)}],
+    ['💰 1,000Gと交換（10pt）',()=>{if((S.footPoints||0)>=10){S.footPoints-=10;S.gold+=1000;say('💰 1,000Gと交換した',villageFerryMenu)}else say('ポイントが足りないよ',villageFerryMenu)}],
+    ['もどる',villageFerryMenu],
+   ]);
+  }]);
+  rows.push(['🚶 歩いて行く（タダ）',()=>say('船頭「気をつけてな。歩いて町に着くと旅の足跡ポイントが貯まるよ」')]);
+  rows.push(['やめる',()=>{}]);
+  openMenu('船頭のゴン太の舟',rows);
+ });
+}
+function tickFootprints(){
+ if(mode!=='play'||S.boat||S.flying)return;
+ for(const t of TOWNS){snapTown(t);
+  if(Math.hypot(pl.x-t.x,pl.y-t.y)<90){
+   S.footTownDay=S.footTownDay||{};
+   if(S.footTownDay[t.name]!==gameDayNum()){S.footTownDay[t.name]=gameDayNum();S.footPoints=(S.footPoints||0)+5;
+    say('👣 歩いて'+t.name+'に着いた！ 旅の足跡ポイント+5（合計'+S.footPoints+'pt）')}
+  }
+ }
+}
 function ferryNpcTalk(){say(['港の船頭「沖の深海まで 舟を出すよ。','港の船頭「沖合の深海は釣りレベル18で解放されるよ。深海の魚は 強いから、竿と エサの 準備をしてな。','港の船頭「片道 500Gで 連れて行くよ」'],()=>{openMenu('船頭の舟',[['⛵ 沖の深海へ（500G）',()=>startFerryFish()],['やめる',()=>{}]])})}
 function startFerryFish(){
  ensureFishingLevel(false);if(!fishAreaUnlocked(9)){fishAreaLockedSay(9);return}
  if(S.gold<500){say('港の船頭「お金が 足りないみたいだね」');return}
- if(S.inv.length>=40){say('かごが いっぱいにゃ！ うりにいこう！');return}
+ if(S.inv.length>=fishCap()){say('かごが いっぱいにゃ！ うりにいこう！');return}
  if(!S.bait.some(n=>n>0)){say('エサが ないにゃ！ ショップで かうにゃ。');return}
  S.gold-=500;ferryOrigin={x:pl.x,y:pl.y,d:pl.d};pl.x=9550;pl.y=1338;pl.d=2;ferryFishing=true;forceArea=9;
  startFish({a:2,dx:0,dy:1,d:6});
@@ -2311,7 +2897,7 @@ function drawTurnBattle(){
  });
  txt('ターン制バトル　ラウンド'+T.round,10,20,'#cfe0ff',14,'l');
 }
-function talkToNpc(n){if(n.k=='judge')say(n.talk||['釣り大会の うけつけにゃ！'],judge);else if(n.k=='sensei')sensei();else if(n.k=='dragon')dragonNpcTalk();else if(n.k=='dexsage')dexSageTalk();else if(n.k=='expmax')expMaxTalk();else if(n.k=='guide')guideNpcTalk();else if(n.k=='ferry')ferryNpcTalk();else if(n.k=='merchant')merchantMenu();else if(n.q)npcQuestMenu(n);else say(n.talk||TALK)}
+function talkToNpc(n){if(n.k=='judge')say(n.talk||['釣り大会の うけつけにゃ！'],judge);else if(n.k=='sensei')sensei();else if(n.k=='dragon')dragonNpcTalk();else if(n.k=='dexsage')dexSageTalk();else if(n.k=='expmax')expMaxTalk();else if(n.k=='guide')guideNpcTalk();else if(n.k=='ferry')ferryNpcTalk();else if(n.k=='vferry')villageFerryMenu();else if(n.k=='merchant')merchantMenu();else if(n.q)npcQuestMenu(n);else say(n.talk||TALK)}
 let EXPMAX_TREE=null;
 function expMaxTree(){
  if(EXPMAX_TREE)return EXPMAX_TREE;
@@ -2364,7 +2950,7 @@ function dexSageTalk(){
  });
 }
 function dragonNpcTalk(){
- if(S.inv.length>=40){say('荷物が いっぱいにゃ！ 魚を 売ってから また来るニャ。');return}
+ if(S.inv.length>=fishCap()){say('荷物が いっぱいにゃ！ 魚を 売ってから また来るニャ。');return}
  say(['この川の いちばん奥、川底の 闇に 古代の超巨龍が 眠っておるニャ。','わしが 呼び寄せれば、必ず 巨龍が 食いついてくる。','ただし 引きの強さは ゲーム最強クラス。釣り方は 長押しが いちばん無難ニャ。'],()=>{
   openMenu('古代の超巨龍に 挑む？',[['🐉 挑む',()=>startDragonFish()],['やめる',()=>{}]]);
  });
@@ -2378,7 +2964,7 @@ function startDragonFish(){
  startFish(w);
 }
 function startFish(w){if(dungeon&&(dungeon.battle||dungeon.turn||dungeon.shoot))return;ensureFishingLevel(false);ensureLine();if(S.lineMeters<20){forceArea=null;bp(180,.12);say(`糸が残り${S.lineMeters.toFixed(1)}mしかないにゃ。短すぎて釣りができないよ。釣具屋で糸を巻き替えよう。`);return}const forcedId=forceFishId;forceFishId=null;const effectiveArea=forceArea!=null?forceArea:((S.boat&&w.a===2&&fishAreaUnlocked(9))?9:w.a);const zone=forceArea!=null||forcedId!=null?null:fishingZone();if(forcedId!=null&&FISH[forcedId]&&FISH[forcedId][0]==='古代の超巨龍'&&S.fishLv<22){forceArea=null;bp(180,.12);say(fishLockedText('古代の超巨龍への挑戦',22));return}if(!fishAreaUnlocked(effectiveArea)){forceArea=null;fishAreaLockedSay(effectiveArea);return}if(zone&&!fishAreaUnlocked(zone.id)){forceArea=null;fishAreaLockedSay(zone.id);return}if(w.a==3&&!night){forceArea=null;say('月の池は 夜にならないと さかなが いないにゃ…');return}
- if(S.inv.length>=40){forceArea=null;say('かごが いっぱいにゃ！ うりにいこう！');return}
+ if(S.inv.length>=fishCap()){forceArea=null;say('かごが いっぱいにゃ！ うりにいこう！');return}
  if(S.bait[S.sel]<=0){const o=S.bait.findIndex(n=>n>0);if(o<0){forceArea=null;say('エサが ないにゃ！ ショップで かうにゃ。');return}S.sel=o}
  const id=forcedId!=null?forcedId:pick(w.a,BAITS[S.sel][2]+S.ch[2]*.4),f=FISH[id],len=fishLengthRoll(f);forceArea=null;if(S.aleBuff>0)S.aleBuff--;
  const px=pl.x,py=pl.y-4,e={x:px+w.dx*w.d,y:py+w.dy*w.d};let L=w.d+18,tg={x:px+w.dx*L,y:py+w.dy*L};for(let l=w.d+18;l<w.d+70;l+=4){if(wat(px+w.dx*l,py+w.dy*l)<0)break;L=l;tg={x:px+w.dx*l,y:py+w.dy*l}}
@@ -2452,6 +3038,7 @@ function gyokyoMenu(back){
  const backFn=back||shopMenu,G=gyokyo(),R=gyokyoRank(),next=GYOKYO_RANKS[G.rank+1];
  const closed=gyokyoClosedArea(),closedName=(FISH_AREA_UNLOCK[closed]||{}).name||'';
  const rows=[];
+ rows.push(['🏆 季節の釣り大会',()=>seasonTournamentMenu(backFn)]);
  rows.push(['📋 組合員証：'+R.name+'（組合ポイント '+G.points+'）',()=>say([
    '現在の身分：'+R.name+'／組合ポイント '+G.points,
    G.rank?'特典：密猟危険度の上昇 ×'+R.danger+'、魚の買取価格 +'+Math.round(R.sell*100)+'%'+(G.rank>=2?'、遊漁券 半額':''):'漁協に入ると、危険度が上がりにくくなり、魚の買取価格も上がるにゃ。',
@@ -2582,6 +3169,364 @@ function endChase(escaped){
        'この釣り場の危険度はリセットされた。しばらく別の場所で釣ろう。'].filter(Boolean));
  }
 }
+const SEA_ART={"tarai": "assets/tarai.webp", "yacht": "assets/yacht.webp", "pirate": "assets/pirate.webp", "fisherman": "assets/fisherman.webp", "boat1": "assets/boat1.webp", "cruiser": "assets/cruiser.webp", "jet": "assets/jet.webp", "pirateSide": "assets/pirateSide.webp", "fishermanSide": "assets/fishermanSide.webp"};const SEA_ART_IMG={};for(const k in SEA_ART){const im=new Image();im.src=SEA_ART[k];SEA_ART_IMG[k]=im}
+/* ===== 海のエンカウント：漁師のイチャモン／海賊船／船上バトル ===== */
+let seaShips=[],seaSpawnT=5,seaBattle=null;
+function hullMax(){return Math.round(([60,90,150,220,320][S.boatTier||0]||60)*(1+(typeof shipUp==='function'?shipUp('armor')*.25:0)))}
+function hullNow(){if(S.hull===undefined)S.hull=hullMax();S.hull=Math.min(S.hull,hullMax());return S.hull}
+function seaWeapon(){const t=S.boatTier||0;return t<=1?{name:'スリングショット',kind:'sling',pow:14}:t===2?{name:'機銃',kind:'gun',pow:26}:{name:'大砲',kind:'cannon',pow:55}}
+function tickSeaShips(dt){
+ if(mode!=='play'||dlg||menu||!S.boat||wat(pl.x,pl.y)!==2){return}
+ seaSpawnT-=dt;
+ if(seaSpawnT<=0&&seaShips.length<2){
+  let placed=false;
+  for(let i=0;i<10&&!placed;i++){
+   const ang=Math.random()*6.283,dist=340+Math.random()*140;
+   const x=pl.x+Math.cos(ang)*dist,y=pl.y+Math.sin(ang)*dist;
+   if(wat(x,y)===2){
+    const pirate=Math.random()<.45+(night?.15:0)+(S.shipFlag==='pirate'?.25:S.shipFlag==='fisherman'?-.2:0);
+    seaShips.push({kind:pirate?'pirate':'fisherman',x,y,sp:pirate?74+Math.random()*22:58+Math.random()*14,talked:false,cd:0,life:50});
+    placed=true;
+   }
+  }
+  seaSpawnT=placed?13+Math.random()*13:2;
+ }
+ for(const sh of seaShips){
+  sh.cd-=dt;sh.life=(sh.life===undefined?50:sh.life)-dt;
+  const dx=pl.x-sh.x,dy=pl.y-sh.y,d=Math.hypot(dx,dy)||1;
+  const stop=sh.kind==='fisherman'?86:0;
+  if(d>stop){const nx=sh.x+dx/d*sh.sp*dt,ny=sh.y+dy/d*sh.sp*dt;if(wat(nx,ny)===2){sh.x=nx;sh.y=ny}}
+  if(sh.kind==='fisherman'&&d<110&&!sh.talked&&sh.cd<=0){sh.talked=true;fishermanTalk(sh);return}
+  if(sh.kind==='pirate'&&d<40){seaShips=seaShips.filter(s=>s!==sh);startSeaBattle('pirate');return}
+ }
+ seaShips=seaShips.filter(sh=>sh.life>0&&Math.hypot(pl.x-sh.x,pl.y-sh.y)<1100&&wat(sh.x,sh.y)===2);
+}
+function drawSeaShips(cx,cy){
+ for(const sh of seaShips){
+  const x=sh.x-cx,y=sh.y-cy;if(x<-90||x>VW+90||y<-90||y>VH+90)continue;
+  const im=SEA_ART_IMG[sh.kind];
+  if(im&&im.complete&&im.naturalWidth){const w=64,h=w*im.naturalHeight/im.naturalWidth;g.drawImage(im,x-w/2,y-h/2,w,h)}
+  else txt('⛵',x,y-14,'#fff',30,'center');
+  txt(sh.kind==='pirate'?'🏴‍☠️ 海賊船！':'🎣 漁師船',x,y+44,sh.kind==='pirate'?'#ff8a8a':'#ffe7a1',11,'center');
+ }
+}
+function fishermanTalk(sh){
+ const lines=['漁師「おい！ そこは俺の漁場だぞ！」','漁師「勝手に魚を獲っていくんじゃねえ！」'];
+ openMenu(lines.join('\n'),[
+  ['🙏 謝って離れる',()=>{sh.cd=90;sh.talked=false;say('漁師「分かればいいんだ。気をつけな」')}],
+  ['🐟 魚を3匹分ける',()=>{if(S.inv.length>=3){S.inv.splice(S.inv.length-3,3);sh.cd=240;S.fishermanFriend=(S.fishermanFriend||0)+1;say('漁師「お、話が分かるじゃねえか。ここで釣っていいぞ」（漁師との絆 Lv'+S.fishermanFriend+'）')}else say('分ける魚が足りない…',()=>fishermanTalk(sh))}],
+  ['💢 言い返す（船上バトル）',()=>{seaShips=seaShips.filter(s=>s!==sh);startSeaBattle('fisherman')}],
+ ]);
+}
+function startSeaBattle(kind){
+ const t=S.boatTier||0;
+ const emax=Math.round((kind==='pirate'?90+t*45:65+t*30)*(kind==='pirate'?1+Math.min(5,S.pirateStreak||0)*.18:1));
+ seaBattle={kind,ehp:emax,emax,px:VW/2,ex:VW/2,edir:1,shots:[],eshots:[],fireT:0,efireT:1.2,shake:0,inv:0,
+  msg:kind==='pirate'?'🏴‍☠️ 海賊船が襲ってきた！ 船を動かして弾を避けろ！':'🎣 漁師船と船上バトル！'};
+ mode='sea';bp(180,.35);
+}
+/* ===== 白兵戦：タイミングで切り合う（敵は漁師/海賊で違い、数は船の規模で変わる） ===== */
+let boardBattle=null;
+const BOARD_ENEMIES={
+ fisherman:[
+  {name:'若手漁師',emoji:'🎣',spd:1,hp:3},
+  {name:'網使いの漁師',emoji:'🕸',spd:1.15,hp:3,feint:.25},
+  {name:'銛使いの漁師',emoji:'🔱',spd:1.3,hp:4},
+  {name:'船頭の息子',emoji:'🧢',spd:1.45,hp:4,feint:.35},
+  {name:'漁師の親方',emoji:'👴',spd:1.6,hp:6,feint:.4},
+ ],
+ pirate:[
+  {name:'甲板員クロスケ',emoji:'🏴‍☠️',spd:1.05,hp:3},
+  {name:'短剣使いの海賊',emoji:'🗡',spd:1.25,hp:3,feint:.3},
+  {name:'二刀流の海賊',emoji:'⚔',spd:1.35,hp:4,double:true},
+  {name:'大男の海賊',emoji:'💪',spd:.9,hp:6},
+  {name:'副船長トラジ',emoji:'🐯',spd:1.5,hp:5,feint:.45},
+  {name:'船長ドン・シャム',emoji:'👑',spd:1.7,hp:8,feint:.5},
+ ],
+};
+function startBoarding(){
+ const B=seaBattle;if(!B)return;
+ const count=1+(S.boatTier||0); // タライ1人〜ジェット5人
+ const list=BOARD_ENEMIES[B.kind].slice(0,count).map(e=>({...e,curHp:e.hp}));
+ boardBattle={t:0,phase:'wait',wait:1,ki:0,second:false,list,idx:0,window:0,msg:'⚔ 白兵戦！ 敵は'+count+'人！ 相手の斬撃に合わせてAで受け流せ！',shake:0,flash:0,feinted:false};
+ mode='board';bp(300,.2);
+}
+function boardEnemy(){return boardBattle&&boardBattle.list[boardBattle.idx]}
+function boardUpdate(dt){
+ const D=boardBattle;if(!D)return;
+ const E=boardEnemy();if(!E){boardEnd(true);return}
+ D.t+=dt;D.shake=Math.max(0,D.shake-dt);D.flash=Math.max(0,D.flash-dt);
+ if(D.phase==='wait'){
+  D.wait-=dt;
+  if(D.wait<=0){
+   if(E.feint&&!D.feinted&&Math.random()<E.feint){D.feinted=true;D.wait=.45;D.msg='⚔ '+E.name+'のフェイント！ まだだ！';bp(400,.1)}
+   else{D.phase='swing';D.window=0.55/E.spd;D.feinted=false;D.msg='⚔ '+E.name+'が斬りかかる！ 今だ、A！';bp(500,.12)}
+  }
+ }else if(D.phase==='swing'){
+  D.window-=dt;
+  if(P.a){
+   const acc=D.window/(0.55/E.spd);
+   D.flash=.25;D.shake=.3;bp(acc>.4?900:600,.15);D.ki=Math.min(100,D.ki+25);if((S.crew||0)>0&&Math.random()<.18*S.crew){E.curHp-=1}if(Math.random()<.15){const g2=200+Math.floor(Math.random()*600);S.gold+=g2}
+   const dmg=Math.round((acc>.65?26:acc>.35?18:12)*(1+shipUp('gun')*.1));
+   if(seaBattle)seaBattle.ehp-=dmg;
+   E.curHp-=acc>.65?2:1;
+   if(E.curHp<=0){
+    D.idx++;
+    if(D.idx>=D.list.length||(seaBattle&&seaBattle.ehp<=0)){boardEnd(true);return}
+    D.msg='⚔ '+E.name+'を倒した！ 次は'+boardEnemy().name+'（'+(D.idx+1)+'/'+D.list.length+'人目）';if(D.list.length-D.idx===1&&boardEnemy().curHp<=2){const g2=1000+Math.floor(Math.random()*3000);S.gold+=g2;D.msg='🙏 最後の1人が降参！ お礼に'+g2.toLocaleString()+'Gもらって見逃した';boardEnd(true);return}
+   }else D.msg='⚔ 受け流して反撃！ '+dmg+'ダメージ（'+E.name+' 残り'+E.curHp+'）';
+   if(E.double&&!D.second){D.second=true;D.phase='swing';D.window=0.5/E.spd;D.msg='⚔ 二刀流の二撃目！ もう一度A！'}else{D.second=false;D.phase='wait';D.wait=(0.7+Math.random()*1.1)/E.spd}
+  }else if(D.window<=0){
+   D.shake=.55;bp(120,.35);
+   const dmg=8+Math.floor(Math.random()*8);
+   S.hull=hullNow()-dmg;
+   D.msg='💥 '+E.name+'に斬られた！ 船体-'+dmg+'（残り'+Math.ceil(hullNow())+'）';
+   if(S.hull<=0){boardBattle=null;seaLose();return}
+   D.phase='wait';D.wait=(0.8+Math.random()*1.2)/E.spd;
+  }
+ }
+ if(P.a&&D.phase==='wait'&&D.ki>=100){D.ki=0;D.flash=.5;bp(1000,.4);for(const e of D.list)e.curHp-=3;if(seaBattle)seaBattle.ehp-=60;D.msg='🐉 必殺・竜神斬り！ 全員に大ダメージ！';while(D.idx<D.list.length&&D.list[D.idx].curHp<=0)D.idx++;if(D.idx>=D.list.length||(seaBattle&&seaBattle.ehp<=0)){boardEnd(true);return}}if(P.b){boardEnd(false)}
+}
+function boardEnd(win){
+ boardBattle=null;
+ if(seaBattle&&seaBattle.ehp<=0){seaWin();return}
+ mode='sea';
+ if(seaBattle)seaBattle.msg=win?'⚔ 白兵戦に勝って船に戻った！':'⚔ 白兵戦を切り上げて船に戻った';
+}
+function drawBoard(){
+ const D=boardBattle;if(!D)return;
+ const E=boardEnemy();
+ g.fillStyle='#3a2a1e';g.fillRect(0,0,VW,VH);
+ g.fillStyle='#5a4028';g.fillRect(0,VH*.62,VW,VH*.38);
+ g.fillStyle='#2a7ab8';g.fillRect(0,0,VW,VH*.2);
+ const sx=D.shake>0?(Math.random()-.5)*14:0;
+ g.save();g.translate(sx,0);
+ if(E){
+  txt(E.emoji,VW*.7,VH*.32,'#fff',36,'center');
+  txt('🐱',VW*.7,VH*.48,'#fff',76,'center');
+  txt(E.name+'（'+(D.idx+1)+'/'+D.list.length+'人目・残り'+E.curHp+'）',VW*.7,VH*.6,'#ffe7c9',13,'center');
+ }
+ txt('⚔',VW*.55,VH*.44,'#fff',44,'center');
+ txt('🐱',VW*.3,VH*.48,'#fff',76,'center');
+ txt('ミケ',VW*.3,VH*.6,'#ffe7c9',13,'center');
+ if(D.flash>0){g.fillStyle='rgba(255,240,180,'+(D.flash*1.6)+')';g.fillRect(0,0,VW,VH)}
+ g.restore();
+ if(D.phase==='swing'&&E){
+  const w=D.window/(0.55/E.spd);
+  g.fillStyle='rgba(0,0,0,.6)';g.fillRect(VW/2-164,VH*.72-4,328,24);
+  g.fillStyle=w>.35?'#6aff8a':'#ff5a5a';g.fillRect(VW/2-160,VH*.72,320*Math.max(0,w),16);
+  txt('今だ！ A！',VW/2,VH*.72+28,'#fff',16,'center');
+ }
+ g.fillStyle='rgba(0,0,0,.6)';g.fillRect(VW/2-104,78,208,14);g.fillStyle=D.ki>=100?'#ffd23e':'#ff8a3e';g.fillRect(VW/2-100,80,200*D.ki/100,10);txt(D.ki>=100?'🐉 気合MAX！ 待機中にAで必殺・竜神斬り':'気合 '+D.ki,VW/2,106,'#ffe7c9',11,'center');txt(D.msg,VW/2,64,'#fff',15,'center');
+ txt('相手の斬撃に合わせてAで受け流す　Bで切り上げる',VW/2,VH-18,'#ffe7c9',11,'center');
+}
+/* ===== 海の楽しみ：漂流物/渦潮/無人島/クジラ/隠れ家/船カスタム/船員/船倉 ===== */
+let seaDrift=[],seaDriftT=8,whaleRide=null;
+function fishCap(){return 40+(S.boatTier||0)*15}
+function tickSeaFun(dt){
+ if(mode!=='play'||!S.boatMode)return;
+ seaDriftT-=dt;
+ if(seaDriftT<=0){seaDriftT=14+Math.random()*16;
+  for(let i=0;i<10;i++){const a=Math.random()*Math.PI*2,d=260+Math.random()*220,x=px+Math.cos(a)*d,y=py+Math.sin(a)*d;
+   if(tileAt(x,y)===4){seaDrift.push({x,y,kind:['barrel','chest','barrel','whale'][Math.floor(Math.random()*4)],life:45});break}}
+ }
+ for(const d of seaDrift){d.life-=dt;
+  if(Math.hypot(px-d.x,py-d.y)<34&&!dlg&&!menuOpen){
+   d.life=0;
+   if(d.kind==='barrel'){if(Math.random()<.18){S.hull=Math.max(1,hullNow()-8);toast('💥 爆発樽！ 船体-8')}else{const g2=300+Math.floor(Math.random()*1200);S.gold+=g2;toast('🛢 漂流樽から '+g2.toLocaleString()+'G！')}}
+   else if(d.kind==='chest'){const g2=2000+Math.floor(Math.random()*6000);S.gold+=g2;toast('🎁 漂流宝箱！ '+g2.toLocaleString()+'G！')}
+   else if(d.kind==='whale'){whaleRide={t:30};toast('🐳 クジラの背中に乗った！ 30秒間、背中で釣りができる（Aで釣り）')}
+  }
+ }
+ seaDrift=seaDrift.filter(d=>d.life>0);
+ if(whaleRide){whaleRide.t-=dt;if(whaleRide.t<=0){whaleRide=null;toast('🐳 クジラが潜っていった')}}
+ // 渦潮：東の海に固定
+ const wx=11200,wy=2600;
+ if(Math.hypot(px-wx,py-wy)<180){px+=(wx-px)*dt*.35;py+=(wy-py)*dt*.35;
+  if(Math.hypot(px-wx,py-wy)<40){px=wx+260;py=wy;S.rareDay=gameDayNum();toast('🌀 渦潮を抜けた！ 今日はレア魚が出やすい！')}}
+}
+function drawSeaFun(){
+ for(const d of seaDrift){const x=d.x-camX,y=d.y-camY;if(x<-40||y<-40||x>VW+40||y>VH+40)continue;
+  txt(d.kind==='chest'?'🎁':d.kind==='whale'?'🐳':'🛢',x,y,'#fff',22,'center')}
+ const wx=11200-camX,wy=2600-camY;
+ if(wx>-80&&wy>-80&&wx<VW+80&&wy<VH+80)txt('🌀',wx,wy,'#fff',40,'center');
+ if(whaleRide)txt('🐳 クジラの背中 残り'+Math.ceil(whaleRide.t)+'秒',VW/2,54,'#fff',13,'center');
+ if(S.shipName&&S.boatMode)txt('🚢 '+S.shipName+(S.crew?'（船員'+S.crew+'人）':''),VW/2,36,'#ffe7c9',12,'center');
+}
+function pirateHideoutMenu(){
+ const hour=(tod*24)%24;const night=(hour>=20||hour<4);
+ openMenu('🏴‍☠️ 海賊の隠れ家',[
+  [night?'🌙 夜に潜入してお宝を盗む':'☀ 昼は見張りがいて入れない（夜に来よう）',()=>{
+    if(!night)return;
+    if(Math.random()<.65){const g2=8000+Math.floor(Math.random()*20000);S.gold+=g2;toast('💰 潜入成功！ お宝 '+g2.toLocaleString()+'Gを盗んだ！')}
+    else toast('🚨 見つかった！ 逃げ帰った…');
+  }],
+  ['やめる',()=>{}],
+ ]);
+}
+function shipCustomMenu(back){
+ openMenu('🚢 船のカスタム・船員',[
+  ['✏ 船に名前を付ける（現在：'+(S.shipName||'なし')+'）',()=>{
+    const names=['ミケ丸','タマ号','スズ丸','竜神号','にゃん太丸','黄金の猫号'];
+    openMenu('名前を選ぶ',names.map(n=>[n,()=>{S.shipName=n;toast('🚢 「'+n+'」に決定！');shipCustomMenu(back)}]).concat([['もどる',()=>shipCustomMenu(back)]]));
+  }],
+  ['🎨 船の色を変える（現在：'+(S.shipColor||'標準')+'）',()=>{
+    const cols=['標準','赤','青','緑','金','黒'];
+    openMenu('色を選ぶ',cols.map(c=>[c,()=>{S.shipColor=c;toast('🎨 船の色を'+c+'にした');shipCustomMenu(back)}]).concat([['もどる',()=>shipCustomMenu(back)]]));
+  }],
+  ['🧑‍✈️ 船員を雇う（5,000G/人・現在'+(S.crew||0)+'人・最大3人）',()=>{
+    if((S.crew||0)>=3){toast('船員は最大3人まで');return}
+    if(S.gold<5000){toast('お金が足りない');return}
+    S.gold-=5000;S.crew=(S.crew||0)+1;toast('🧑‍✈️ 船員を雇った！ 航行が速くなり白兵戦で援護してくれる');shipCustomMenu(back);
+  }],
+  ['📦 船倉を確認（魚の上限 '+fishCap()+'匹）',()=>{toast('📦 船倉：魚は最大'+fishCap()+'匹まで（船が大きいほど増える）');shipCustomMenu(back)}],
+  ['もどる',back||(()=>{})],
+ ]);
+}
+
+function seaShootMenu(){
+ const B=seaBattle;if(!B)return;
+ openMenu('どうする？（船体 '+Math.ceil(hullNow())+'/'+hullMax()+'）',[
+  ['▶ 戦闘に戻る',()=>{}],
+  ['⚔ 乗り込んで白兵戦（タイミング切り合い）'+((B.boardCd||0)>0?'（あと'+Math.ceil(B.boardCd)+'秒）':''),()=>{if((B.boardCd||0)>0){B.msg='⚔ 白兵戦は準備中…あと'+Math.ceil(B.boardCd)+'秒';return}B.boardCd=6;startBoarding()}],
+  ['🔧 薬草で修理',()=>{ensureRPG();if((S.rpg.bag.potion||0)>0){S.rpg.bag.potion--;const heal=Math.round(hullMax()*.35);S.hull=Math.min(hullMax(),hullNow()+heal);B.msg='🔧 修理した！ 船体+'+heal}else B.msg='薬草が無い！'}],
+  ['🏃 逃げる'+((B.fleeCd||0)>0?'（あと'+Math.ceil(B.fleeCd)+'秒）':''),()=>{if((B.fleeCd||0)>0){B.msg='🏃 まだ逃げられない…あと'+Math.ceil(B.fleeCd)+'秒';return}const chance=.45+((S.boatTier||0)*.1);if(Math.random()<chance){seaBattle=null;mode='play';say('💨 振り切って逃げた！')}else{B.fleeCd=5;B.efireT=Math.min(B.efireT||0,.25);B.msg='逃げ切れない！ 敵が撃ってくる！'}}],
+ ]);
+}
+function ammo(){S.ammo=S.ammo||{stone:30,gun:200,cannon:20};return S.ammo}
+function shipUp(k){S.shipUp=S.shipUp||{armor:0,gun:0,engine:0};return S.shipUp[k]||0}
+function seaParticles(B,x,y,c,n,sp){B.parts=B.parts||[];for(let i=0;i<n;i++){const a=Math.random()*6.283,v=(sp||90)*(0.4+Math.random());B.parts.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v-40,t:.5+Math.random()*.4,c,r:2+Math.random()*3})}}
+function seaUpdate(dt){
+ const B=seaBattle;if(!B||menu)return;
+ const w=seaWeapon();
+ B.t=(B.t||0)+dt;B.shake=Math.max(0,B.shake-dt);B.inv=Math.max(0,B.inv-dt);B.slowT=Math.max(0,(B.slowT||0)-dt);B.boardCd=Math.max(0,(B.boardCd||0)-dt);B.fleeCd=Math.max(0,(B.fleeCd||0)-dt);B.chargeCd=Math.max(0,(B.chargeCd||0)-dt);
+ B.ey=B.ey===undefined?88:B.ey;
+ const enraged=B.ehp<B.emax*.35;
+ // 自船移動
+ const dx=(K.r-K.l)+joy.x,dy=(K.d-K.u)+joy.y;
+ const spd=330*(1+shipUp('engine')*.15)*(B.slowT>0?.45:1);
+ B.px=Math.max(50,Math.min(VW-50,B.px+dx*spd*dt));
+ B.py=Math.max(VH*.55,Math.min(VH-56,(B.py||VH-96)+dy*220*dt*(B.slowT>0?.45:1)));
+ // 敵パターン切替
+ B.patT=(B.patT===undefined?3.2:B.patT)-dt;
+ if(B.patT<=0){B.pat=((B.pat||0)+1)%3;B.patT=enraged?2.4:3.4;
+  B.msg=B.kind==='pirate'?['🏴‍☠️ 扇状砲撃！','🏴‍☠️ 突進してくる！ 避けろ！','🏴‍☠️ 爆雷を落としてきた！'][B.pat]
+   :['🎣 銛を投げてくる！','🎣 網を投げてきた！ 当たると遅くなる','🎣 扇状に撃ってくる！'][B.pat];}
+ if(B.kind==='pirate'&&B.pat===1){ // 突進
+  B.ex+=(B.px-B.ex)*Math.min(1,dt*1.4);B.ey=Math.min(VH*.52,B.ey+130*dt);
+  if(B.inv<=0&&Math.hypot(B.ex-B.px,B.ey-B.py)<74){S.hull=hullNow()-16;B.inv=1;B.shake=.6;bp(80,.4);seaParticles(B,B.px,B.py,'#ffb35a',18,140);B.msg='💥 体当たりされた！ 船体'+Math.ceil(hullNow())+'/'+hullMax();if(S.hull<=0){seaLose();return}}
+ }else{
+  B.ex+=B.edir*(46+(S.boatTier||0)*9)*(enraged?1.5:1)*dt;
+  if(B.ex>VW-110)B.edir=-1;if(B.ex<110)B.edir=1;
+  B.ey+=(88-B.ey)*Math.min(1,dt*2);
+ }
+ // 自分の射撃：機銃は長押し連射、スリング／大砲は溜め撃ち
+ const gunMul=1+shipUp('gun')*.2;
+ B.fireT-=dt;
+ if(w.kind==='gun'){
+  if(K.a&&B.fireT<=0){if(ammo().gun<2){if(!B.ammoWarn){B.ammoWarn=true;B.msg='🔫 機銃の弾が無い！ 白兵戦か逃げよう'}}else{ammo().gun-=2;B.shots.push({x:B.px-14,y:B.py-40,vx:-24,vy:-560,r:3,dmg:4*gunMul,c:'#ffe36a'},{x:B.px+14,y:B.py-40,vx:24,vy:-560,r:3,dmg:4*gunMul,c:'#ffe36a'});B.fireT=.13;bp(720,.04);seaParticles(B,B.px,B.py-38,'#fff2b0',2,50)}}
+ }else{
+  if(K.a&&(B.chargeCd||0)<=0){B.charge=Math.min(1,(B.charge||0)+dt/1.1)}
+  else if(B.charge>0){
+   const ch=B.charge;B.charge=0;B.chargeCd=.6;
+   if(w.kind==='sling'){if(ammo().stone<1){B.msg='🪨 石が無い！ 白兵戦か逃げよう'}else{ammo().stone--;B.shots.push({x:B.px,y:B.py-46,vx:0,vy:-430-ch*220,r:6+ch*5,dmg:(9+ch*26)*gunMul,c:'#c9a86a'});bp(320,.1)}}
+   else{if(ammo().cannon<1){B.msg='💣 砲弾が無い！ 白兵戦か逃げよう'}else{ammo().cannon--;B.shots.push({x:B.px,y:B.py-52,vx:0,vy:-400-ch*160,r:11+ch*9,dmg:(30+ch*65)*gunMul,c:'#333'});(ammo().gun>=2?(ammo().gun-=2,B.shots.push({x:B.px-26,y:B.py-36,vx:-40,vy:-540,r:3,dmg:4*gunMul,c:'#ffe36a'},{x:B.px+26,y:B.py-36,vx:40,vy:-540,r:3,dmg:4*gunMul,c:'#ffe36a'})):0);bp(95,.35);B.shake=Math.max(B.shake,.12+ch*.2)}}
+   seaParticles(B,B.px,B.py-40,'#dff2ff',6,80);
+  }
+ }
+ // 仲間の援護射撃
+ B.supT=(B.supT||1)-dt;
+ if(B.supT<=0){B.supT=1.15;const n=Math.min(4,(S.party||[]).length);
+  for(let i=0;i<n;i++)B.shots.push({x:B.px+(i-(n-1)/2)*44,y:B.py-24,vx:0,vy:-500,r:3,dmg:3*gunMul,c:'#9fe8ff'})}
+ // 敵の射撃（パターン別）
+ B.efireT-=dt;
+ if(B.efireT<=0&&!(B.kind==='pirate'&&B.pat===1)){
+  const wanted=B.kind==='pirate'?1+Math.min(5,S.pirateStreak||0)*.12:1;
+  if(B.kind==='pirate'&&B.pat===2){ // 爆雷
+   B.efireT=1.5;B.eshots.push({x:B.ex,y:B.ey+30,vx:(Math.random()-.5)*60,vy:95,r:13,dmg:18*wanted,bomb:true});
+  }else if(B.kind==='fisherman'&&B.pat===0){ // 銛
+   B.efireT=enraged?.75:1.05;const ang=Math.atan2(B.py-B.ey,B.px-B.ex);
+   B.eshots.push({x:B.ex,y:B.ey+20,vx:Math.cos(ang)*340,vy:Math.sin(ang)*340,r:5,dmg:8,harpoon:true});
+  }else if(B.kind==='fisherman'&&B.pat===1){ // 網
+   B.efireT=1.7;const ang=Math.atan2(B.py-B.ey,B.px-B.ex);
+   B.eshots.push({x:B.ex,y:B.ey+20,vx:Math.cos(ang)*215,vy:Math.sin(ang)*215,r:16,dmg:2,net:true});
+  }else{ // 扇状
+   B.efireT=(enraged?.72:1.05)+Math.random()*.4;
+   const n=(B.kind==='pirate'?3:2)+(enraged?2:0);
+   for(let i=0;i<n;i++){const ang=Math.atan2(B.py-B.ey,B.px-B.ex)+(i-(n-1)/2)*.22;const sp=185+Math.random()*45;
+    B.eshots.push({x:B.ex,y:B.ey+30,vx:Math.cos(ang)*sp,vy:Math.sin(ang)*sp,r:6,dmg:(B.kind==='pirate'?9:6)*wanted})}
+  }
+  bp(150,.15);
+ }
+ // 弾と命中
+ for(const s of B.shots){s.x+=s.vx*dt;s.y+=s.vy*dt;
+  if(Math.abs(s.x-B.ex)<84&&s.y>B.ey-62&&s.y<B.ey+62){s.dead=true;B.ehp-=s.dmg;B.shake=Math.max(B.shake,.14);bp(240,.06);seaParticles(B,s.x,s.y,'#ffb35a',5,110)}}
+ B.shots=B.shots.filter(s=>!s.dead&&s.y>-20);
+ for(const s of B.eshots){s.x+=s.vx*dt;s.y+=s.vy*dt;
+  const hitR=s.bomb?56:s.net?46:40;
+  if(B.inv<=0&&Math.hypot(s.x-B.px,s.y-B.py)<hitR){s.dead=true;
+   if(s.net){B.slowT=3;B.msg='🕸 網にかかった！ 動きが遅い！'}
+   S.hull=hullNow()-s.dmg;B.inv=.7;B.shake=.45;bp(110,.3);seaParticles(B,B.px,B.py,s.bomb?'#ff8a5a':'#dff2ff',s.bomb?22:10,150);
+   if(!s.net)B.msg='💥 被弾！ 船体'+Math.ceil(hullNow())+'/'+hullMax();
+   if(S.hull<=0){seaLose();return}}}
+ B.eshots=B.eshots.filter(s=>!s.dead&&s.y<VH+20&&s.x>-20&&s.x<VW+20);
+ B.parts=(B.parts||[]).filter(p=>(p.t-=dt)>0);
+ for(const p of B.parts){p.x+=p.vx*dt;p.y+=p.vy*dt;p.vy+=260*dt}
+ if(B.ehp<=0){seaWin();return}
+ if(P.b)seaShootMenu();
+}
+function drawSea(){
+ const B=seaBattle;if(!B)return;
+ g.fillStyle='#2a7ab8';g.fillRect(0,0,VW,VH);
+ g.fillStyle='#3a94d4';
+ const off=(time*55)%48;
+ for(let y=-48+off;y<VH;y+=48)g.fillRect(0,y,VW,5);
+ const sx=B.shake>0?(Math.random()-.5)*12:0;
+ g.save();g.translate(sx,0);
+ const eim=SEA_ART_IMG[B.kind==='pirate'?'pirateSide':'fishermanSide'];
+ if(eim&&eim.complete&&eim.naturalWidth){const ew=B.kind==='pirate'?230:150,eh=ew*eim.naturalHeight/eim.naturalWidth;g.drawImage(eim,B.ex-ew/2,(B.ey||88)-eh/2,ew,eh)}
+ else txt('⛵',B.ex,B.ey||88,'#fff',84,'center');
+ const t=S.boatTier||0;
+ const pim=SEA_ART_IMG[['tarai','boat1','cruiser','yacht','jet'][t]||'tarai'];
+ const py=B.py||VH-96;
+ if(!(B.inv>0&&Math.floor(time*14)%2===0)){
+  if(pim&&pim.complete&&pim.naturalWidth){const pw=[120,175,195,210,225][t]||120,ph=pw*pim.naturalHeight/pim.naturalWidth;g.drawImage(pim,B.px-pw/2,py-ph/2,pw,ph)}
+  else txt('⛵',B.px,py,'#fff',72,'center');
+ }
+ for(const s of B.shots){g.fillStyle=s.c;g.beginPath();g.arc(s.x,s.y,s.r,0,6.283);g.fill()}
+ for(const s of B.eshots){if(s.net){g.strokeStyle='rgba(255,255,255,.85)';g.lineWidth=2;g.beginPath();g.arc(s.x,s.y,s.r,0,6.283);g.stroke();g.beginPath();g.moveTo(s.x-s.r,s.y);g.lineTo(s.x+s.r,s.y);g.moveTo(s.x,s.y-s.r);g.lineTo(s.x,s.y+s.r);g.stroke()}else{g.fillStyle=s.harpoon?'#cfe8ff':'#2b2b33';g.beginPath();g.arc(s.x,s.y,s.r,0,6.283);g.fill();g.fillStyle='#ff8a5a';g.beginPath();g.arc(s.x,s.y,s.r*.45,0,6.283);g.fill()}}
+ for(const pt of (B.parts||[])){g.globalAlpha=Math.max(0,Math.min(1,pt.t*2));g.fillStyle=pt.c;g.beginPath();g.arc(pt.x,pt.y,pt.r,0,6.283);g.fill()}g.globalAlpha=1;
+ if(B.charge>0){g.fillStyle='rgba(0,0,0,.55)';g.fillRect(B.px-42,B.py+34,84,10);g.fillStyle=B.charge>=1?'#ff5a5a':'#ffd76a';g.fillRect(B.px-40,B.py+36,80*B.charge,6)}
+ g.restore();
+ const bar=(x,y,w2,v,mx,c,label)=>{g.fillStyle='rgba(0,0,0,.55)';g.fillRect(x-2,y-2,w2+4,16);g.fillStyle=c;g.fillRect(x,y,w2*Math.max(0,Math.min(1,v/mx)),12);txt(label,x+w2/2,y-18,'#fff',11,'center')};
+ bar(VW/2-110,34,220,B.ehp,B.emax,'#ff6a6a',(B.kind==='pirate'?'海賊船':'漁師船')+' '+Math.max(0,Math.ceil(B.ehp))+'/'+B.emax);
+ bar(16,VH-34,190,hullNow(),hullMax(),'#6aff8a','船体 '+Math.ceil(hullNow())+'/'+hullMax());
+ txt(B.msg,VW/2,58,'#fff',13,'center');
+ txt('←→移動　'+(seaWeapon().kind==='gun'?'A長押しで機銃':'A溜めて離すと'+seaWeapon().name)+'　Bでメニュー　弾薬 🪨'+ammo().stone+' 🔫'+ammo().gun+' 💣'+ammo().cannon,VW/2,VH-16,'#dff2ff',11,'center');
+}
+
+function seaWin(){
+ const B=seaBattle;seaBattle=null;mode='play';seaSpawnT=Math.min(seaSpawnT,7);const _onWin=B.onWin;
+ if(B.kind==='pirate'){
+  const gold=3000+Math.round(Math.random()*7000)*(1+(S.boatTier||0));
+  S.gold+=gold;S.smuggle=(S.smuggle||0)+1;if(!S.treasureMap&&Math.random()<.4){S.treasureMap=true;S.treasureSeed=Math.floor(Math.random()*3)}S.pirateStreak=(S.pirateStreak||0)+1;
+  say(['🏴‍☠️ 海賊船を撃退した！（'+S.pirateStreak+'連勝・賞金首ランク'+Math.min(5,S.pirateStreak)+'）','💰 お宝 '+gold.toLocaleString()+'G と 📦密輸品×1 を手に入れた！','密輸品は砂漠バザールで高く売れる。連勝するほど強い海賊が来るよ。']);
+  if(_onWin)setTimeout(_onWin,400);
+ }else{
+  S.fishermanBlessDay=gameDayNum();S.fishermanFriend=(S.fishermanFriend||0)+1;
+  const info=['漁師「南の海は夏に禁漁になる。気をつけな」','漁師「夜の海は海賊が多いぞ」','漁師「大物の魚影はロマンだ。近づいて釣ってみな」','漁師「密猟危険度が高いと監視員が来るぞ」'][Math.floor(Math.random()*4)];
+  say(['🎣 漁師船に勝った！（漁師との絆 Lv'+S.fishermanFriend+'）','漁師「まいった…ここはお前の漁場だ」','今日はこの海でレア魚が出やすくなった！',info]);
+ }
+}
+function seaLose(){
+ const B=seaBattle;seaBattle=null;mode='play';
+ const lost=Math.min(S.gold,Math.round(S.gold*.15)+500);
+ S.gold-=lost;const taken=Math.min(5,S.inv.length);S.inv.splice(S.inv.length-taken,taken);
+ S.hull=Math.round(hullMax()*.4);S.boat=false;S.pirateStreak=0;
+ const port=TOWNS.find(t=>t.art==='port');if(port){pl.x=port.x;pl.y=port.y+60}
+ say(['💥 船が大破した…','気がつくと港町ミャオポートに流れ着いていた。','修理費と奪われた分で '+lost.toLocaleString()+'G 失った'+(taken?'、魚'+taken+'匹も…':'')+'。']);
+}
+
 function chaseUpdate(dt){
  const C=chase;if(!C)return;
  C.t+=dt;C.inv=Math.max(0,C.inv-dt);C.shake=Math.max(0,C.shake-dt);
@@ -2631,7 +3576,7 @@ function drawChase(){
 }
 function endFish(m){fs=null;fishFightVideoTick();$('fight').style.display='none';zoom=1;rs();if(ferryFishing){ferryFishing=false;if(ferryOrigin){pl.x=ferryOrigin.x;pl.y=ferryOrigin.y;pl.d=ferryOrigin.d}ferryOrigin=null;mode='play'}else if(dungeonFishing&&dungeon){dungeonFishing=false;if(dungeonFishingOrigin){pl.x=dungeonFishingOrigin.x;pl.y=dungeonFishingOrigin.y;pl.d=dungeonFishingOrigin.d}dungeonFishingOrigin=null;mode='dungeon'}else mode='play';bp(200,.25);if(m)say(m)}
 function land(){const f=FISH[fs.id],l=fs.len,nw=!S.rec[fs.id],isRecord=!nw&&l>S.rec[fs.id],instant=!!fs.instantCatch;if(!instant)wearLine(.15+(fs.str||3)*.06);
- if(f[0]==='古代の超巨龍'){const _id=fs.id;endFish();startDragonBattle(_id,l);return}S.stats=S.stats||{wins:0,fish:0};S.stats.fish++;S.inv.push({i:fs.id,l});if(nw||S.rec[fs.id]<l)S.rec[fs.id]=l;const fishExpInfo=instant?{gain:0,before:S.fishLv,after:S.fishLv,levelUp:false,techniques:[],areas:[]}:gainFishingExp(f,l,nw,isRecord);if(S.tour)S.tour.s+=l;const questDone=advanceNpcQuest('fishCaught',{name:f[0],area:f[1],zone:(!ferryFishing&&!dungeonFishing&&fishingZone())?fishingZone().id:null});storyOnCatch(fs.id,l);const _poachSpot=fs.poachArea;endFish();poachOnCatch(f,l,_poachSpot);if(!instant&&!dungeonFishing&&!ferryFishing)gyokyoSizeCheck(f,l,_poachSpot);if(questDone){const done=S.npcQuests.active.filter(a=>{const q=NPC_QUESTS[a.id];return q&&a.count>=q.count}).map(a=>NPC_QUESTS[a.id].title);say(`クエスト達成！「${done.join('」「')}」\n依頼主のところへ戻って報酬を受け取ろう！`)}jump=1;for(let i=0;i<14;i++)PR.push({x:pl.x,y:pl.y-16,vx:(Math.random()-.5)*70,vy:-45-Math.random()*40,l:.9});
+ if(f[0]==='古代の超巨龍'){const _id=fs.id;endFish();startDragonBattle(_id,l);return}S.stats=S.stats||{wins:0,fish:0};S.stats.fish++;S.inv.push({i:fs.id,l});if(nw||S.rec[fs.id]<l)S.rec[fs.id]=l;const fishExpInfo=instant?{gain:0,before:S.fishLv,after:S.fishLv,levelUp:false,techniques:[],areas:[]}:gainFishingExp(f,l,nw,isRecord);if(S.tour)S.tour.s+=S.tour.speed?1:l;if(S.trialActive){const _t=S.trialActive;if((_t===5&&f[0].includes('コイ'))||(_t===10&&l>=80)||(_t===15&&(f[7]&1))||(_t===20&&f[0]==='竜神')||(_t===25&&l>=150))S.trialMet=true}const questDone=advanceNpcQuest('fishCaught',{name:f[0],area:f[1],zone:(!ferryFishing&&!dungeonFishing&&fishingZone())?fishingZone().id:null});storyOnCatch(fs.id,l);const _poachSpot=fs.poachArea;endFish();poachOnCatch(f,l,_poachSpot);if(!instant&&!dungeonFishing&&!ferryFishing)gyokyoSizeCheck(f,l,_poachSpot);if(questDone){const done=S.npcQuests.active.filter(a=>{const q=NPC_QUESTS[a.id];return q&&a.count>=q.count}).map(a=>NPC_QUESTS[a.id].title);say(`クエスト達成！「${done.join('」「')}」\n依頼主のところへ戻って報酬を受け取ろう！`)}jump=1;for(let i=0;i<14;i++)PR.push({x:pl.x,y:pl.y-16,vx:(Math.random()-.5)*70,vy:-45-Math.random()*40,l:.9});
  jg(f[7]&1?[523,659,784,1047,784,1047]:[784,988]);$('pop').innerHTML=`<div style="font-size:48px">${f[1]===9?'🌊':(f[7]&1?'🐉':'🐟')}</div>${f[1]===9?'沖合の深海魚！<br>':''}${f[0]}<br>${l}cm`+(f[7]&1?'<br>★ぬし！★':nw?'<br>NEW!':isRecord?'<br>自己記録更新！':'')+(instant?`<br><span style="font-size:15px">✨ 格下即釣り（釣り経験値なし）</span>`:`<br><span style="font-size:15px">🎣 釣り経験値 +${fishExpInfo.gain}（Lv${S.fishLv}／次まで ${S.fishLv>=FISH_LEVEL_MAX?'MAX':fishExpToNext().toLocaleString()+' EXP'}）</span>`);$('pop').style.display='block';setTimeout(()=>$('pop').style.display='none',2400);showFishingLevelUp(fishExpInfo);
  if(f[0]=='竜神'){S.clear=1;say(['…竜神は ミケを みつめ しずかに うみへ もどった。','～ THE END ～  (つりは つづけられるにゃ)'])}}
 function fishMoveType(name){if(/マグロ|カツオ|カジキ|サワラ|ブリ|ヒラマサ|カンパチ|シイラ|サメ/.test(name))return 'dash';if(/バス|ライギョ|トラウト|ニジマス|ヤマメ|イワナ|アマゴ/.test(name))return 'jump';if(/ナマズ|コイ|フナ|ヘラ|ソウギョ|ハクレン|コクレン|ドジョウ|カレイ|ヒラメ/.test(name))return 'dive';if(/ウナギ|アナゴ/.test(name))return 'shake';if(/アユ|ワカサギ|ハヤ|メダカ|タナゴ|モロコ|イワシ|サンマ|アジ|サバ|キス|ハゼ/.test(name))return 'dart';return 'normal'}
@@ -3098,8 +4043,8 @@ function jobStats(a){const d=jobDef(a.job),l=Math.max(0,(a.jobLv||1)-1),pct=Math
 function partyAvgStat(k){const ms=dqPartyMembers();return ms.reduce((s,m)=>s+(m[k]||8),0)/Math.max(1,ms.length)}
 function escapeChance(){return Math.min(.85,.5+partyAvgStat('agi')*.004+partyAvgStat('luk')*.002)}
 function critChance(a){return Math.min(.3,.03+((a&&a.luk)||8)*.002)}
-function applyJobStats(a,full){const s=jobStats(a);a.max=s.max;a.atk=s.atk;a.def=s.def;if(a!==S.rpg){const gb=memberGearBonus(a);a.atk+=gb.atk;a.def+=gb.def}a.agi=s.agi;a.luk=s.luk;a.int=s.int;if(a===S.rpg){S.rpg.maxMp=s.mp;S.rpg.mp=full?s.mp:Math.min(S.rpg.mp??s.mp,s.mp)}else{a.maxSp=s.mp;a.sp=full?s.mp:Math.min(a.sp??s.mp,s.mp)}a.hp=full?s.max:Math.min(a.hp??s.max,s.max);a._statKey=a.job+'/'+(a.jobLv||1)+'/'+(a.mpBonus||0)+'/'+(a.jobHpBonus||0)+'/'+(a.jobStatBonusPct||0)}
-function syncJobStats(a){migrateJobBonuses(a);if(a._statKey!==a.job+'/'+(a.jobLv||1)+'/'+(a.mpBonus||0)+'/'+(a.jobHpBonus||0)+'/'+(a.jobStatBonusPct||0))applyJobStats(a,false)}
+function applyJobStats(a,full){const s=jobStats(a);a.max=s.max;a.atk=s.atk;a.def=s.def;if(a!==S.rpg){const gb=memberGearBonus(a);a.atk+=gb.atk;a.def+=gb.def}if((a.bond||0)>=10)a.atk=Math.round(a.atk*1.1);if(S.cookBuffDay===gameDayNum())a.atk=Math.round(a.atk*1.1);a.agi=s.agi;a.luk=s.luk;a.int=s.int;if(a===S.rpg){S.rpg.maxMp=s.mp;S.rpg.mp=full?s.mp:Math.min(S.rpg.mp??s.mp,s.mp)}else{a.maxSp=s.mp;a.sp=full?s.mp:Math.min(a.sp??s.mp,s.mp)}a.hp=full?s.max:Math.min(a.hp??s.max,s.max);a._statKey=a.job+'/'+(a.jobLv||1)+'/'+(a.mpBonus||0)+'/'+(a.jobHpBonus||0)+'/'+(a.jobStatBonusPct||0)+'/'+((a.bond||0)>=10?1:0)+'/'+(S.cookBuffDay||0)}
+function syncJobStats(a){migrateJobBonuses(a);if(a._statKey!==a.job+'/'+(a.jobLv||1)+'/'+(a.mpBonus||0)+'/'+(a.jobHpBonus||0)+'/'+(a.jobStatBonusPct||0)+'/'+((a.bond||0)>=10?1:0)+'/'+(S.cookBuffDay||0))applyJobStats(a,false)}
 function learnJobSkills(a,announce){const d=jobDef(a.job);a.skills=a.skills||[];const add=n=>{if(n&&!a.skills.includes(n)){a.skills.push(n);if(announce&&typeof dungeonMsg!=='undefined')dungeonMsg+=` 新特技「${n}」を習得！`}};add(a.innate);add(d.basic);for(const lv of JOB_SKILL_LVS)if((a.jobLv||1)>=lv)add(d.skills[lv])}
 function jobHistoryMax(a,j){return Math.max((a.jobHistory||{})[j]||0,a.job===j?(a.jobLv||1):0)}
 const JOB_FAMILY={'せんし':'せんし','けんごう':'せんし','けんせい':'せんし','まほうつかい':'まほうつかい','だいまどうし':'まほうつかい','しんまどうし':'まほうつかい','そうりょ':'そうりょ','だいそうじょう':'そうりょ','せいじゃ':'そうりょ','ぶとうか':'ぶとうか','ぶじん':'ぶとうか','ぶしん':'ぶとうか','とうぞく':'とうぞく','かいとう':'とうぞく','げんえい':'とうぞく','かりゅうど':'かりゅうど','すないぱー':'かりゅうど','てんしゃ':'かりゅうど','ぎんゆうしじん':'ぎんゆうしじん','うたひめ':'ぎんゆうしじん','せいかひめ':'ぎんゆうしじん','おどりこ':'おどりこ','まいひめ':'おどりこ','てんまいひめ':'おどりこ','しょうにん':'しょうにん','だいしょうにん':'しょうにん','ざいばつ':'しょうにん','あそびにん':'あそびにん','けんじゃ':'まほうつかい','だいけんじゃ':'まほうつかい','竜騎士':'せんし','暗黒騎士':'せんし','聖騎士':'せんし','魔剣士':'せんし','召喚士':'まほうつかい','元素術士':'まほうつかい','時空術士':'まほうつかい','賢者王':'まほうつかい','白魔導士':'そうりょ','黒魔導士':'まほうつかい','獣王':'ぶとうか','忍者':'とうぞく','影武者':'とうぞく','神弓士':'かりゅうど','狩神':'かりゅうど','吟遊英雄':'ぎんゆうしじん','舞踏神':'おどりこ','富豪王':'しょうにん','運命師':'あそびにん','錬金術師':'しょうにん','猫神覇王':'ぶとうか','創世魔導神':'まほうつかい'};
@@ -3615,7 +4560,7 @@ function makeDungeonFloor(floor){
  const bossFloor=floor%10===0||floor===99;
  function spawnAt(){const cells=[];for(let y=1;y<H-1;y++)for(let x=1;x<W-1;x++)if(map[y][x]===0&&Math.hypot(x*16+8-start.x,y*16+8-start.y)>=65&&Math.hypot(x*16+8-stair.x,y*16+8-stair.y)>=45)cells.push({x:x*16+8,y:y*16+8});return cells.length?cells[Math.random()*cells.length|0]:{x:start.x,y:start.y}}
  for(let i=0;i<Math.min(42,Math.round(Math.min(5+Math.floor(floor/2),14)*Math.sqrt((W*H)/651)));i++){
-  const t=pool[Math.random()*pool.length|0],pos=spawnAt(),scale=1+floor*.075;
+  const t=pool[Math.random()*pool.length|0],pos=spawnAt(),scale=(1+floor*.075)*(1+(S.ngPlus||0)*.15);
   enemies.push({name:t[0],kind:t[1],x:pos.x,y:pos.y,hp:Math.round(t[2]*scale*1.9),max:Math.round(t[2]*scale*1.9),atk:Math.round((t[3]+floor*.65)*1.6),def:Math.floor(floor*.2)+1,exp:t[4]+floor*2,gold:8+floor*7,color:t[5],cool:Math.random(),boss:false,poisonChance:t[1]==='spider'?.22:t[1]==='snake'?.25:t[1]==='plant'?.2:t[1]==='mushroom'?.15:t[1]==='demon'?.12:0,blindChance:t[1]==='wisp'?.12:t[1]==='ghost'?.18:t[1]==='eye'?.15:0});
  }
  // 低HP・高回避で逃げ回る希少種。倒せばレア道具を確定で落とす。
@@ -3663,7 +4608,7 @@ function enterDungeonNextFloor(nextFloor,style){
  }else{
   dungeon=makeDungeonFloor(nextFloor);dungeon.combatStyle=style;
  }
- dungeon.combatStyle=style;if(carriedLight)dungeon.light=carriedLight;dungeon.dir=dungeonSnapCardinal(Math.atan2(dungeon.stair.y-dungeon.y,dungeon.stair.x-dungeon.x));dungeon.battle=null;dungeon.battleEnemies=[];placeDungeonParty();revealDungeon();if(style===3)prepareDQEnemyGroups();
+ dungeon.combatStyle=style;if(dungeon.floor>100)S.abyssBest=Math.max(S.abyssBest||0,dungeon.floor-100);if(carriedLight)dungeon.light=carriedLight;dungeon.dir=dungeonSnapCardinal(Math.atan2(dungeon.stair.y-dungeon.y,dungeon.stair.x-dungeon.x));dungeon.battle=null;dungeon.battleEnemies=[];placeDungeonParty();revealDungeon();if(style===3)prepareDQEnemyGroups();
  dungeonMsg=dungeon.isFishingArea?`地下${floorLabel(dungeon.floor)}階の合間・地底の釣り場`:`地下${floorLabel(dungeon.floor)}階へ進んだ！`;
  if(!dungeon.isFishingArea)say(`地下${floorLabel(dungeon.floor)}階へ進んだ！`);
 }
@@ -4068,7 +5013,7 @@ function dqPartyDefeatCheck(){
 }
 function floorLabel(f){return f>100?'裏'+(f-100):''+f}
 function startDungeon(style=1,floor=1){
- ensureRPG();S.flying=false;dungeon=makeDungeonFloor(floor);dungeon.combatStyle=style;dungeon.dir=dungeonSnapCardinal(Math.atan2(dungeon.stair.y-dungeon.y,dungeon.stair.x-dungeon.x));dungeon.turnWait=0;dungeon.battle=null;dungeon.battleEnemies=[];dungeon.light={type:'none',remaining:0};revealDungeon();placeDungeonParty();if(style===3)prepareDQEnemyGroups();mode='dungeon';inShop=false;dungeonMsg=`地下${floorLabel(floor)}階 / ${style===5?'シューティング':style===6?'ターン制':'戦闘方式'+style}`;$('fight').style.display='none';
+ ensureRPG();if(floor>100)S.abyssBest=Math.max(S.abyssBest||0,floor-100);S.flying=false;dungeon=makeDungeonFloor(floor);dungeon.combatStyle=style;dungeon.dir=dungeonSnapCardinal(Math.atan2(dungeon.stair.y-dungeon.y,dungeon.stair.x-dungeon.x));dungeon.turnWait=0;dungeon.battle=null;dungeon.battleEnemies=[];dungeon.light={type:'none',remaining:0};revealDungeon();placeDungeonParty();if(style===3)prepareDQEnemyGroups();mode='dungeon';inShop=false;dungeonMsg=`地下${floorLabel(floor)}階 / ${style===5?'シューティング':style===6?'ターン制':'戦闘方式'+style}`;$('fight').style.display='none';
  const guide=style===5?'一人称視点の迷宮にゃ。敵に遭遇するとシューティングバトルになるにゃ。A長押しで連射、Bでコマンド（一時停止）だよ。右上のミニマップで探索済み通路と階段を確認できるよ。':'一人称視点の迷宮にゃ。上下で1マス移動、左右で90度旋回。敵に遭遇するとターン制バトルになるにゃ。右上のミニマップで探索済み通路と階段を確認できるよ。';
  say(`地下${floorLabel(floor)}階に入った！ ${guide} 宝箱はA、メニューは☰にゃ。`);
 }
@@ -4138,7 +5083,7 @@ function dungeonLoot(item){if(!item||item.taken)return;item.taken=true;const b=S
 function dungeonPuddleFish(){
  if(!dungeon||!dungeon.isFishingArea||!dungeon.lake){say('ここには釣りのできる水辺がないにゃ。');return}
  ensureFishingLevel(false);ensureLine();if(S.lineMeters<20){say(`糸が残り${S.lineMeters.toFixed(1)}mしかないにゃ。地上の釣具屋で巻き替えよう。`);return}const fishArea=dungeonFishArea();if(!fishAreaUnlocked(fishArea)){fishAreaLockedSay(fishArea);return}
- if(S.inv.length>=40){say('魚かごがいっぱいにゃ。地上で売ってきてな。');return}
+ if(S.inv.length>=fishCap()){say('魚かごがいっぱいにゃ。地上で売ってきてな。');return}
  if(!S.bait.some(n=>n>0)){say('釣りエサがないにゃ。地上の店で買ってきてな。');return}
  const tx=Math.floor(dungeon.x/16),ty=Math.floor(dungeon.y/16),lake=dungeon.lake;
  const edges=[];for(let y=lake.y1;y<=lake.y2;y++)for(let x=lake.x1;x<=lake.x2;x++){
@@ -5512,7 +6457,24 @@ function vehicleShopMenu(back){const backFn=back||shopMenu;ensureRPG();S.boatOwn
  const rows=[];
  BOATS.forEach((b,i)=>{const owned=S.boatOwned.includes(i);rows.push([`⛵ ${b.name} ${owned?(S.boatTier===i?'（使用中）':'（購入済）'):'価格 '+b.price.toLocaleString()+'G'} 速度${b.speed}`,()=>{if(owned){S.boatTier=i;say(`${b.name}を使うことにしたにゃ！`,()=>vehicleShopMenu(backFn))}else if(S.gold<b.price){say('Gが足りないにゃ…',()=>vehicleShopMenu(backFn))}else{S.gold-=b.price;S.boatOwned.push(i);S.boatTier=i;say(`${b.name}を購入したにゃ！`,()=>vehicleShopMenu(backFn))}}])});
  VEHICLES.forEach(v=>{const owned=S.vehOwned.includes(v.key);rows.push([`🚗 ${v.name} ${owned?(S.vehicle===v.key?'（使用中）':'（購入済）'):'価格 '+v.price.toLocaleString()+'G'} 速度x${v.mult}`,()=>{if(owned){S.vehicle=v.key;S.riding=true;say(`${v.name}に乗るにゃ！`,()=>vehicleShopMenu(backFn))}else if(S.gold<v.price){say('Gが足りないにゃ…',()=>vehicleShopMenu(backFn))}else{S.gold-=v.price;S.vehOwned.push(v.key);S.vehicle=v.key;S.riding=true;say(`${v.name}を購入したにゃ！`,()=>vehicleShopMenu(backFn))}}])});
+ rows.push(['🚢 船のカスタム・船員・船倉',()=>shipCustomMenu(()=>vehicleShopMenu(backFn))]);
  rows.push([`🛩 飛空艇 竜神号 ${S.airshipOwned?'（購入済）':'価格 50,000,000G'} 空を飛べる`,()=>{if(S.airshipOwned){say('飛空艇は 外で メニューの「🛩 飛空艇で飛ぶ」から 飛べるにゃ！',()=>vehicleShopMenu(backFn))}else if(S.gold>=50000000){S.gold-=50000000;S.airshipOwned=true;say('飛空艇 竜神号を 手に入れたにゃ！！ 外で メニューの「🛩 飛空艇で飛ぶ」を 選ぶと 空を 飛べるにゃ！',()=>vehicleShopMenu(backFn))}else say('お金が 足りないにゃ…',()=>vehicleShopMenu(backFn))}]);
+ rows.push([`🔧 船の修理（船体 ${Math.ceil(hullNow())}/${hullMax()}・${Math.max(0,Math.round((hullMax()-hullNow())*30)).toLocaleString()}G）`,()=>{const cost=Math.round((hullMax()-hullNow())*30);if(cost<=0)say('ゴロー「船はピカピカだよ」',()=>vehicleShopMenu(backFn));else if(S.gold<cost)say('ゴロー「修理費が足りないね…」',()=>vehicleShopMenu(backFn));else{S.gold-=cost;S.hull=hullMax();say('ゴロー「直したよ！ 船体は満タンだ」',()=>vehicleShopMenu(backFn))}}]);
+ for(const [k,label,base] of [['armor','🛡 装甲強化（船体+25%）',80000],['gun','💣 砲台強化（攻撃+20%）',100000],['engine','⚙ エンジン強化（移動+15%）',60000]]){
+  const lv=shipUp(k),cost=base*(lv+1);
+  rows.push([lv>=3?label+' Lv3（最大）':label+' Lv'+lv+'→'+(lv+1)+' '+cost.toLocaleString()+'G',()=>{
+   if(lv>=3)say('ゴロー「もう限界まで強化してあるよ」',()=>vehicleShopMenu(backFn));
+   else if(S.gold<cost)say('ゴロー「お金が足りないね…」',()=>vehicleShopMenu(backFn));
+   else{S.gold-=cost;S.shipUp[k]=lv+1;if(k==='armor')S.hull=hullMax();say('ゴロー「強化したよ！ '+label+' Lv'+(lv+1)+'」',()=>vehicleShopMenu(backFn))}
+  }]);
+ }
+ for(const [k,label,price,n] of [['stone','🪨 スリングショットの石',50,20],['gun','🔫 機銃の弾薬',30,100],['cannon','💣 大砲の砲弾',800,5]]){
+  rows.push([label+' ×'+n+'（所持'+ammo()[k]+'）'+(price*n).toLocaleString()+'G',()=>{
+   if(S.gold<price*n)say('ゴロー「お金が足りないね」',()=>vehicleShopMenu(backFn));
+   else{S.gold-=price*n;ammo()[k]+=n;say('ゴロー「まいど！ 弾薬を補充したよ」',()=>vehicleShopMenu(backFn))}
+  }]);
+ }
+ rows.push(['🚩 船の旗を替える',()=>shipFlagMenu(()=>vehicleShopMenu(backFn))]);
  rows.push([`🏃 移動速度：×${S.speedMult||1}`,()=>{cycleSpeed();say('移動速度を ×'+S.speedMult+' にしたにゃ！',()=>vehicleShopMenu(backFn))}]);
  rows.push(['徒歩にする',()=>{S.vehicle=null;S.riding=false;say('徒歩に戻したにゃ。',()=>vehicleShopMenu(backFn))}]);
  rows.push(['もどる',backFn]);
@@ -5920,15 +6882,15 @@ function update(dt){const turnDungeon=mode==='dungeon'&&dungeon&&dungeon.combatS
  if(_ov){if(P.b)goBack();return}
  if(menu){if(P.b){const back=menu.find(it=>it&&it[1]&&/^(もどる|戻る|やめる)/.test(String(it[0]).replace(/^[^\wぁ-んァ-ヶ一-龠]+/,'')));if(back)back[1]();else if(!$('menu').classList.contains('battle-menu'))closeMenu()}return}
  if(S.tour){S.tour.t-=dt;$('tm').textContent='⏱'+Math.max(0,Math.ceil(S.tour.t))+'s  '+S.tour.s+'cm';if(S.tour.t<=0){if(mode=='fish')endFish();tourEnd();return}}
- if(mode==='story'){storyUpdate(dt);return}if(mode=='fish'){fishUpdate(dt);return}if(mode=='chase'){chaseUpdate(dt);return}if(pendingChaseArea!==null&&mode==='play'&&!dlg&&!menu){const _pa=pendingChaseArea;pendingChaseArea=null;startChase(_pa);return}if(mode=='dungeon'){dungeonUpdate(dt);return}
+ if(mode==='story'){storyUpdate(dt);return}if(mode=='fish'){fishUpdate(dt);return}if(mode=='chase'){chaseUpdate(dt);return}if(mode=='sea'){seaUpdate(dt);return}if(mode=='board'){boardUpdate(dt);return}if(pendingChaseArea!==null&&mode==='play'&&!dlg&&!menu){const _pa=pendingChaseArea;pendingChaseArea=null;startChase(_pa);return}if(mode=='dungeon'){dungeonUpdate(dt);return}
  if(mode==='play'&&dungeon&&dungeon.shoot){updateShootBattle(dt);return}
  if(mode==='play'&&dungeon&&dungeon.turn){updateTurnBattle(dt);return}
  if(mode==='play'&&dungeon&&dungeon.battle)return;
   if(mode==='play'&&tickFieldMonsters(dt))return;
- let dx=K.r-K.l+joy.x,dy=K.d-K.u+joy.y,mv=false;cd-=dt;
+ tickSeaShips(dt);tickSeaFun(dt);tickFootprints();let dx=K.r-K.l+joy.x,dy=K.d-K.u+joy.y,mv=false;cd-=dt;
  if(dx||dy){const l=Math.hypot(dx,dy);dx/=l;dy/=l;
   const aqua=aquaRide(),fly=!!S.flying;
-  const base=fly?210:S.boat?boatSpeed():aqua?(onWater()?200:186):swimming?43:62*landMult();
+  const base=fly?210:S.boat?boatSpeed():aqua?(onWater()?200:186):swimming?43:62*landMult()*(S.travelShoes?1.35:1);
   const sp=base*(S.speedMult||1)*dt*Math.min(1,l),nSub=Math.max(1,Math.ceil(sp/8)),ssp=sp/nSub;
   const tryBoatStep=(nx,ny,axis)=>{if(S.boat&&!onWater(nx,ny)){S.boat=false;swimming=false;/* 岸に着いた瞬間に自動で下船 */}if(free(nx,ny)){if(axis==='x')pl.x=nx;else pl.y=ny}};
   let asked=false;
@@ -5953,7 +6915,7 @@ function update(dt){const turnDungeon=mode==='dungeon'&&dungeon&&dungeon.combatS
  if(!inShop&&mode=='play'&&S.party)trailFollow(pl,S.party,dt);
  pl.mv=mv;pl.idle=mv?0:(pl.idle||0)+dt;if(!inShop&&(time*4|0)!=pl.rt){pl.rt=time*4|0;reveal()}
  if(P.a){if(inShop){if(pl.y<130&&Math.abs(pl.x-128)<56)say(['いらっしゃいにゃ！ ねこ宿＆つりぐ屋へようこそ！','お買い物もお泊まりも、ここでまとめてできるにゃ！'],shopMenu);else if(pl.x>190&&pl.y<130){if(S.casinoUnlocked)slot();else say('物置だにゃ。古い竿と網が積んである。')}}
-  else{if(pl.x>1110&&pl.x<1200&&pl.y>220&&pl.y<290){dungeonEntrance();return}else{const fx=pl.x+DX[pl.d]*13,fy=pl.y-5+DY[pl.d]*13,n=NP.find(n=>Math.hypot(n.x-fx,n.y-5-fy)<14);const _town=townNear();if(_town){townMenu(_town);return}const _et=expMaxTree();if(Math.hypot(_et.x-pl.x,_et.y-pl.y)<28){expMaxTalk();return}const si=SP.findIndex((s,i)=>!S.sp.includes(i)&&Math.hypot(s.x-pl.x,s.y-pl.y)<20);if(n){talkToNpc(n)}else if(si>=0)collect(si);else{const tp=TRAVEL_POINTS.find(p=>Math.hypot(p[1]-pl.x,p[2]-pl.y)<20);if(tp)unlockTravel(tp);else{const w=waterAhead();if(w)startFish(w)}}}}}
+  else{if(pl.x>1110&&pl.x<1200&&pl.y>220&&pl.y<290){dungeonEntrance();return}else{const fx=pl.x+DX[pl.d]*13,fy=pl.y-5+DY[pl.d]*13,n=NP.find(n=>Math.hypot(n.x-fx,n.y-5-fy)<14);const _town=townNear();if(_town){townMenu(_town);return}const _et=expMaxTree();if(Math.hypot(_et.x-pl.x,_et.y-pl.y)<28){expMaxTalk();return}const si=SP.findIndex((s,i)=>!S.sp.includes(i)&&Math.hypot(s.x-pl.x,s.y-pl.y)<20);if(n){talkToNpc(n)}else if(si>=0)collect(si);else{const tp=TRAVEL_POINTS.find(p=>Math.hypot(p[1]-pl.x,p[2]-pl.y)<38);if(tp)unlockTravel(tp);else{const w=waterAhead();if(w)startFish(w)}}}}}
  else if(P.b)mainMenu()}
 /* ===== 描画 ===== */
 function title(){const w=VW,h=VH,sy=h*.62,bd=['#0a0a2e','#14123e','#201a56','#322a72','#4a3a8a','#7a4a9a','#c0607a','#f0907a'];
@@ -6769,7 +7731,7 @@ function fieldLightMenu(){ensureRPG();const b=S.rpg.bag;openMenu('🔦 明かり
  ['松明をつける／消す ×'+(b.torch||0),()=>{if(!(b.torch>0)){say('松明を持っていないにゃ。迷宮の道具屋で買えるにゃ。',fieldLightMenu);return}S.fieldLight=S.fieldLight==='torch'?null:'torch';say(S.fieldLight?'松明に火をつけたにゃ。夜でも周りが見やすくなるにゃ。':'松明の火を消したにゃ。')}],
  ['ランタンをつける／消す ×'+(b.lantern||0),()=>{if(!(b.lantern>0)){say('ランタンを持っていないにゃ。迷宮の道具屋で買えるにゃ。',fieldLightMenu);return}S.fieldLight=S.fieldLight==='lantern'?null:'lantern';say(S.fieldLight?'ランタンを灯したにゃ。夜道も安心にゃ。':'ランタンの火を消したにゃ。')}],
  ['もどる',mainMenu]])}
-function draw(){renderQuestTracker();$('d3d').style.display=(mode==='dungeon'&&dungeon&&!dungeon.battle&&!dungeon.shoot&&!window.__noWebGL)?'block':'none';const _sb=(mode==='dungeon'&&dungeon&&!dungeon.battle&&!dungeon.shoot)?'':'none';const _sl=$('strafeL'),_sr=$('strafeR');if(_sl)_sl.style.display=_sb;if(_sr)_sr.style.display=_sb;const fightUI=(mode==='fish'&&fs&&fs.ph==='fight');$('fightControls').style.display=fightUI?'block':'none';if(fightUI){$('fightArrow').textContent=fs.ten>lineBreakAt()-18?'⚠️':fs.pull?'💦':'🎣';$('fightHint').textContent=fs.ten>lineBreakAt()-18?'張りすぎ！ はなして糸の力を逃がせ':fs.pull?'暴れてる！ 張りを見ながら巻くか、はなして逃がす':'おとなしい！ A長押しでリールを巻け';$('fightLeft').setAttribute('aria-label','リールを長押し')}if(!(mode==='dungeon'&&dungeon&&!dungeon.battle&&!dungeon.shoot)){g.fillStyle='#0b1830';g.fillRect(0,0,VW,VH)}else{g.clearRect(0,0,VW,VH)}if(mode=='title'){title();return}if(mode==='story'){drawStory();return}if(mode=='chase'){drawChase();return}if(mode==='fish'&&fs){drawFishingCamera();drawWeatherFx();const dh=tod*24|0,dm=(tod*1440%60)|0;$('clk').textContent=dateLabel()+' '+(night?'🌙 ':'☀️ ')+String(dh).padStart(2,'0')+':'+String(dm).padStart(2,'0')+(S.weather==='rain'?' 🌧':'');$('gd').textContent='💰 '+S.gold+'G';$('cn').textContent='🪙 '+S.coins;$('hp').textContent=(swimming?'🏊 ':'❤️ ')+Math.ceil(S.hp||0)+'/100'+(S.boat?' ⛵':'');$('zn').textContent=(ferryFishing||fs.poachArea==null)?'水中ファイト':'水中ファイト　🚨密猟危険度'+Math.round(poachDanger(fs.poachArea))+'%'+(fs.poachArea===gyokyoClosedArea()?'　🚫禁漁中':'')+(gyokyoPermit(fs.poachArea)?'　🎫遊漁券':'');return}if(mode=='dungeon'){$('d3d').style.display=(dungeon&&!dungeon.battle&&!dungeon.shoot&&!window.__noWebGL)?'block':'none';if(dungeon)drawDungeonMiniMap();drawDungeon();if(dungeonFishing)drawDungeonFishingOverlay();const dh=tod*24|0,dm=(tod*1440%60)|0;$('clk').textContent=dateLabel()+' '+(night?'🌙 ':'☀️ ')+String(dh).padStart(2,'0')+':'+String(dm).padStart(2,'0')+(S.weather==='rain'?' 🌧':'');$('gd').textContent='💰 '+S.gold+'G';$('cn').textContent='🪙 '+S.coins;$('hp').textContent=(swimming?'🏊 ':'❤️ ')+Math.ceil(S.hp||0)+'/100'+(S.boat?' ⛵':'');$('zn').textContent=dungeonFishing?'迷宮の釣り場':'不思議の迷宮';return}
+function draw(){renderQuestTracker();$('d3d').style.display=(mode==='dungeon'&&dungeon&&!dungeon.battle&&!dungeon.shoot&&!window.__noWebGL)?'block':'none';const _sb=(mode==='dungeon'&&dungeon&&!dungeon.battle&&!dungeon.shoot)?'':'none';const _sl=$('strafeL'),_sr=$('strafeR');if(_sl)_sl.style.display=_sb;if(_sr)_sr.style.display=_sb;const fightUI=(mode==='fish'&&fs&&fs.ph==='fight');$('fightControls').style.display=fightUI?'block':'none';if(fightUI){$('fightArrow').textContent=fs.ten>lineBreakAt()-18?'⚠️':fs.pull?'💦':'🎣';$('fightHint').textContent=fs.ten>lineBreakAt()-18?'張りすぎ！ はなして糸の力を逃がせ':fs.pull?'暴れてる！ 張りを見ながら巻くか、はなして逃がす':'おとなしい！ A長押しでリールを巻け';$('fightLeft').setAttribute('aria-label','リールを長押し')}if(!(mode==='dungeon'&&dungeon&&!dungeon.battle&&!dungeon.shoot)){g.fillStyle='#0b1830';g.fillRect(0,0,VW,VH)}else{g.clearRect(0,0,VW,VH)}if(mode=='title'){title();return}if(mode==='story'){drawStory();return}if(mode=='chase'){drawChase();return}if(mode=='sea'){drawSea();return}if(mode=='board'){drawBoard();return}if(mode==='fish'&&fs){drawFishingCamera();drawWeatherFx();const dh=tod*24|0,dm=(tod*1440%60)|0;$('clk').textContent=dateLabel()+' '+(night?'🌙 ':'☀️ ')+String(dh).padStart(2,'0')+':'+String(dm).padStart(2,'0')+(S.weather==='rain'?' 🌧':'');$('gd').textContent='💰 '+S.gold+'G';$('cn').textContent='🪙 '+S.coins;$('hp').textContent=(swimming?'🏊 ':'❤️ ')+Math.ceil(S.hp||0)+'/100'+(S.boat?' ⛵':'');$('zn').textContent=(ferryFishing||fs.poachArea==null)?'水中ファイト':'水中ファイト　🚨密猟危険度'+Math.round(poachDanger(fs.poachArea))+'%'+(fs.poachArea===gyokyoClosedArea()?'　🚫禁漁中':'')+(gyokyoPermit(fs.poachArea)?'　🎫遊漁券':'');return}if(mode=='dungeon'){$('d3d').style.display=(dungeon&&!dungeon.battle&&!dungeon.shoot&&!window.__noWebGL)?'block':'none';if(dungeon)drawDungeonMiniMap();drawDungeon();if(dungeonFishing)drawDungeonFishingOverlay();const dh=tod*24|0,dm=(tod*1440%60)|0;$('clk').textContent=dateLabel()+' '+(night?'🌙 ':'☀️ ')+String(dh).padStart(2,'0')+':'+String(dm).padStart(2,'0')+(S.weather==='rain'?' 🌧':'');$('gd').textContent='💰 '+S.gold+'G';$('cn').textContent='🪙 '+S.coins;$('hp').textContent=(swimming?'🏊 ':'❤️ ')+Math.ceil(S.hp||0)+'/100'+(S.boat?' ⛵':'');$('zn').textContent=dungeonFishing?'迷宮の釣り場':'不思議の迷宮';return}
  if(dungeon&&dungeon.fieldMode&&dungeon.battle){drawDQBattleScene();return}
   if(dungeon&&dungeon.fieldMode&&dungeon.shoot){drawShootBattle();return}
  if(dungeon&&dungeon.fieldMode&&dungeon.turn){drawTurnBattle();drawDqNums();drawDqParts();return}
@@ -6778,7 +7740,7 @@ function draw(){renderQuestTracker();$('d3d').style.display=(mode==='dungeon'&&d
  else{cx=Math.max(0,Math.min(PW-VW,Math.round(fx-VW/2)));cy=Math.max(0,Math.min(PH-VH,Math.round(fy-VH/2-6)));
   // 2Dトップダウン表示：背景タイルをカメラ位置にそのまま描画
   g.drawImage(bgc,cx,cy,VW,VH,0,0,VW,VH)
-  drawBlueHoles(cx,cy);drawBigFishShadows(cx,cy);drawTowns(cx,cy);drawSkyShadows(cx,cy);
+  drawBlueHoles(cx,cy);drawBigFishShadows(cx,cy);drawTowns(cx,cy);drawSeaShips(cx,cy);drawSeaFun();drawSkyShadows(cx,cy);
   for(let ty=cy>>4;ty<=(cy+VH)>>4&&ty<TH;ty++)for(let tx=cx>>4;tx<=(cx+VW)>>4&&tx<TW;tx++){const t=TT[ty][tx];if(t>=2&&t<=5)for(let i=0;i<2;i++){const n=hs(tx*3+i,ty,Math.floor(time*2.2+i*3));if(n>.68){g.fillStyle='rgba(255,255,255,.75)';g.fillRect(tx*16+(n*997%13|0)-cx,ty*16+(n*531%13|0)-cy,2,1)}}}
   const dt=1/60;for(const a of AF){a.x+=Math.cos(a.a)*a.sp*dt;a.y+=Math.sin(a.a)*a.sp*dt;a.a+=Math.sin(time*.7+a.sp)*.6*dt;if(wat(a.x+Math.cos(a.a)*10,a.y+Math.sin(a.a)*10)<0)a.a+=PI*(.7+Math.random()*.6);
    if(a.x>cx-20&&a.x<cx+VW+20&&a.y>cy-20&&a.y<cy+VH+20){const c=Math.cos(a.a),s=Math.sin(a.a);fish(a.x-cx,a.y-cy,Math.abs(c)>Math.abs(s)?(c>0?1:3):(s>0?2:0),a.L,night?'#2a3a7a':'#17406e',night?.3:.4)}}}
