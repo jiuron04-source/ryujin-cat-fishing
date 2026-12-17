@@ -2887,11 +2887,11 @@ function drawTurnBattle(){
   const hp=tbHp(a),mx=tbMax(a);
   txt(a.name,x+(many?68:94),y+(many?8:28),'#fff',many?13:17,'l');
   drawBuffIcons(a.name,x+(many?68:94)+Math.min(w*0.45,14+a.name.length*(many?13:17)),y+(many?2:18),many?20:26);
-  txt('HP '+Math.max(0,hp)+'/'+mx,x+(many?68:94),y+(many?30:52),hp/mx<=.25?'#ff7a6a':'#bfe8bf',many?12:14,'l');
-  g.fillStyle='rgba(0,0,0,.6)';g.fillRect(x+(many?68:94),y+(many?46:58),w-(many?76:104),many?7:9);g.fillStyle=hp/mx>.3?'#5ad35a':'#e84a4a';g.fillRect(x+(many?68:94),y+(many?46:58),(w-(many?76:104))*Math.max(0,hp/mx),many?7:9);
+  txt('HP '+Math.max(0,hp)+'/'+mx,x+(many?68:94),y+(many?24:52),hp/mx<=.25?'#ff7a6a':'#bfe8bf',many?11:14,'l');
+  g.fillStyle='rgba(0,0,0,.6)';g.fillRect(x+(many?68:94),y+(many?38:58),w-(many?76:104),many?6:9);g.fillStyle=hp/mx>.3?'#5ad35a':'#e84a4a';g.fillRect(x+(many?68:94),y+(many?38:58),(w-(many?76:104))*Math.max(0,hp/mx),many?7:9);
   const isH=a.isHero,mp=isH?S.rpg.mp:(a.sp||0),mmx=isH?S.rpg.maxMp:(a.maxSp||1);
-  txt((isH?'MP ':'SP ')+mp+'/'+mmx,x+(many?68:94),y+(many?56:84),'#a8c8ff',many?12:14,'l');
-  g.fillStyle='rgba(0,0,0,.6)';g.fillRect(x+(many?68:94),y+(many?70:90),w-(many?76:104),many?7:9);g.fillStyle='#4a8ae8';g.fillRect(x+(many?68:94),y+(many?70:90),(w-(many?76:104))*Math.max(0,mp/Math.max(1,mmx)),many?7:9);
+  txt((isH?'MP ':'SP ')+mp+'/'+mmx,x+(many?68:94),y+(many?47:84),'#a8c8ff',many?11:14,'l');
+  g.fillStyle='rgba(0,0,0,.6)';g.fillRect(x+(many?68:94),y+(many?61:90),w-(many?76:104),many?6:9);g.fillStyle='#4a8ae8';g.fillRect(x+(many?68:94),y+(many?61:90),(w-(many?76:104))*Math.max(0,mp/Math.max(1,mmx)),many?7:9);
   if(tbHp(a)<=0)txt('たおれた',x+w/2,y+(many?76:128),'#ff8a7a',many?11:15,'c');
   else if(cur)txt(many?'▼ 選択中':'▼ コマンド選択中',x+w/2,y+(many?76:128),'#ffd94a',many?10:14,'c');
  });
