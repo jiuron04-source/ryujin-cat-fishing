@@ -187,7 +187,7 @@ body.in-dungeon #hud{display:none}body.in-dungeon #questTracker{top:8px;bottom:a
 <div id="achToast"></div>
 <style>#achToast{position:fixed;top:14px;left:50%;transform:translate(-50%,-90px);background:linear-gradient(180deg,#ffe9a8,#ffc93e);color:#4a3200;border:2px solid #a8730a;border-radius:12px;padding:10px 18px;font-weight:bold;font-size:15px;z-index:60;transition:transform .35s ease;box-shadow:0 4px 14px rgba(0,0,0,.35);pointer-events:none;text-align:center;max-width:92vw}#achToast.show{transform:translate(-50%,0)}</style><div id="hud"><span class="bx" id="gd"></span><span class="bx" id="cn"></span><span class="bx" id="clk"></span><span class="bx" id="tm" style="display:none"></span><span class="bx" id="zn"></span><span class="bx" id="hp">❤️ 100/100</span><span class="bx" id="mu" style="cursor:pointer">🔊</span></div><button id="questTracker" type="button" aria-label="受注中クエストの詳細を表示"></button>
 <div id="fight" class="bx">ライン<div class="br"><i id="tn"></i></div>さかなの たいりょく<div class="br"><i id="st" style="background:#ff7aa8"></i></div>きょり<div class="br"><i id="pg" style="background:#40a8f0"></i></div><div id="fh"></div></div>
-<div id="musicCtl"><button id="pickMusic">♪ 音楽ファイルを選ぶ</button><button id="stopMusic">停止</button><input id="musicFile" type="file" accept="audio/*" hidden><audio id="userMusic" loop></audio><span id="musicName">音楽未選択</span></div><canvas id="mm" width="160" height="64"></canvas><div id="fmw" class="bx"><canvas id="fm"></canvas><div id="fmb"><button id="fz1">＋</button><button id="fz2">－</button><button id="fz3">現在地</button><button id="fmx">とじる</button></div></div><div id="msg" class="bx"></div><div id="menu" class="bx"></div><div id="monsterDexView"><div class="md-head" id="mdTitle"></div><canvas class="md-art" id="mdArt" width="144" height="144"></canvas><div class="md-info" id="mdInfo"></div><button id="mdClose">図鑑にもどる</button></div><div id="statusView"><div class="sv-head">🐾 ミケのステータス</div><div id="statusContent" class="sv-grid"></div><button id="statusClose">とじる</button></div><div id="inventoryView"><div class="iv-head">🎒 ミケのもちもの</div><div id="inventoryContent" class="iv-grid"></div><button id="inventoryClose">とじる</button></div><div id="fishDetailView"><div class="fd-head" id="fdTitle">🐟 魚の詳細</div><div id="fdContent" class="fd-grid"></div><div class="fd-desc" id="fdDescription"></div><div class="fd-actions"><button id="fdBack">図鑑にもどる</button><button id="fdClose">とじる</button></div></div><div id="pop" class="bx"></div>
+<div id="musicCtl"><button id="pickMusic">♪ 音楽ファイルを選ぶ</button><button id="stopMusic">停止</button><input id="musicFile" type="file" accept="audio/*" hidden><audio id="userMusic" loop></audio><span id="musicName">音楽未選択</span></div><canvas id="mm" width="160" height="64"></canvas><div id="fmw" class="bx"><canvas id="fm"></canvas><div id="fmb"><button id="fz1">＋</button><button id="fz2">－</button><button id="fz3">現在地</button><button id="fmx">とじる</button></div></div><div id="msg" class="bx"></div><div id="menu" class="bx"></div><div id="monsterDexView"><div class="md-head" id="mdTitle"></div><canvas class="md-art" id="mdArt" width="144" height="144"></canvas><div class="md-info" id="mdInfo"></div><button id="mdClose">図鑑にもどる</button></div><div id="statusView"><div class="sv-head">🐾 レオぽんのステータス</div><div id="statusContent" class="sv-grid"></div><button id="statusClose">とじる</button></div><div id="inventoryView"><div class="iv-head">🎒 レオぽんのもちもの</div><div id="inventoryContent" class="iv-grid"></div><button id="inventoryClose">とじる</button></div><div id="fishDetailView"><div class="fd-head" id="fdTitle">🐟 魚の詳細</div><div id="fdContent" class="fd-grid"></div><div class="fd-desc" id="fdDescription"></div><div class="fd-actions"><button id="fdBack">図鑑にもどる</button><button id="fdClose">とじる</button></div></div><div id="pop" class="bx"></div>
 <div id="fightControls"><div id="fightArrow">🎣</div><div id="fightHint">A長押しでリールを巻く。張りすぎたら、はなして糸の力を逃がす</div><button id="fightLeft" type="button">🎣 リール長押し</button></div><div id="stk"><i></i></div><div id="pad"><b data-k="sl" id="strafeL" style="display:none">◀</b><b data-k="sr" id="strafeR" style="display:none">▶</b><b data-k="b">☰</b><b data-k="a">A</b></div>
 <div id="title"><video autoplay muted loop playsinline style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover" src="assets/asset_mp4_001.mp4"></video><button id="b1">はじめから</button><button id="b2">つづきから</button></div>
 <script defer src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
@@ -1224,7 +1224,7 @@ const NP=[
  {x:4500,y:880,k:'vferry',name:'船頭のゴン太',talk:['船頭「社への行き帰りは任せな」'],p:['#7fb3d5','#1a3a5a','#fff','#f4d03f']},
  {x:9464,y:1456,k:'ferry',name:'港の船頭',talk:['沖の深海まで 舟を出すよ。'],p:['#7fb3d5','#1a3a5a','#fff','#f4d03f']},
  {x:368,y:258,k:'merchant',name:'行商人',talk:['旅の行商人だよ。品揃えは 日替わりさ。'],p:['#e8a87c','#7a3a1a','#fff','#85cdca']},
- {x:352,y:320,k:'npc',name:'村の子猫ミー',talk:['あのね、きのう カエルを つかまえたんだよ！','…にげられたけどね。','ミケおにいちゃん、つぎは おおきな さかな 見せてね！'],p:['#f7c8d8','#a85a7a','#fff','#ffd93d']},
+ {x:352,y:320,k:'npc',name:'村の子猫ミー',talk:['あのね、きのう カエルを つかまえたんだよ！','…にげられたけどね。','レオぽんおにいちゃん、つぎは おおきな さかな 見せてね！'],p:['#f7c8d8','#a85a7a','#fff','#ffd93d']},
  {x:248,y:356,k:'npc',name:'おばあちゃん猫',talk:['ほほほ、いい天気じゃのう。','若い頃は わしも 沖まで 釣りに 行ったもんじゃ。','膝が 痛む日は 雨が 降るよ。…今日は 痛まないから 晴れじゃな。'],p:['#c9b8a8','#6a5a4a','#f1ece2','#8a7a9a']},
  {x:428,y:306,k:'npc',name:'昼寝のタロ',talk:['ふあぁ…ねむい。','ここ、ひなたで あったかいんだ。','起こさないでね。…もう 起きてるけど。'],p:['#f4e3c1','#8a6a3a','#fff','#6a9a5a']},
  {x:150,y:270,k:'npc',name:'橋のたもとの猫',talk:['この橋、ぼくが 子猫の頃から あるんだ。','川の音を 聞いてると 落ち着くよね。','向こう岸は 巨龍の番人さんの 場所だよ。こわいから 行かないけど。'],p:['#b8d4e8','#3a5a7a','#fff','#e8875a']},
@@ -1250,14 +1250,14 @@ $('msg').onclick=e=>{e.stopPropagation()};
 document.addEventListener('pointerdown',e=>{if(!dlg)return;e.preventDefault();e.stopImmediatePropagation();adv()},true);
 let menuMapWasVisible=false;
 function closeMenu(){menu=null;document.querySelectorAll('.menu-desc').forEach(e=>e.remove());$('menu').style.display='none';if(menuMapWasVisible){$('mm').style.display='block'}menuMapWasVisible=false}
-const ITEM_DESC={'薬草':'味方1人のHPを35回復','小さな回復薬':'味方1人のHPを18回復','上級薬草':'味方1人のHPを90回復','特大回復薬':'味方1人のHPを全回復','ねこまんま':'全員のHP+15・満腹度+30','仲間たちのごちそう':'全員のHP+25・満腹度全快','大きな焼き魚':'満腹度+35','毒消し草':'毒を治す','目薬草':'目くらましを治す','聖水':'全員の状態異常を治す','万能治療結晶':'全員の状態異常を治す','魔力草':'ミケのMP+15','濃縮魔力薬':'MP+30','魔力結晶':'MP+40','復活の実':'倒れた仲間を復活','ねこ爆弾':'周囲の敵に60ダメージ','大ねこ爆弾':'周囲の敵に180ダメージ','煙玉':'魔物の動きを止める','魔物よけの香':'魔物が襲ってこなくなる','帰還の羽':'この階の出口前へ移動','転移の巻物':'迷宮内のどこかへ転移','迷宮透視の水晶':'この階の地図が見える','松明':'7×7マスを照らす（脱出まで）','ランタン':'9×9マスを照らす（燃料1個消費）','ランタン燃料':'ランタン点灯に1個使う','睡眠よけのお守り':'眠り攻撃を1回自動で防ぐ','寝袋':'HP・MPを40%回復して休む','テント':'HP・MPを全回復して休む'};function menuDescFor(label){if(!label)return'';const s=String(label);if(typeof SKILL_DEFS!=='undefined')for(const name in SKILL_DEFS){if(s.startsWith(name)||s.includes(name+'（')||s.includes(name+' '))return SKILL_DEFS[name][4]||''}for(const name in ITEM_DESC){if(s.includes(name))return ITEM_DESC[name]}return''}
+const ITEM_DESC={'薬草':'味方1人のHPを35回復','小さな回復薬':'味方1人のHPを18回復','上級薬草':'味方1人のHPを90回復','特大回復薬':'味方1人のHPを全回復','ねこまんま':'全員のHP+15・満腹度+30','仲間たちのごちそう':'全員のHP+25・満腹度全快','大きな焼き魚':'満腹度+35','毒消し草':'毒を治す','目薬草':'目くらましを治す','聖水':'全員の状態異常を治す','万能治療結晶':'全員の状態異常を治す','魔力草':'レオぽんのMP+15','濃縮魔力薬':'MP+30','魔力結晶':'MP+40','復活の実':'倒れた仲間を復活','ねこ爆弾':'周囲の敵に60ダメージ','大ねこ爆弾':'周囲の敵に180ダメージ','煙玉':'魔物の動きを止める','魔物よけの香':'魔物が襲ってこなくなる','帰還の羽':'この階の出口前へ移動','転移の巻物':'迷宮内のどこかへ転移','迷宮透視の水晶':'この階の地図が見える','松明':'7×7マスを照らす（脱出まで）','ランタン':'9×9マスを照らす（燃料1個消費）','ランタン燃料':'ランタン点灯に1個使う','睡眠よけのお守り':'眠り攻撃を1回自動で防ぐ','寝袋':'HP・MPを40%回復して休む','テント':'HP・MPを全回復して休む'};function menuDescFor(label){if(!label)return'';const s=String(label);if(typeof SKILL_DEFS!=='undefined')for(const name in SKILL_DEFS){if(s.startsWith(name)||s.includes(name+'（')||s.includes(name+' '))return SKILL_DEFS[name][4]||''}for(const name in ITEM_DESC){if(s.includes(name))return ITEM_DESC[name]}return''}
 function openMenu(h,it){menu=it;const m=$('menu');m.classList.remove('shop-blue');m.classList.remove('battle-menu');if(!menuMapWasVisible)menuMapWasVisible=$('mm').style.display!=='none';$('mm').style.display='none';m.innerHTML='';const head=document.createElement('div');head.className='t menu-head';head.textContent=h;m.appendChild(head);const grid=document.createElement('div');grid.className='menu-grid';const descBar=document.createElement('div');descBar.className='menu-desc skill-description-bubble';descBar.textContent='';it.forEach(([l,f,d3],i)=>{const b=document.createElement('button');const desc=d3||menuDescFor(l);const showDesc=()=>{if(!desc)return;descBar.textContent=desc;descBar.style.display='flex';descBar.setAttribute('aria-hidden','false')};const hideDesc=()=>{descBar.style.display='none';descBar.setAttribute('aria-hidden','true')};b.addEventListener('mouseenter',showDesc);b.addEventListener('mouseleave',hideDesc);b.addEventListener('focus',showDesc);b.addEventListener('blur',hideDesc);b.addEventListener('pointerdown',e=>{if(e.pointerType==='touch')showDesc()});b.type='button';b.className='menu-entry';const no=document.createElement('span');no.className='menu-no';no.textContent=String(i+1).padStart(2,'0');const label=document.createElement('span');label.className='menu-label';label.textContent=l;b.append(no,label);b.onclick=()=>{closeMenu();bp(700,.06);f&&f()};grid.appendChild(b)});m.appendChild(grid);document.querySelectorAll('.menu-desc').forEach(e=>e.remove());document.body.appendChild(descBar);m.style.display='block'}
 const price=v=>{const f=FISH[v.i];return Math.max(1,Math.round(f[4]*v.l/((f[2]+f[3])/2)*(1+gyokyoRank().sell)))};
 function clockLabel(){const h=tod*24|0,m=(tod*1440%60)|0;return h+'時'+(m?m+'分':'')}
 function wakeAt(t){if(t<=tod)nextDay();tod=t;S.tod=t;sunH=-Math.cos(tod*PI*2);night=sunH<-.05}
 function sleepTimeMenu(done){openMenu('⏰ 何時に起きる？',[['🌅 あさ 6時',()=>{wakeAt(.25);done(true)}],['☀️ ひる 12時',()=>{wakeAt(.5);done(true)}],['🌇 ゆうがた 17時',()=>{wakeAt(17/24);done(true)}],['🌙 よる 21時',()=>{wakeAt(.875);done(true)}],['🌌 まよなか 0時',()=>{wakeAt(0);done(true)}],['やめる',()=>done(false)]])}
 function innPrice(){return Math.min(500,30+((S.fishLv||1)-1)*16)}
-function innRest(back){const backFn=back||shopMenu;ensureRPG();const price=innPrice();if(S.gold<price){say('宿代が足りないにゃ… '+price+'G必要だよ。',backFn);return}sleepTimeMenu(chosen=>{if(!chosen){backFn();return}S.gold-=price;S.hp=100;S.rpg.hp=S.rpg.max;S.rpg.mp=S.rpg.maxMp||20;S.rpg.hunger=100;(S.party||[]).forEach(a=>{a.hp=a.max;a.sp=a.maxSp||14});say('ふかふかベッドでぐっすり！\nミケと仲間たちの体力が全回復したにゃ！\n'+clockLabel()+'に目覚めたにゃ。',backFn)})}
+function innRest(back){const backFn=back||shopMenu;ensureRPG();const price=innPrice();if(S.gold<price){say('宿代が足りないにゃ… '+price+'G必要だよ。',backFn);return}sleepTimeMenu(chosen=>{if(!chosen){backFn();return}S.gold-=price;S.hp=100;S.rpg.hp=S.rpg.max;S.rpg.mp=S.rpg.maxMp||20;S.rpg.hunger=100;(S.party||[]).forEach(a=>{a.hp=a.max;a.sp=a.maxSp||14});say('ふかふかベッドでぐっすり！\nレオぽんと仲間たちの体力が全回復したにゃ！\n'+clockLabel()+'に目覚めたにゃ。',backFn)})}
 function campMenu(){ensureRPG();const b=S.rpg.bag;openMenu('⛺ キャンプ',[['寝袋で休む（HP・MP 40%回復）×'+(b.sleepbag||0),()=>campRest('sleepbag')],['テントで休む（HP・MP 全回復）×'+(b.tent||0),()=>campRest('tent')],['もどる',openDungeonMenu]])}
 function campRest(kind){ensureRPG();const b=S.rpg.bag;if(!(b[kind]>0)){say((kind==='tent'?'テント':'寝袋')+'を持っていないにゃ。迷宮道具屋で買えるにゃ。',campMenu);return}b[kind]--;const full=kind==='tent';const heal=(cur,max)=>full?max:Math.min(max,cur+Math.ceil(max*.4));S.rpg.hp=heal(S.rpg.hp,S.rpg.max);S.rpg.mp=heal(S.rpg.mp,S.rpg.maxMp||20);(S.party||[]).forEach(a=>{a.hp=heal(a.hp,a.max);a.sp=heal(a.sp,a.maxSp||14)});const msg=full?'テントでぐっすり休んだ！\n全員のHP・MPが全回復したにゃ！':'寝袋で休んだ！\n全員のHP・MPが40%回復したにゃ！';sleepTimeMenu(()=>{say(msg+'\n'+clockLabel()+'になったにゃ。セーブするにゃ。',()=>saveSlot(activeSaveSlot))})}
 function bankMenu(){ensureRPG();if(S.bank===undefined)S.bank=0;let interestNote='';{const today=gameDayNum();if(S.bankDay===undefined)S.bankDay=today;const days=Math.min(365,Math.max(0,today-S.bankDay));if(days>0&&S.bank>0){const interest=Math.floor(Math.min(S.bank,1000000)*(Math.pow(1.001,days)-1));if(interest>0){S.bank+=interest;interestNote='\n利息 +'+interest.toLocaleString()+'G（'+days+'日分）'}}S.bankDay=today}
@@ -1425,7 +1425,7 @@ function spinBatch(b,maxCount){
  step()
 }
 function judge(){openMenu('🏆 釣り大会 (参加費100G)',[['さんかする',()=>{if(S.tour)say('もう さんかしてるにゃ！');else if(S.gold<100)say('Gが たりないにゃ…');else{S.gold-=100;S.tour={t:120,s:0};$('tm').style.display='';say(['120びょうで つった さかなの ながさ ごうけいで しょうぶにゃ！','1いで1500G！ スタート！'])}}],['ルール',()=>say('解放済みの釣り場なら どこでも OK。エサも つかうから じゅんびしてにゃ。釣り経験値も入るよ。')],['やめる']])}
-function tourEnd(){const t=S.tour;S.tour=null;const _season=t.season;if(t.speed){$('tm').style.display='none';const best=S.speedBest||0;if(t.s>best){S.speedBest=t.s;S.gold+=3000;say('⏱ 記録更新！ '+t.s+'匹！ 賞金3,000G')}else say('⏱ '+t.s+'匹だった（最高記録'+best+'匹）');return}$('tm').style.display='none';const rv=[0,0,0].map(()=>100+Math.random()*380|0),rk=1+rv.filter(v=>v>t.s).length,pr=[1500,600,250,0][rk-1];S.gold+=pr;jg(rk<4?[784,988,1175,1568]:[300,250]);say(['しゅうりょう！ ミケの きろく '+t.s+'cm','ライバル: '+rv.join(' / ')+'cm',rk+'いだにゃ！'+(pr?pr+'G ゲット！':'ざんねん…')]);if(_season&&rk===1){S.tourWins=(S.tourWins||0)+1;S.tourTitle=_season+'の釣り王';S.gold+=20000;say('🏆 '+_season+'の釣り大会 優勝！ 称号「'+S.tourTitle+'」と賞金20,000G！')}}
+function tourEnd(){const t=S.tour;S.tour=null;const _season=t.season;if(t.speed){$('tm').style.display='none';const best=S.speedBest||0;if(t.s>best){S.speedBest=t.s;S.gold+=3000;say('⏱ 記録更新！ '+t.s+'匹！ 賞金3,000G')}else say('⏱ '+t.s+'匹だった（最高記録'+best+'匹）');return}$('tm').style.display='none';const rv=[0,0,0].map(()=>100+Math.random()*380|0),rk=1+rv.filter(v=>v>t.s).length,pr=[1500,600,250,0][rk-1];S.gold+=pr;jg(rk<4?[784,988,1175,1568]:[300,250]);say(['しゅうりょう！ レオぽんの きろく '+t.s+'cm','ライバル: '+rv.join(' / ')+'cm',rk+'いだにゃ！'+(pr?pr+'G ゲット！':'ざんねん…')]);if(_season&&rk===1){S.tourWins=(S.tourWins||0)+1;S.tourTitle=_season+'の釣り王';S.gold+=20000;say('🏆 '+_season+'の釣り大会 優勝！ 称号「'+S.tourTitle+'」と賞金20,000G！')}}
 const FISH_DETAIL={
  '遺跡メダカ':'古代遺跡の石の隙間に群れる小魚。石粉を食べ、光が当たると銀色に輝く。','石紋ナマズ':'背中に石のような模様を持つ大型魚。暗い水底でひげを使って餌を探す。','水晶ウナギ':'水晶洞窟の割れ目に潜む透明感のあるウナギ。体内に青い光を宿す。','結晶クラゲ':'水晶の粒をまとったクラゲ。刺激を受けると淡い光を放つ。','溶岩ウナギ':'熱い地底水路を泳ぐ赤黒い魚。高温に強く、体表に熱をため込む。','氷晶イトウ':'氷結神殿の凍った湖に住む希少魚。冷気を帯びた大きな鱗が特徴。','深淵リュウグウノツカイ':'深海世界の底を漂う巨大魚。長い背びれが暗闇で青白く光る。','竜神の幼魚':'竜神の深層でごく稀に見つかる伝説の幼魚。成長すると海流を操ると伝わる。'
 };
@@ -1790,7 +1790,7 @@ const ACH=[
  {id:'rich',name:'資産10万G',desc:'所持金＋銀行預金が 100,000Gに 達する',reward:5000,goal:100000,cur:()=>S.gold+(S.bank||0)},
  {id:'vehicle',name:'乗り物オーナー',desc:'船（タライ以外）か 陸の乗り物を 買う',reward:3000,goal:1,cur:()=>((S.boatOwned&&S.boatOwned.length>=2)||(S.vehOwned&&S.vehOwned.length>=1))?1:0},
  {id:'rodtop',name:'竜神の釣り竿',desc:'最高級の竿「竜神の釣り竿」を 手に入れる',reward:10000,goal:1,cur:()=>S.rod>=RODS.length-1?1:0},
- {id:'lv20',name:'ミケ Lv20到達',desc:'ミケの レベルが 20に 達する',reward:20000,goal:20,cur:()=>(S.rpg&&S.rpg.lv)||1},
+ {id:'lv20',name:'レオぽん Lv20到達',desc:'レオぽんの レベルが 20に 達する',reward:20000,goal:20,cur:()=>(S.rpg&&S.rpg.lv)||1},
  {id:'weapons5',name:'武器コレクター',desc:'武器を 5種 集める',reward:10000,goal:5,cur:()=>(S.weaponsOwned||[]).length},
  {id:'clear',name:'迷宮踏破（ゲームクリア）',desc:'99階の最終ボス「竜神の眷属」を 倒す',reward:50000,goal:1,cur:()=>(S.gameClear||(S.dungeonClearedFloors||[]).includes(99))?1:0},
  {id:'rematch5',name:'ボス再戦マスター',desc:'ボス再戦で 5回 勝利する',reward:30000,goal:5,cur:()=>S.rematchWins||0},
@@ -2529,7 +2529,7 @@ const RECRUITS=[
  {id:'fuku',name:'フク',job:'あそびにん',p:['#f2e3c9','#d9b878','#ffffff','#d64545'],max:42,atk:9,def:4,lv:2,skill:'いたずら',maxSp:12,want:{item:'meal',count:1},intro:'福招きの遊び人フク。一緒にいると運が良くなるよ'}
 ];
 const PATRON_TIPS=['せせらぎ川は 初心者に おすすめだよ','釣りレベルを上げると 湖や海、秘境の釣り場が 解放されるんだ','エギを使うと イカやタコが よく釣れるんだ','小魚の活きエサは 大物の 大好物さ','コーンを付けると コイやフナが 寄ってくるよ','メタルジグは 青物に 強いらしい','雨の日は 普段と 違う魚が 出ることがある','夜の海は 昼と 違う顔を 見せるよ','朝の時間帯だけ 出る魚も いるんだと','まねき守りを 上げると 大物に 出会いやすい','ひやひや守りは ラインが 強くなる お守りさ','宿の銀行に Gを 預けると 利息が少し付くよ','宿の奥には 何か あるって 噂だよ。信用できる 冒険者にしか 教えないらしい','寝袋とテントは ダンジョンの 売店で 買えるよ','キャンプすると 自動で セーブされるんだ','ダンジョンの壁は 10階ごとに 様子が 変わる','深い階ほど ダンジョンは 広くなるんだ','松明やランタンは メニューの明かりで 使える','夜の野原は 本当に 真っ暗になるから 気をつけて','夕方は 空が オレンジに 染まって きれいだよ','ファストトラベルは モニュメントを 調べてから 使える','村の西の番人は 巨龍への 近道を 知っている','港の船頭に 500G払うと 深海に 連れて行ってくれる','船の上から 釣ると 深海の魚が 釣れやすい','ダンジョンの行商人は 深い階ほど 良い武具を 売るんだ','酒場のエールを 飲むと ぬしが 釣れやすくなる','ギンジの話は 未知の魚の 攻略に なるよ','武器は 港町ミャオポートの武器屋で 買える。同じ武器を複数買えば仲間とおそろいにできるよ','防具は 雪国宿ユキノヤの防具屋。身を守るのは 大事だよ','乗り物は 速度倍率を メニューで 変えられる','飛空艇なら 空を飛んで どこへでも 行けるらしい','水陸両用車は そのまま 海に 入れるんだ','タライ船は 港町のゴローが 魚10種類で くれるんだ。最初の 一歩さ','魚図鑑は 釣った魚の 条件を 教えてくれる','さかなアタックは 大きい魚ほど 強い一撃に なる','古代の超巨龍の さかなアタックは 最終兵器級らしい','コンボを 繋ぐと ダメージが 上がっていくよ','弱点の属性で 攻めると 1.5倍の ダメージさ','炎は氷に、氷は雷に、雷は水に、水は炎に 強いんだ','敵の赤い吹き出しは 次のターンの 大技の 合図だよ','必殺技ゲージは 戦うほど 溜まっていく','状態異常の 組み合わせで 追撃が 起きることがある','眠っている敵を 叩くと 大ダメージの チャンスさ','モンスターは ダンジョンの中だけ。フィールドは 安全に 歩けるよ','釣りで稼いで 迷宮で稼いで、良い釣り道具を 揃えるのが 王道だよ','戦闘方式は ダンジョン入り口で 選べるよ','ターン制バトルは 仲間が 別々に 行動できるんだ','シューティングバトルは 狙い撃ちが 楽しいよ','移動中に 回復アイテムを 使うと 冒険が 楽になる','ストーリーは 目当ての魚を 釣ると 進んでいく','ものしりハカセに 話すと いろんな 助言が もらえる','南の村の 案内人は 今の目標を 教えてくれるよ','灯台の島には 灯台守が 住んでいるんだ','実績を 達成すると ごほうびの Gが もらえる','セーブは ファイルに 書き出して 持ち運べるよ','釣りスタイルは 長押しとタイミングバーも 試してみて','あばれてる魚は 無理に 巻くと 切られやすい','つかれた魚は 一気に 巻くチャンスさ','大物ほど 釣り上げるのに 時間が かかるもんだ','深海の魚は 値段も ケタ違いだよ','巨龍の番人の場所は ファストトラベルには 載らない 隠れた場所らしい','春は せせらぎ川で サクラヒメが 釣れるって噂だよ','夏の 青の入り江には ヒマワリマンボウが いるらしい','秋の 神秘の湖は モミジニシキの 季節だね','冬の 月の池では コオリリュウが 眠ってるって話さ','酒場の客は 日によって 入れ替わるんだ','季節の客が 来ている日は 話を聞くと いいことが あるよ'];
-const PATRON_NAMES=['タマじい','クロ','ミケおばさん','ジロウ','ハナ','サブ','モモ','キンさん','ユキ','タロ','リン','ソラ','ゴン','フク','チビ','ノラ','ハチ','マル','ポチ','シロ','トラ','ブチ','ミーコ','オト','カイ','リク','ウミ','ヤマ','カワ','モリ','ハヤシ','イシ','タケ','ウメ','サクラ','アンズ','カリン','スモモ','ナシ','カキ','ユズ','ミカン','レモン','イチゴ','メロン','スイカ','バナナ','リンゴ','ブドウ','モモジ','タマゴ','ノリ','ワカメ','コンブ','ヒジキ','メカブ','アサリ','シジミ','ハマグリ','カキガイ','ホタテ','エビ','カニ','タコ','イカ','サバ','アジ','イワシ','サンマ','カツオ','マグロ','タイ','ヒラメ','カレイ','スズキ','ブリ','ウナギ','コイ','フナ','ドジョウ','ナマズ','アユ','ヤマメ','イワナ','ニジマス','バス','ブルーギル','ライギョ','ハゼ','キス','カサゴ','メバル','アイナメ','ソイ','タラ','ホッケ','サンマジ','カマス','サワラ','ハマチ','カンパチ','イシダイ','クエ'];
+const PATRON_NAMES=['タマじい','クロ','レオぽんおばさん','ジロウ','ハナ','サブ','モモ','キンさん','ユキ','タロ','リン','ソラ','ゴン','フク','チビ','ノラ','ハチ','マル','ポチ','シロ','トラ','ブチ','ミーコ','オト','カイ','リク','ウミ','ヤマ','カワ','モリ','ハヤシ','イシ','タケ','ウメ','サクラ','アンズ','カリン','スモモ','ナシ','カキ','ユズ','ミカン','レモン','イチゴ','メロン','スイカ','バナナ','リンゴ','ブドウ','モモジ','タマゴ','ノリ','ワカメ','コンブ','ヒジキ','メカブ','アサリ','シジミ','ハマグリ','カキガイ','ホタテ','エビ','カニ','タコ','イカ','サバ','アジ','イワシ','サンマ','カツオ','マグロ','タイ','ヒラメ','カレイ','スズキ','ブリ','ウナギ','コイ','フナ','ドジョウ','ナマズ','アユ','ヤマメ','イワナ','ニジマス','バス','ブルーギル','ライギョ','ハゼ','キス','カサゴ','メバル','アイナメ','ソイ','タラ','ホッケ','サンマジ','カマス','サワラ','ハマチ','カンパチ','イシダイ','クエ'];
 const PATRON_SUFFIX=['、だってさ','、と 師匠が 言ってた','、間違いないね','、試してみな','、覚えておくといいよ','、本当だよ','、秘密だけどね','、ふふふ'];
 const PATRONS=PATRON_NAMES.map((n,i)=>({name:n,line:PATRON_TIPS[i%PATRON_TIPS.length]+PATRON_SUFFIX[i%PATRON_SUFFIX.length]}));
 function tavernRecruitsToday(){const today=dateKey();if(S.tavernRecDay!==today){S.tavernRecDay=today;const pool=RECRUITS.filter(r=>!(S.recruited||[]).includes(r.id));let seed=7;for(const c of today)seed=(seed*31+c.charCodeAt(0))>>>0;const rnd=()=>{seed=(seed*1103515245+12345)>>>0;return seed/4294967296};const n=2+Math.floor(rnd()*3);const arr=pool.slice();const pick=[];while(pick.length<n&&arr.length)pick.push(arr.splice(Math.floor(rnd()*arr.length),1)[0]);S.tavernRecruits=pick.map(r=>r.id)}return (S.tavernRecruits||[]).map(id=>RECRUITS.find(r=>r.id===id)).filter(r=>r&&!(S.recruited||[]).includes(r.id))}
@@ -2603,7 +2603,7 @@ function armorShopMenu(back){
   const label=w.name+'（防御+'+w.def+'）'+w.price.toLocaleString()+'G'+(n?'　所持×'+n+'（装備中'+holders+'）':'');
   rows.push([label,()=>{
    const opts=[];
-   if(n>0)opts.push(['ミケに装備する',()=>{equipSharedArmor(S.rpg,i);say(w.name+'を装備したにゃ！',()=>armorShopMenu(backFn))}]);
+   if(n>0)opts.push(['レオぽんに装備する',()=>{equipSharedArmor(S.rpg,i);say(w.name+'を装備したにゃ！',()=>armorShopMenu(backFn))}]);
    opts.push([(n?'もう1つ買う（仲間とおそろい）':'買って装備する')+'（'+w.price.toLocaleString()+'G）',()=>{
     if(S.gold<w.price){say('お金が足りないにゃ。',()=>armorShopMenu(backFn));return}
     S.gold-=w.price;S.armorsOwned.push(i);
@@ -2623,7 +2623,7 @@ function tbHp(a){return a.isHero?S.rpg.hp:a.hp}
 function tbMax(a){return a.isHero?S.rpg.max:a.max}
 function healItemEffect(kind,target){
  if(kind==='smallPotion'||kind==='potion'||kind==='highPotion'||kind==='megaPotion'){const amt=kind==='smallPotion'?18:kind==='potion'?35:kind==='highPotion'?120:9999;if(tbHp(target)>=tbMax(target))return null;const h=Math.min(amt,tbMax(target)-tbHp(target));dqSetHp(target,tbHp(target)+h);return target.name+'のHPが '+h+' 回復！'}
- if(kind==='ether'||kind==='mpPotion'){const amt=kind==='ether'?12:30;if(target.isHero){if(S.rpg.mp>=S.rpg.maxMp)return null;S.rpg.mp=Math.min(S.rpg.maxMp,S.rpg.mp+amt);return 'ミケのMPが '+amt+' 回復！'}const sp=kind==='ether'?8:16;if((target.sp||0)>=(target.maxSp||0))return null;target.sp=Math.min(target.maxSp,(target.sp||0)+sp);return target.name+'のSPが '+sp+' 回復！'}
+ if(kind==='ether'||kind==='mpPotion'){const amt=kind==='ether'?12:30;if(target.isHero){if(S.rpg.mp>=S.rpg.maxMp)return null;S.rpg.mp=Math.min(S.rpg.maxMp,S.rpg.mp+amt);return 'レオぽんのMPが '+amt+' 回復！'}const sp=kind==='ether'?8:16;if((target.sp||0)>=(target.maxSp||0))return null;target.sp=Math.min(target.maxSp,(target.sp||0)+sp);return target.name+'のSPが '+sp+' 回復！'}
  if(kind==='revive'){if(tbHp(target)>0)return null;dqSetHp(target,Math.ceil(tbMax(target)/2));return target.name+'が 復活した！'}
  return null}
 const HEAL_ITEMS=[['smallPotion','小薬草'],['potion','薬草'],['highPotion','上級薬草'],['megaPotion','特級薬草'],['ether','魔力草'],['mpPotion','濃縮魔力薬'],['revive','復活の実']];
@@ -2914,7 +2914,7 @@ function expMaxTree(){
 }
 function expMaxTalk(){
  ensureRPG();
- say(['桜の木から 声がする…「わしは 経験の賢者じゃニャ」','望むなら、ミケと仲間全員のRPG経験値を MAX（職業Lv50）に してやろう。'],()=>{
+ say(['桜の木から 声がする…「わしは 経験の賢者じゃニャ」','望むなら、レオぽんと仲間全員のRPG経験値を MAX（職業Lv50）に してやろう。'],()=>{
   openMenu('経験値を MAXにする？',[
    ['⭐ MAXにしてもらう',()=>{
      const members=[S.rpg,...(S.party||[]),...(S.bench||[])];
@@ -2924,7 +2924,7 @@ function expMaxTalk(){
        if(typeof learnJobSkills==='function')learnJobSkills(a);
        if(typeof applyJobStats==='function')applyJobStats(a,true);
      });
-     say(['ミケと仲間全員の職業Lvが 50（MAX）に なったニャ！','特技も 全部覚えたはずニャ。忘れずに セーブするのニャよ。']);
+     say(['レオぽんと仲間全員の職業Lvが 50（MAX）に なったニャ！','特技も 全部覚えたはずニャ。忘れずに セーブするのニャよ。']);
    }],
    ['やめる',()=>{}]
   ]);
@@ -3308,7 +3308,7 @@ function drawBoard(){
  }
  txt('⚔',VW*.55,VH*.44,'#fff',44,'center');
  txt('🐱',VW*.3,VH*.48,'#fff',76,'center');
- txt('ミケ',VW*.3,VH*.6,'#ffe7c9',13,'center');
+ txt('レオぽん',VW*.3,VH*.6,'#ffe7c9',13,'center');
  if(D.flash>0){g.fillStyle='rgba(255,240,180,'+(D.flash*1.6)+')';g.fillRect(0,0,VW,VH)}
  g.restore();
  if(D.phase==='swing'&&E){
@@ -3367,7 +3367,7 @@ function pirateHideoutMenu(){
 function shipCustomMenu(back){
  openMenu('🚢 船のカスタム・船員',[
   ['✏ 船に名前を付ける（現在：'+(S.shipName||'なし')+'）',()=>{
-    const names=['ミケ丸','タマ号','スズ丸','竜神号','にゃん太丸','黄金の猫号'];
+    const names=['レオぽん丸','タマ号','スズ丸','竜神号','にゃん太丸','黄金の猫号'];
     openMenu('名前を選ぶ',names.map(n=>[n,()=>{S.shipName=n;toast('🚢 「'+n+'」に決定！');shipCustomMenu(back)}]).concat([['もどる',()=>shipCustomMenu(back)]]));
   }],
   ['🎨 船の色を変える（現在：'+(S.shipColor||'標準')+'）',()=>{
@@ -3578,7 +3578,7 @@ function endFish(m){fs=null;fishFightVideoTick();$('fight').style.display='none'
 function land(){const f=FISH[fs.id],l=fs.len,nw=!S.rec[fs.id],isRecord=!nw&&l>S.rec[fs.id],instant=!!fs.instantCatch;if(!instant)wearLine(.15+(fs.str||3)*.06);
  if(f[0]==='古代の超巨龍'){const _id=fs.id;endFish();startDragonBattle(_id,l);return}S.stats=S.stats||{wins:0,fish:0};S.stats.fish++;S.inv.push({i:fs.id,l});if(nw||S.rec[fs.id]<l)S.rec[fs.id]=l;const fishExpInfo=instant?{gain:0,before:S.fishLv,after:S.fishLv,levelUp:false,techniques:[],areas:[]}:gainFishingExp(f,l,nw,isRecord);if(S.tour)S.tour.s+=S.tour.speed?1:l;if(S.trialActive){const _t=S.trialActive;if((_t===5&&f[0].includes('コイ'))||(_t===10&&l>=80)||(_t===15&&(f[7]&1))||(_t===20&&f[0]==='竜神')||(_t===25&&l>=150))S.trialMet=true}const questDone=advanceNpcQuest('fishCaught',{name:f[0],area:f[1],zone:(!ferryFishing&&!dungeonFishing&&fishingZone())?fishingZone().id:null});storyOnCatch(fs.id,l);const _poachSpot=fs.poachArea;endFish();poachOnCatch(f,l,_poachSpot);if(!instant&&!dungeonFishing&&!ferryFishing)gyokyoSizeCheck(f,l,_poachSpot);if(questDone){const done=S.npcQuests.active.filter(a=>{const q=NPC_QUESTS[a.id];return q&&a.count>=q.count}).map(a=>NPC_QUESTS[a.id].title);say(`クエスト達成！「${done.join('」「')}」\n依頼主のところへ戻って報酬を受け取ろう！`)}jump=1;for(let i=0;i<14;i++)PR.push({x:pl.x,y:pl.y-16,vx:(Math.random()-.5)*70,vy:-45-Math.random()*40,l:.9});
  jg(f[7]&1?[523,659,784,1047,784,1047]:[784,988]);$('pop').innerHTML=`<div style="font-size:48px">${f[1]===9?'🌊':(f[7]&1?'🐉':'🐟')}</div>${f[1]===9?'沖合の深海魚！<br>':''}${f[0]}<br>${l}cm`+(f[7]&1?'<br>★ぬし！★':nw?'<br>NEW!':isRecord?'<br>自己記録更新！':'')+(instant?`<br><span style="font-size:15px">✨ 格下即釣り（釣り経験値なし）</span>`:`<br><span style="font-size:15px">🎣 釣り経験値 +${fishExpInfo.gain}（Lv${S.fishLv}／次まで ${S.fishLv>=FISH_LEVEL_MAX?'MAX':fishExpToNext().toLocaleString()+' EXP'}）</span>`);$('pop').style.display='block';setTimeout(()=>$('pop').style.display='none',2400);showFishingLevelUp(fishExpInfo);
- if(f[0]=='竜神'){S.clear=1;say(['…竜神は ミケを みつめ しずかに うみへ もどった。','～ THE END ～  (つりは つづけられるにゃ)'])}}
+ if(f[0]=='竜神'){S.clear=1;say(['…竜神は レオぽんを みつめ しずかに うみへ もどった。','～ THE END ～  (つりは つづけられるにゃ)'])}}
 function fishMoveType(name){if(/マグロ|カツオ|カジキ|サワラ|ブリ|ヒラマサ|カンパチ|シイラ|サメ/.test(name))return 'dash';if(/バス|ライギョ|トラウト|ニジマス|ヤマメ|イワナ|アマゴ/.test(name))return 'jump';if(/ナマズ|コイ|フナ|ヘラ|ソウギョ|ハクレン|コクレン|ドジョウ|カレイ|ヒラメ/.test(name))return 'dive';if(/ウナギ|アナゴ/.test(name))return 'shake';if(/アユ|ワカサギ|ハヤ|メダカ|タナゴ|モロコ|イワシ|サンマ|アジ|サバ|キス|ハゼ/.test(name))return 'dart';return 'normal'}
 const PAT_NAMES={dash:'ダッシュ型',jump:'ジャンプ型',dive:'潜行型',shake:'くねり型',dart:'小刻み型',normal:'ふつう型'};
 function fishUpdate(dt){const F=fs;F.cameraIn=Math.min(1,(F.cameraIn||0)+dt*2.8);F.cueTime=Math.max(0,(F.cueTime||0)-dt);F.shake=Math.max(0,(F.shake||0)-dt);F.t+=dt;
@@ -4090,7 +4090,7 @@ function normalizeSharedGear(){
 function gearMenu(member,back){ensureJobGear();ensureRPG();normalizeSharedGear();const family=JOB_FAMILY[member.job]||'せんし';const types=JOB_GEAR_TYPES[family];const rows=[];for(const kind of ['w','a']){rows.push(['― '+(kind==='w'?'武器：'+types[0]:'防具：'+types[1])+'（'+family+'系）―',()=>gearMenu(member,back)]);GEAR_TIERS.forEach((t,tier)=>{const id=gearId(family,kind,tier),info=gearInfo(id);const owned=S.jobGearOwned[id]||0,eq=gearEquippedCount(id);const mine=(kind==='w'?member.gearW:member.gearA)===id;const label=(mine?'装備中 ':'')+info.name+'（'+(kind==='w'?'攻撃+'+info.atk:'防御+'+info.def)+'）'+(owned?'所持'+owned+'（装備中'+eq+'）':info.price.toLocaleString()+'G');rows.push([label,()=>{if(mine){say('もう装備してるにゃ。',()=>gearMenu(member,back));return}if(owned>eq){member[kind==='w'?'gearW':'gearA']=id;applyJobStats(member,false);say(member.name+'は '+info.name+'を装備したにゃ！',()=>gearMenu(member,back))}else if(S.gold>=info.price){S.gold-=info.price;S.jobGearOwned[id]=owned+1;member[kind==='w'?'gearW':'gearA']=id;applyJobStats(member,false);say(info.name+'を買って '+member.name+'に装備したにゃ！',()=>gearMenu(member,back))}else say('お金が足りないにゃ。',()=>gearMenu(member,back))}])})}ensureWeapons();ensureArmor();rows.push(['― 共用武器（武器屋・ドロップ）―',()=>gearMenu(member,back)]);[...new Set(S.weaponsOwned||[])].forEach(i=>{const w=WEAPONS[i];if(!w)return;const mine=(member===S.rpg?S.weapon:member.sharedW)===i;rows.push([(mine?'装備中 ':'')+w.name+'（攻撃+'+w.atk+(w.el?'・'+w.el+'属性':'')+(w.fx==='poison'?'・毒':'')+'）所持×'+weaponOwnedCount(i)+'（装備中'+weaponHolderCount(i)+'）',()=>{equipSharedWeapon(member,i);say(member.name+'は '+w.name+'を装備したにゃ！',()=>gearMenu(member,back))}])});rows.push(['― 共用防具（防具屋）―',()=>gearMenu(member,back)]);[...new Set(S.armorsOwned||[])].forEach(i=>{const w=ARMORS[i];if(!w)return;const mine=(member===S.rpg?S.armor:member.sharedA)===i;rows.push([(mine?'装備中 ':'')+w.name+'（防御+'+w.def+'）所持×'+armorOwnedCount(i)+'（装備中'+armorHolderCount(i)+'）',()=>{equipSharedArmor(member,i);say(member.name+'は '+w.name+'を装備したにゃ！',()=>gearMenu(member,back))}])});rows.push(['武器を外す',()=>{member.gearW=null;if(member===S.rpg)S.weapon=-1;else member.sharedW=-1;applyJobStats(member,false);gearMenu(member,back)}]);rows.push(['防具を外す',()=>{member.gearA=null;if(member===S.rpg)S.armor=-1;else member.sharedA=-1;applyJobStats(member,false);gearMenu(member,back)}]);rows.push(['もどる',back||partyMenu]);openMenu('🛡 '+member.name+'のそうび（'+member.job+'）　G:'+S.gold.toLocaleString(),rows)}
 function jobUnlocked(a,job){const d=JOB_DEFS[job];if(!d)return false;if(!d.req)return true;const ok=req=>Object.entries(req).every(([j,l])=>jobHistoryMax(a,j)>=l);return ok(d.req)||(d.reqAlt?ok(d.reqAlt):false)}
 function jobReqText(job){const d=JOB_DEFS[job];if(!d||!d.req)return'';const f=req=>Object.entries(req).map(([j,l])=>j+' Lv'+l).join('＋');return f(d.req)+(d.reqAlt?' または '+f(d.reqAlt):'')}
-function changeJob(a,job,back){const nm=a.name||'ミケ';if(a.job===job){say(`${nm}は もう ${job}にゃ。`,back);return}migrateJobBonuses(a);const lv=Math.max(1,a.jobLv||1),prevLv=(a.jobHistory||{})[a.job]||0,newHist=Math.max(prevLv,lv),bonus=Math.max(0,mpTierBonus(newHist)-mpTierBonus(prevLv)),hpBonus=Math.max(0,jobHpTierBonus(newHist)-jobHpTierBonus(prevLv)),statBonus=prevLv?0:.05;a.jobHistory=a.jobHistory||{};a.jobHistory[a.job]=newHist;a.mpBonus=(a.mpBonus||0)+bonus;a.jobHpBonus=(a.jobHpBonus||0)+hpBonus;a.jobStatBonusPct=(a.jobStatBonusPct||0)+statBonus;a.jobBonusMigrationV1=1;a.jobBonusMigrationV2=1;const resumeLv=Math.max(1,a.jobHistory[job]||1);a.job=job;a.jobLv=resumeLv;a.jobExp=0;learnJobSkills(a);applyJobStats(a,false);a.skill=jobDef(job).basic;const lines=[`${nm}は ${job}に 転職したにゃ！`,resumeLv>1?`前に育てた Lv${resumeLv}から再開にゃ。習得した特技は そのまま使えるにゃ。`:'職業レベルは Lv1から育て直しにゃ。習得した特技は そのまま使えるにゃ。'];if(bonus||hpBonus||statBonus)lines.push(`転職ボーナス：MP+${bonus}、HP+${hpBonus}`+(statBonus?`、攻撃・防御・すばやさ・かしこさ・運がそれぞれ+5%（累計+${Math.round((a.jobStatBonusPct||0)*100)}%）`:''));if(bonus)lines.push(`MP初期値の累計ボーナスは +${a.mpBonus} になったにゃ。`);say(lines,back)}
+function changeJob(a,job,back){const nm=a.name||'レオぽん';if(a.job===job){say(`${nm}は もう ${job}にゃ。`,back);return}migrateJobBonuses(a);const lv=Math.max(1,a.jobLv||1),prevLv=(a.jobHistory||{})[a.job]||0,newHist=Math.max(prevLv,lv),bonus=Math.max(0,mpTierBonus(newHist)-mpTierBonus(prevLv)),hpBonus=Math.max(0,jobHpTierBonus(newHist)-jobHpTierBonus(prevLv)),statBonus=prevLv?0:.05;a.jobHistory=a.jobHistory||{};a.jobHistory[a.job]=newHist;a.mpBonus=(a.mpBonus||0)+bonus;a.jobHpBonus=(a.jobHpBonus||0)+hpBonus;a.jobStatBonusPct=(a.jobStatBonusPct||0)+statBonus;a.jobBonusMigrationV1=1;a.jobBonusMigrationV2=1;const resumeLv=Math.max(1,a.jobHistory[job]||1);a.job=job;a.jobLv=resumeLv;a.jobExp=0;learnJobSkills(a);applyJobStats(a,false);a.skill=jobDef(job).basic;const lines=[`${nm}は ${job}に 転職したにゃ！`,resumeLv>1?`前に育てた Lv${resumeLv}から再開にゃ。習得した特技は そのまま使えるにゃ。`:'職業レベルは Lv1から育て直しにゃ。習得した特技は そのまま使えるにゃ。'];if(bonus||hpBonus||statBonus)lines.push(`転職ボーナス：MP+${bonus}、HP+${hpBonus}`+(statBonus?`、攻撃・防御・すばやさ・かしこさ・運がそれぞれ+5%（累計+${Math.round((a.jobStatBonusPct||0)*100)}%）`:''));if(bonus)lines.push(`MP初期値の累計ボーナスは +${a.mpBonus} になったにゃ。`);say(lines,back)}
 function jobSelectMenu(a,back){
  const info=jobLineInfo(a.job);
  let jobs;
@@ -4103,11 +4103,11 @@ function jobSelectMenu(a,back){
   const label=(a.job===job?'▶ ':'')+(un?'':'🔒 ')+job+' '+stageTag+resumeTag+'：'+d.desc+(un?'':'（条件：'+jobReqText(job)+'）');
   return[label,()=>{if(!un){say([job+'は まだ 転職できないにゃ。','条件：'+jobReqText(job),'同じ系統を1段階ずつ上げていくにゃ。'],()=>jobSelectMenu(a,back));return}changeJob(a,job,back)}]});
  rows.push(['戻る',back]);
- openMenu((a.name||'ミケ')+'の転職（'+(info?info.line+' 第'+info.stage+'段階':'')+' 現在：'+a.job+' Lv'+(a.jobLv||1)+'）',rows);
+ openMenu((a.name||'レオぽん')+'の転職（'+(info?info.line+' 第'+info.stage+'段階':'')+' 現在：'+a.job+' Lv'+(a.jobLv||1)+'）',rows);
 }
-function ensureHeroJob(){if(!S.rpg)return;const r=S.rpg;migrateJobBonuses(r);r.name='ミケ';if(!r.job)r.job='せんし';if(!Number.isFinite(r.jobLv))r.jobLv=Math.min(50,r.lv||1);if(!Number.isFinite(r.jobExp))r.jobExp=0;if(!Number.isFinite(r.mpBonus))r.mpBonus=0;if(!r.jobHistory)r.jobHistory={};r.innate=r.innate||'ねこパンチ';if(!Array.isArray(r.skills))r.skills=[];r.skills=r.skills.map(s=>SKILL_ALIAS[s]||s);learnJobSkills(r);syncJobStats(r)}
+function ensureHeroJob(){if(!S.rpg)return;const r=S.rpg;migrateJobBonuses(r);r.name='レオぽん';if(!r.job)r.job='せんし';if(!Number.isFinite(r.jobLv))r.jobLv=Math.min(50,r.lv||1);if(!Number.isFinite(r.jobExp))r.jobExp=0;if(!Number.isFinite(r.mpBonus))r.mpBonus=0;if(!r.jobHistory)r.jobHistory={};r.innate=r.innate||'ねこパンチ';if(!Array.isArray(r.skills))r.skills=[];r.skills=r.skills.map(s=>SKILL_ALIAS[s]||s);learnJobSkills(r);syncJobStats(r)}
 function normalizeMember(a){if(!a.job)a.job='せんし';if(!Number.isFinite(a.jobLv))a.jobLv=Math.min(50,a.lv||1);if(!Number.isFinite(a.jobExp))a.jobExp=0;if(!Number.isFinite(a.mpBonus))a.mpBonus=0;if(!a.jobHistory)a.jobHistory={};if(!a.innate&&INNATE_BY_ID[a.id])a.innate=INNATE_BY_ID[a.id];if(!Array.isArray(a.skills))a.skills=[];a.skills=a.skills.map(s=>SKILL_ALIAS[s]||s);if(a.skill&&SKILL_ALIAS[a.skill])a.skill=SKILL_ALIAS[a.skill];learnJobSkills(a);syncJobStats(a)}
-function partyFormationMenu(){ensureRPG();const rows=[];rows.push(['― パーティ（ミケ＋'+S.party.length+'/5）―',partyFormationMenu]);S.party.forEach((a,i)=>rows.push([`🐾 ${a.name}（${a.job} Lv${a.jobLv}）→控えへ`,()=>{S.party.splice(i,1);S.bench.push(a);partyFormationMenu()}]));rows.push(['― 控え（'+S.bench.length+'）―',partyFormationMenu]);S.bench.forEach((a,i)=>rows.push([`🪑 ${a.name}（${a.job} Lv${a.jobLv}）→パーティへ`,()=>{if(S.party.length>=5){say('パーティが いっぱいにゃ。先に誰かを控えへ回してにゃ。',partyFormationMenu);return}S.bench.splice(i,1);S.party.push(a);partyFormationMenu()}]));rows.push(['もどる',tavernMenu]);openMenu('🐾 パーティ編成',rows)}
+function partyFormationMenu(){ensureRPG();const rows=[];rows.push(['― パーティ（レオぽん＋'+S.party.length+'/5）―',partyFormationMenu]);S.party.forEach((a,i)=>rows.push([`🐾 ${a.name}（${a.job} Lv${a.jobLv}）→控えへ`,()=>{S.party.splice(i,1);S.bench.push(a);partyFormationMenu()}]));rows.push(['― 控え（'+S.bench.length+'）―',partyFormationMenu]);S.bench.forEach((a,i)=>rows.push([`🪑 ${a.name}（${a.job} Lv${a.jobLv}）→パーティへ`,()=>{if(S.party.length>=5){say('パーティが いっぱいにゃ。先に誰かを控えへ回してにゃ。',partyFormationMenu);return}S.bench.splice(i,1);S.party.push(a);partyFormationMenu()}]));rows.push(['もどる',tavernMenu]);openMenu('🐾 パーティ編成',rows)}
 /* 特技の実行（コマンドバトル／ターン制／自動行動で共通） */
 const METEOR_HITS={'メテオ':10,'メテオ改':15,'メテオスウォーム':20};
 function isMeteorOrUltimate(name){return !!METEOR_HITS[name]||String(name).includes('星砕き')||name==='終焉魔法'}
@@ -4230,14 +4230,14 @@ function partyCommandMenu(a){
 }
 function partyMemberMenu(a){openMenu(`${a.name}の設定`,[['習得特技を見る',()=>partySkillList(a)],['作戦・命令',()=>partyCommandMenu(a)],['🛡 そうびを変更',()=>gearMenu(a,()=>partyMemberMenu(a))],['職業を変更（転職）',()=>jobSelectMenu(a,()=>partyMemberMenu(a))],['戻る',partyMenu]])}
 function setPartyJob(a,job){changeJob(a,job,partyMenu)}
-function dungeonMagicMenu(){ensureRPG();const r=S.rpg;const rows=[['ヒーリング（MP4・HPを45回復）',()=>castDungeonMagic('heal')],['キュアー（MP3・毒を治す）',()=>castDungeonMagic('cure')],['リフレッシュ（MP5・状態異常を治す）',()=>castDungeonMagic('allcure')],['出口転移（MP8・今いる階の階段前へ）',()=>castDungeonMagic('exitWarp')],['ランダム転移（MP10・迷宮内の別地点へ）',()=>castDungeonMagic('randomWarp')],['戻る',()=>dungeon?openDungeonMenu():mainMenu()]];openMenu(`✨ ミケの魔法 MP ${r.mp??20}/${r.maxMp??20}`,rows)}
+function dungeonMagicMenu(){ensureRPG();const r=S.rpg;const rows=[['ヒーリング（MP4・HPを45回復）',()=>castDungeonMagic('heal')],['キュアー（MP3・毒を治す）',()=>castDungeonMagic('cure')],['リフレッシュ（MP5・状態異常を治す）',()=>castDungeonMagic('allcure')],['出口転移（MP8・今いる階の階段前へ）',()=>castDungeonMagic('exitWarp')],['ランダム転移（MP10・迷宮内の別地点へ）',()=>castDungeonMagic('randomWarp')],['戻る',()=>dungeon?openDungeonMenu():mainMenu()]];openMenu(`✨ レオぽんの魔法 MP ${r.mp??20}/${r.maxMp??20}`,rows)}
 function castDungeonMagic(kind){const r=S.rpg,cost={heal:4,cure:3,allcure:5,exitWarp:8,randomWarp:10}[kind];r.maxMp=r.maxMp||20;r.mp=Number.isFinite(r.mp)?r.mp:r.maxMp;if(r.mp<cost){say('MPが足りないにゃ。',dungeonMagicMenu);return}if(kind==='heal'&&r.hp>=r.max){say('HPは満タンにゃ。',dungeonMagicMenu);return}if(kind==='cure'&&!(r.poisoned>0)){say('治す毒がないにゃ。',dungeonMagicMenu);return}if((kind==='exitWarp'||kind==='randomWarp')&&!dungeon){say('転移魔法は迷宮の中で使うにゃ。',dungeonMagicMenu);return}if(kind==='randomWarp'&&!randomDungeonTile()){say('転移できる場所が見つからないにゃ。',dungeonMagicMenu);return}r.mp-=cost;if(dungeon&&dungeon.combatStyle===2)dungeonAdvanceTurnClock();if(kind==='heal'){const v=Math.min(45,r.max-r.hp);r.hp+=v;say(`ヒーリング！ HPが${v}回復したにゃ。`,dungeonMagicMenu)}else if(kind==='cure'||kind==='allcure'){r.poisoned=0;r.poisonTimer=0;S.party.forEach(a=>{a.poisoned=0;a.blind=0;a.sleep=0});say('状態異常がすっきり治ったにゃ！',dungeonMagicMenu)}else if(kind==='exitWarp'){warpToDungeonExit();say('出口転移！ この階の階段前に移動したにゃ。')}else if(kind==='randomWarp'){warpRandomDungeon();say('ランダム転移！ 迷宮のどこかへ飛ばされたにゃ！')}}
-function partySkillList(a,back){const skills=a.skills||[a.skill||'ねこパンチ'];const jl=a.jobLv||1;const nx=JOB_SKILL_LVS.find(l=>l>jl);const next=nx?`次の特技習得：${a.job||''} Lv${nx}「${jobDef(a.job).skills[nx]}」`:'この職業の特技は ぜんぶ習得済みにゃ';say([`${a.name||'ミケ'} Lv${a.lv}（${a.job||''} Lv${jl}）習得特技`,...skills.map((v,i)=>`${i+1}. ${v}`),next],back||(()=>partyMemberMenu(a)))}
+function partySkillList(a,back){const skills=a.skills||[a.skill||'ねこパンチ'];const jl=a.jobLv||1;const nx=JOB_SKILL_LVS.find(l=>l>jl);const next=nx?`次の特技習得：${a.job||''} Lv${nx}「${jobDef(a.job).skills[nx]}」`:'この職業の特技は ぜんぶ習得済みにゃ';say([`${a.name||'レオぽん'} Lv${a.lv}（${a.job||''} Lv${jl}）習得特技`,...skills.map((v,i)=>`${i+1}. ${v}`),next],back||(()=>partyMemberMenu(a)))}
 
 /* ===== 移動時のとくぎ（回復・蘇生・状態異常回復） ===== */
 function fieldSkillMenu(){
  ensureRPG();ensureHeroJob();
- const members=[{name:'ミケ',job:S.rpg.job,jobLv:S.rpg.jobLv,skills:S.rpg.skills||[],mp:S.rpg.mp,maxMp:S.rpg.maxMp,isHero:true,hp:S.rpg.hp,max:S.rpg.max,int:S.rpg.int},...S.party,...(S.bench||[])];
+ const members=[{name:'レオぽん',job:S.rpg.job,jobLv:S.rpg.jobLv,skills:S.rpg.skills||[],mp:S.rpg.mp,maxMp:S.rpg.maxMp,isHero:true,hp:S.rpg.hp,max:S.rpg.max,int:S.rpg.int},...S.party,...(S.bench||[])];
  const rows=members.map(m=>{
   const usable=(m.skills||[]).filter(sn=>['heal','healAll','cure','revive'].includes(skillDef(sn)[0]));
   const pool=m.isHero?`MP ${m.mp}/${m.maxMp}`:`SP ${m.sp||0}/${m.maxSp||0}`;
@@ -4253,7 +4253,7 @@ function fieldSkillList(m){
  rows.push(['もどる',fieldSkillMenu]);
  openMenu(`${m.name}のとくぎ`,rows);
 }
-function fieldSkillMembers(){return [{name:'ミケ',hp:S.rpg.hp,max:S.rpg.max,isHero:true},...S.party,...(S.bench||[])]}
+function fieldSkillMembers(){return [{name:'レオぽん',hp:S.rpg.hp,max:S.rpg.max,isHero:true},...S.party,...(S.bench||[])]}
 function fieldSkillTarget(m,sn){
  const kind=skillDef(sn)[0];
  if(kind==='healAll'){useFieldSkill(m,sn,null);return}
@@ -4278,11 +4278,11 @@ function useFieldSkill(m,sn,t){
 }
 
 function playerStatusMenu(){
- ensureRPG();ensureFishingLevel(false);const svHead=$('statusView').querySelector('.sv-head');if(svHead)svHead.textContent='🐾 ミケのステータス';$('statusClose').style.display='';
+ ensureRPG();ensureFishingLevel(false);const svHead=$('statusView').querySelector('.sv-head');if(svHead)svHead.textContent='🐾 レオぽんのステータス';$('statusClose').style.display='';
  const r=S.rpg,cleared=(S.dungeonClearedFloors||[]).slice().sort((a,b)=>a-b),best=cleared.length?Math.max(...cleared):0,unlocked=Math.floor(best/5)*5;
  ensureHeroJob();const hs=dqPartyMembers()[0];
  const cards=[
-  ['ミケ',`Lv ${r.lv}（${r.job||'せんし'} Lv${r.jobLv||1}）　HP ${r.hp}/${r.max}　MP ${r.mp}/${r.maxMp||20}`],
+  ['レオぽん',`Lv ${r.lv}（${r.job||'せんし'} Lv${r.jobLv||1}）　HP ${r.hp}/${r.max}　MP ${r.mp}/${r.maxMp||20}`],
   ['能力',`攻撃 ${hs.atk}　防御 ${hs.def}　すばやさ ${hs.agi||0}　かしこさ ${hs.int||0}　運 ${hs.luk||0}\n属性 ${dqElementOf(hs)}　満腹度 ${r.hunger}%`],
   ['習得特技',(r.skills&&r.skills.length?r.skills.join('・'):'—')],
   ['所持品',`所持金 ${S.gold}G　預金 ${S.bank||0}G　コイン ${S.coins}枚　魚 ${S.inv.length}/40匹`],
@@ -4312,7 +4312,7 @@ function partyMenu(){
  const root=$('statusContent');root.innerHTML='';
  const mkCard=(title,body,wide)=>{const card=document.createElement('div');card.className='sv-card'+(wide?' sv-wide':'');const st=document.createElement('strong');st.textContent=title;const ct=document.createElement('div');ct.textContent=body;card.append(st,ct);root.appendChild(card);return card};
  const r=S.rpg;ensureHeroJob();
- const hcard=mkCard(`ミケ（${r.job}）`,`Lv ${r.lv}（${r.job} Lv${r.jobLv}）　HP ${r.hp}/${r.max}　MP ${r.mp}/${r.maxMp}\n攻撃 ${r.atk}　防御 ${r.def}　すばやさ ${r.agi||'-'}　かしこさ ${r.int||'-'}　運 ${r.luk||'-'}　属性：${heroElement()}`,true);
+ const hcard=mkCard(`レオぽん（${r.job}）`,`Lv ${r.lv}（${r.job} Lv${r.jobLv}）　HP ${r.hp}/${r.max}　MP ${r.mp}/${r.maxMp}\n攻撃 ${r.atk}　防御 ${r.def}　すばやさ ${r.agi||'-'}　かしこさ ${r.int||'-'}　運 ${r.luk||'-'}　属性：${heroElement()}`,true);
  const hrow=document.createElement('div');hrow.style.cssText='margin-top:5px;display:flex;flex-wrap:wrap;gap:4px';
  (r.skills||[]).forEach(sk=>{const b=document.createElement('button');b.type='button';b.textContent=sk;b.style.cssText='padding:5px 8px;font:inherit;font-size:12px';b.onclick=()=>partySkillDetail(r,sk);hrow.appendChild(b)});
  const hcfg=document.createElement('button');hcfg.type='button';hcfg.textContent='⚙ 職業を変更';hcfg.style.cssText='padding:5px 8px;font:inherit;font-size:12px';hcfg.onclick=()=>{$('statusView').style.display='none';jobSelectMenu(r,partyMenu)};hrow.appendChild(hcfg);const hgear=document.createElement('button');hgear.type='button';hgear.textContent='🛡 そうび';hgear.style.cssText='padding:5px 8px;font:inherit;font-size:12px';hgear.onclick=()=>{$('statusView').style.display='none';gearMenu(r,partyMenu)};hrow.appendChild(hgear);
@@ -4340,7 +4340,7 @@ function partySkillDetail(a,sk){
  const card=document.createElement('div');card.className='sv-card sv-wide';
  const st=document.createElement('strong');st.textContent=sk;card.appendChild(st);
  const info=SKILL_INFO[sk]||['特技。',5];
- const ct=document.createElement('div');ct.textContent=a===S.rpg?`${info[0]}\n消費：MP ${info[1]}（ミケのMP ${a.mp}/${a.maxMp}）`:`${info[0]}\n消費：技ポイント ${info[1]}（${a.name}の技 ${a.sp}/${a.maxSp}）`;card.appendChild(ct);
+ const ct=document.createElement('div');ct.textContent=a===S.rpg?`${info[0]}\n消費：MP ${info[1]}（レオぽんのMP ${a.mp}/${a.maxMp}）`:`${info[0]}\n消費：技ポイント ${info[1]}（${a.name}の技 ${a.sp}/${a.maxSp}）`;card.appendChild(ct);
  const on=!a.battleSkills||a.battleSkills[sk]!==false;
  const row=document.createElement('div');row.style.cssText='margin-top:8px;display:flex;gap:6px;flex-wrap:wrap';
  const tb=document.createElement('button');tb.type='button';tb.textContent=`戦闘で自動使用：${on?'ON':'OFF'}（タップで切替）`;tb.style.cssText='padding:7px 10px;font:inherit';
@@ -4358,7 +4358,7 @@ function dungeonEntrance(){
   if(S.gameClear||(S.dungeonClearedFloors||[]).includes(99)){rows.push(['🌀 裏ダンジョン「深淵」へ',chooseUraMode]);rows.push(['👑 ボス再戦（闘技場）',bossRematchMenu])}
  rows.push(['やめる']);openMenu(`🏚 迷宮前の小さな宿場\n踏破済み：${cleared}階層`,rows);
 }
-function dungeonInn(){const price=innPrice();if(S.gold<price){say('宿代が足りないにゃ。'+price+'G必要だよ。',dungeonEntrance);return}S.gold-=price;S.rpg.hp=S.rpg.max;S.rpg.mp=S.rpg.maxMp||20;S.rpg.hunger=100;S.party.concat(S.bench||[]).forEach(a=>{a.hp=a.max;a.sp=a.maxSp||14});say('一晩ゆっくり休んだ！ ミケたち全員のHPが全回復したにゃ。',dungeonEntrance)}
+function dungeonInn(){const price=innPrice();if(S.gold<price){say('宿代が足りないにゃ。'+price+'G必要だよ。',dungeonEntrance);return}S.gold-=price;S.rpg.hp=S.rpg.max;S.rpg.mp=S.rpg.maxMp||20;S.rpg.hunger=100;S.party.concat(S.bench||[]).forEach(a=>{a.hp=a.max;a.sp=a.maxSp||14});say('一晩ゆっくり休んだ！ レオぽんたち全員のHPが全回復したにゃ。',dungeonEntrance)}
 function chooseDungeonMode(selectFloor=false){
  openMenu('⚔ ダンジョンの戦闘方式（探索は全部3D）',[
   ['① シューティングバトル',()=>selectFloor?chooseDungeonStartFloor(5):startDungeon(5,1)],
@@ -4721,7 +4721,7 @@ function weaponShopMenu(back){
   const label=w.name+'（攻撃+'+w.atk+(w.el?'・'+w.el+'属性':'')+(w.fx==='poison'?'・毒':'')+'）'+w.price.toLocaleString()+'G'+(n?'　所持×'+n+'（装備中'+holders+'）':'');
   rows.push([label,()=>{
    const opts=[];
-   if(n>0)opts.push(['ミケに装備する',()=>{equipSharedWeapon(S.rpg,i);say(w.name+'を装備したにゃ！',()=>weaponShopMenu(backFn))}]);
+   if(n>0)opts.push(['レオぽんに装備する',()=>{equipSharedWeapon(S.rpg,i);say(w.name+'を装備したにゃ！',()=>weaponShopMenu(backFn))}]);
    opts.push([(n?'もう1つ買う（仲間とおそろい）':'買って装備する')+'（'+w.price.toLocaleString()+'G）',()=>{
     if(S.gold<w.price){say('お金が足りないにゃ。',()=>weaponShopMenu(backFn));return}
     S.gold-=w.price;S.weaponsOwned.push(i);
@@ -4768,14 +4768,14 @@ function shootCommandMenu(){const sh=dungeon&&dungeon.shoot;if(!sh)return;sh.pau
   ['戻る（戦闘に戻る）',close]
  ]);$('menu').classList.add('battle-menu')}
 function shootSkillMenu(){const sh=dungeon.shoot;const rows=[];
- const members=[{name:'ミケ',isHero:true,skills:S.rpg.skills||[],mp:S.rpg.mp},...S.party.filter(a=>a.hp>0)];
+ const members=[{name:'レオぽん',isHero:true,skills:S.rpg.skills||[],mp:S.rpg.mp},...S.party.filter(a=>a.hp>0)];
  for(const m of members){for(const sk of (m.skills||[])){const def=skillDef(sk);rows.push([`${m.name}：${sk}（${m.isHero?'MP':'SP'}${def[2]}）`,()=>shootUseSkill(m,sk),def[4]])}}
  if(!rows.length)rows.push(['使える特技がないにゃ',shootCommandMenu]);
  rows.push(['戻る',shootCommandMenu]);
  openMenu('✨ とくぎを選ぶ',rows);$('menu').classList.add('battle-menu')}
 function shootUseSkill(m,sk,buffTarget,chosen){const sh=dungeon.shoot;const def=skillDef(sk);const kind=def[0],power=def[1],cost=def[2],el=def[3];
  if((kind==='buff'||kind==='barrier')&&!chosen){
-  const members=[{name:'ミケ'},...S.party.filter(a=>a.hp>0)];
+  const members=[{name:'レオぽん'},...S.party.filter(a=>a.hp>0)];
   const rows2=[['👥 全体にかける',()=>shootUseSkill(m,sk,null,true)]];
   members.forEach(mm=>rows2.push(['👤 '+mm.name+'だけ',()=>shootUseSkill(m,sk,mm.name,true)]));
   rows2.push(['戻る',shootSkillMenu]);
@@ -4808,7 +4808,7 @@ function shootUseSkill(m,sk,buffTarget,chosen){const sh=dungeon.shoot;const def=
  }
  if(!METEOR_HITS[sk])dungeonMsg=m.name+'の'+sk+'！'}
 function shootItemMenu(){const b=S.rpg.bag;const rows=[];
- const items=[['potion','薬草','味方全員HP+35'],['highPotion','上級薬草','味方全員HP+90'],['meal','ねこまんま','全員HP+15・満腹度+30'],['partyMeal','仲間たちのごちそう','全員HP+25・満腹度全快'],['ether','魔力草','ミケMP+15']];
+ const items=[['potion','薬草','味方全員HP+35'],['highPotion','上級薬草','味方全員HP+90'],['meal','ねこまんま','全員HP+15・満腹度+30'],['partyMeal','仲間たちのごちそう','全員HP+25・満腹度全快'],['ether','魔力草','レオぽんMP+15']];
  for(const [k,n,d] of items){if((b[k]||0)>0)rows.push([`${n} ×${b[k]}`,()=>{b[k]--;const sh=dungeon.shoot;sh.paused=false;
    if(k==='ether'){S.rpg.mp=Math.min(S.rpg.maxMp||20,S.rpg.mp+15);dungeonMsg='魔力草！ MP+15'}
    else{const amt=k==='highPotion'?90:k==='potion'?35:k==='partyMeal'?25:15;S.rpg.hp=Math.min(S.rpg.max,S.rpg.hp+amt);S.party.forEach(a=>{if(a.hp>0)a.hp=Math.min(a.max,a.hp+amt)});if(k==='meal')S.rpg.hunger=Math.min(100,(S.rpg.hunger||0)+30);if(k==='partyMeal')S.rpg.hunger=100;dqNumAt(sh.px,sh.py-40,'+'+amt,'#7dff9a',true);dungeonMsg=n+'！ 全員HP+'+amt}
@@ -4827,8 +4827,8 @@ function shootFlee(){
 function shootDefeat(){
  dungeon.shoot=null;dungeon.battleEnemies=[];dungeon.battleFoes=[];
  S.party.forEach(a=>{if(a.hp<=0)a.hp=1});S.rpg.hp=Math.max(1,S.rpg.hp);
- if(dungeon&&dungeon.fieldMode){dungeon=null;fieldBattle=null;pl.x=HOME.x;pl.y=HOME.y;pl.d=HOME.d;reveal();say('ミケは力尽きてしまった…村のみんなに助けられて戻ってきたにゃ。');return}
- leaveDungeon();say('ミケは力尽きてしまった…仲間に救助されて地上へ戻ったにゃ。');
+ if(dungeon&&dungeon.fieldMode){dungeon=null;fieldBattle=null;pl.x=HOME.x;pl.y=HOME.y;pl.d=HOME.d;reveal();say('レオぽんは力尽きてしまった…村のみんなに助けられて戻ってきたにゃ。');return}
+ leaveDungeon();say('レオぽんは力尽きてしまった…仲間に救助されて地上へ戻ったにゃ。');
 }
 function updateShootBattle(dt){
  const sh=dungeon.shoot;if(!sh)return;
@@ -4922,8 +4922,8 @@ function drawShootBattle(){
  g.fillStyle='rgba(10,16,30,.82)';g.fillRect(8,VH-40,Math.min(320,VW-16),32);
  g.fillStyle='#0d2b16';g.fillRect(14,VH-30,150,9);
  g.fillStyle='#57e389';g.fillRect(14,VH-30,Math.round(150*Math.max(0,S.rpg.hp)/S.rpg.max),9);
- txt('ミケ HP '+Math.max(0,S.rpg.hp)+'/'+S.rpg.max,170,VH-23,'#ffffff',8,'left');
- drawBuffIcons('ミケ',300,VH-34,24);
+ txt('レオぽん HP '+Math.max(0,S.rpg.hp)+'/'+S.rpg.max,170,VH-23,'#ffffff',8,'left');
+ drawBuffIcons('レオぽん',300,VH-34,24);
  txt('残り敵 '+sh.list.length,170,VH-13,'#ffd94d',8,'left');
  if(dungeonMsg)txt(dungeonMsg,Math.round(VW/2),VH-48,'#ffe9a8',8,'center');
 }
@@ -4937,7 +4937,7 @@ function startDungeonEncounter(e){
 function fieldStyleName(){return S.fieldBattleStyle==='turn'?'ターン制':'シューティング'}
 function fieldStyleToggle(){S.fieldBattleStyle=S.fieldBattleStyle==='turn'?'shoot':'turn';say('フィールドの戦闘方式を '+fieldStyleName()+' に切り替えたにゃ。',mainMenu)}
 function dqPartyMembers(){
- ensureHeroJob();return [{id:'mike',name:'ミケ',hp:S.rpg.hp,max:S.rpg.max,atk:S.rpg.atk+weaponAtkBonus(),def:S.rpg.def+armorDefBonus(),skill:'ねこパンチ',job:S.rpg.job,jobLv:S.rpg.jobLv,skills:S.rpg.skills,innate:S.rpg.innate,agi:S.rpg.agi,luk:S.rpg.luk,int:S.rpg.int,isHero:true},...S.party];
+ ensureHeroJob();return [{id:'mike',name:'レオぽん',hp:S.rpg.hp,max:S.rpg.max,atk:S.rpg.atk+weaponAtkBonus(),def:S.rpg.def+armorDefBonus(),skill:'ねこパンチ',job:S.rpg.job,jobLv:S.rpg.jobLv,skills:S.rpg.skills,innate:S.rpg.innate,agi:S.rpg.agi,luk:S.rpg.luk,int:S.rpg.int,isHero:true},...S.party];
 }
 function dqAliveParty(){return dqPartyMembers().filter(a=>a.hp>0)}
 function dqSetHp(member,value){const cur=member.isHero?S.rpg.hp:member.hp;if(value<cur&&typeof dungeon!=='undefined'&&dungeon&&dungeon.guard)value=cur-Math.ceil((cur-value)/2);if(member.isHero)S.rpg.hp=value;else member.hp=value}
@@ -5534,7 +5534,7 @@ function dungeonAttack(){
  for(const e of dungeon.enemies){const d=Math.hypot(e.x-dungeon.x,e.y-dungeon.y);if(d<dist){dist=d;target=e}}
  if(!target){dungeonMsg='空振り！';return}
  const damage=Math.max(1,r.atk+Math.floor(Math.random()*4)-(target.def||0));
- if(target.evade&&Math.random()<target.evade){dungeonMsg=`${target.name}は素早く身をかわした！`;return}target.hp-=damage;dungeonMsg=`ミケの攻撃！ ${target.name}に${damage}ダメージ！`;bp(520,.08);
+ if(target.evade&&Math.random()<target.evade){dungeonMsg=`${target.name}は素早く身をかわした！`;return}target.hp-=damage;dungeonMsg=`レオぽんの攻撃！ ${target.name}に${damage}ダメージ！`;bp(520,.08);
  if(target.hp<=0){
   dungeon.enemies=dungeon.enemies.filter(e=>e!==target);r.exp+=target.exp;S.gold+=target.gold;
   dungeonMsg+=` ${target.name}をたおした！ +${target.exp}EXP +${target.gold}G`;
@@ -5554,7 +5554,7 @@ function dungeonItemTargetMenu(kind){
  const rows=members.map(a=>[a.name+'（HP '+Math.max(0,tbHp(a))+'/'+tbMax(a)+(a.isHero?' MP '+S.rpg.mp+'/'+S.rpg.maxMp:' SP '+(a.sp||0)+'/'+(a.maxSp||0))+'）',()=>{
   const b=S.rpg.bag;let msg='';
   if(['smallPotion','potion','highPotion','megaPotion'].includes(kind)){if(tbHp(a)<=0){say('倒れている相手には使えないにゃ。',dungeonItemMenu);return}const amt=kind==='smallPotion'?18:kind==='potion'?35:kind==='highPotion'?90:9999;if(tbHp(a)>=tbMax(a)){say(a.name+'のHPは まんたんにゃ！',dungeonItemMenu);return}const h=Math.min(amt,tbMax(a)-tbHp(a));dqSetHp(a,tbHp(a)+h);msg=d.name+'！ '+a.name+'のHPが'+h+'回復！'}
-  else if(['ether','mpPotion','manaCrystal'].includes(kind)){const amt=kind==='manaCrystal'?40:kind==='mpPotion'?30:15;if(a.isHero){const v=Math.min(amt,(S.rpg.maxMp||20)-(S.rpg.mp||0));if(v<=0){say('ミケのMPは まんたんにゃ！',dungeonItemMenu);return}S.rpg.mp=(S.rpg.mp||0)+v;msg=d.name+'！ ミケのMPが'+v+'回復！'}else{const v=Math.min(Math.ceil(amt/2),(a.maxSp||0)-(a.sp||0));if(v<=0){say(a.name+'のSPは まんたんにゃ！',dungeonItemMenu);return}a.sp=(a.sp||0)+v;msg=d.name+'！ '+a.name+'のSPが'+v+'回復！'}}
+  else if(['ether','mpPotion','manaCrystal'].includes(kind)){const amt=kind==='manaCrystal'?40:kind==='mpPotion'?30:15;if(a.isHero){const v=Math.min(amt,(S.rpg.maxMp||20)-(S.rpg.mp||0));if(v<=0){say('レオぽんのMPは まんたんにゃ！',dungeonItemMenu);return}S.rpg.mp=(S.rpg.mp||0)+v;msg=d.name+'！ レオぽんのMPが'+v+'回復！'}else{const v=Math.min(Math.ceil(amt/2),(a.maxSp||0)-(a.sp||0));if(v<=0){say(a.name+'のSPは まんたんにゃ！',dungeonItemMenu);return}a.sp=(a.sp||0)+v;msg=d.name+'！ '+a.name+'のSPが'+v+'回復！'}}
   else if(kind==='revive'){if(tbHp(a)>0){say(a.name+'は倒れていないにゃ。',dungeonItemMenu);return}dqSetHp(a,Math.max(1,Math.floor(tbMax(a)*.5)));msg=d.name+'！ '+a.name+'が復活した！'}
   else if(kind==='antidote'||kind==='holyWater'){const t=a.isHero?S.rpg:a;if(!t.poisoned){say(a.name+'は毒にかかっていないにゃ。',dungeonItemMenu);return}t.poisoned=0;t.poisonTimer=0;msg=d.name+'！ '+a.name+'の毒が消えた！'}
   else if(kind==='eyedrop'){const t=a.isHero?S.rpg:a;if(!t.blind){say(a.name+'は目くらましにかかっていないにゃ。',dungeonItemMenu);return}t.blind=0;msg=d.name+'！ '+a.name+'の視界が回復した！'}
@@ -5567,9 +5567,9 @@ function useDungeonItem(kind){
  const b=S.rpg.bag;if(!b[kind]){say('そのアイテムは もっていないにゃ。',dungeonItemMenu);return}
  if(['smallPotion','potion','highPotion','megaPotion','ether','mpPotion','manaCrystal','revive','antidote','holyWater','eyedrop'].includes(kind)){dungeonItemTargetMenu(kind);return}
  let message='';
- if(kind==='potion'||kind==='highPotion'){if(S.rpg.hp>=S.rpg.max){say('ミケのHPは まんたんにゃ！',dungeonItemMenu);return}b[kind]--;const amount=kind==='highPotion'?90:35,v=Math.min(amount,S.rpg.max-S.rpg.hp);S.rpg.hp+=v;message=`${DUNGEON_ITEMS[kind].name}！ HPが${v}回復！`}
+ if(kind==='potion'||kind==='highPotion'){if(S.rpg.hp>=S.rpg.max){say('レオぽんのHPは まんたんにゃ！',dungeonItemMenu);return}b[kind]--;const amount=kind==='highPotion'?90:35,v=Math.min(amount,S.rpg.max-S.rpg.hp);S.rpg.hp+=v;message=`${DUNGEON_ITEMS[kind].name}！ HPが${v}回復！`}
  else if(kind==='food'){b.food--;S.rpg.hunger=Math.min(100,(S.rpg.hunger||0)+35);message=`大きな焼き魚！ 満腹度+35（${S.rpg.hunger}%）！`}
- else if(kind==='meal'){b.meal--;S.rpg.hunger=Math.min(100,(S.rpg.hunger||0)+30);const heal=(a,n)=>{const v=Math.min(n,a.max-a.hp);a.hp+=v;return v};const p=heal(S.rpg,15);S.party.forEach(a=>heal(a,15));message=`ねこまんま！ ミケのHP+${p}、満腹度+30！`}
+ else if(kind==='meal'){b.meal--;S.rpg.hunger=Math.min(100,(S.rpg.hunger||0)+30);const heal=(a,n)=>{const v=Math.min(n,a.max-a.hp);a.hp+=v;return v};const p=heal(S.rpg,15);S.party.forEach(a=>heal(a,15));message=`ねこまんま！ レオぽんのHP+${p}、満腹度+30！`}
  else if(kind==='antidote'||kind==='holyWater'){if(!S.rpg.poisoned&&!S.party.some(a=>a.poisoned||a.blind||a.sleep)){say('治す状態異常がないにゃ。',dungeonItemMenu);return}b[kind]--;S.rpg.poisoned=0;S.rpg.poisonTimer=0;if(kind==='holyWater')S.party.forEach(a=>{a.poisoned=0;a.blind=0;a.sleep=0});message=kind==='holyWater'?'聖水！ 仲間全員の状態異常を治した！':'毒がきれいに消えた！'}
  else if(kind==='eyedrop'){b.eyedrop--;S.rpg.blind=0;message='目薬草を使った！視界が回復したにゃ。'}
  else if(kind==='exitFeather'){if(!dungeon){say('迷宮の中で使うアイテムにゃ。',dungeonItemMenu);return}b.exitFeather--;warpToDungeonExit();message='帰還の羽！ この階の出口前へ移動した！'}
@@ -5579,22 +5579,22 @@ function useDungeonItem(kind){
  else if(kind==='revive'){const a=S.party.find(a=>a.hp<=0);if(!a){say('復活が必要な仲間はいないにゃ。',dungeonItemMenu);return}b.revive--;a.hp=Math.max(1,Math.floor(a.max*.35));message=`${a.name}が復活したにゃ！`}
  else if(kind==='bomb'||kind==='bombBig'){if(!dungeon||!dungeon.enemies.length){say('爆発させる敵がいないにゃ。',dungeonItemMenu);return}b[kind]--;let hits=0,kills=0;const damage=kind==='bombBig'?180:60;for(const e of [...dungeon.enemies])if(Math.hypot(e.x-dungeon.x,e.y-dungeon.y)<175){e.hp-=damage;hits++;if(e.hp<=0){kills++;dqRewardEnemy(e)}}dqFlash={c:'#ffb03a',t:time};dqShakeT=time;dqSfx('bigboom');message=`${DUNGEON_ITEMS[kind].name}！ 周辺の敵${hits}匹に${damage}ダメージ！`+(kills?` ${kills}匹を倒した！`:' 傷ついたまま戦闘に突入するにゃ。')}
  else if(kind==='smallPotion'||kind==='megaPotion'){
-  if(S.rpg.hp>=S.rpg.max){say('ミケのHPは まんたんにゃ！',dungeonItemMenu);return}
+  if(S.rpg.hp>=S.rpg.max){say('レオぽんのHPは まんたんにゃ！',dungeonItemMenu);return}
   b[kind]--;const amount=kind==='smallPotion'?18:kind==='potion'?35:kind==='highPotion'?90:9999,v=Math.min(amount,S.rpg.max-S.rpg.hp);S.rpg.hp+=v;message=`${DUNGEON_ITEMS[kind].name}！ HPが${v}回復！`;
  }
- else if(kind==='partyMeal'){b.partyMeal--;const heal=(a,n)=>{const v=Math.min(n,a.max-a.hp);a.hp+=v;return v};const p=heal(S.rpg,25);S.party.forEach(a=>heal(a,25));S.rpg.hunger=100;message=`仲間たちのごちそう！ ミケのHP+${p}、仲間全員も25回復！満腹度も全快！`}
+ else if(kind==='partyMeal'){b.partyMeal--;const heal=(a,n)=>{const v=Math.min(n,a.max-a.hp);a.hp+=v;return v};const p=heal(S.rpg,25);S.party.forEach(a=>heal(a,25));S.rpg.hunger=100;message=`仲間たちのごちそう！ レオぽんのHP+${p}、仲間全員も25回復！満腹度も全快！`}
  else if(kind==='mpPotion'){b.mpPotion--;const v=Math.min(30,(S.rpg.maxMp||20)-(S.rpg.mp||0));S.rpg.mp=(S.rpg.mp||0)+v;message=`濃縮魔力薬！ MPが${v}回復！`}
- else if(kind==='fullCure'){b.fullCure--;S.rpg.poisoned=0;S.rpg.poisonTimer=0;S.rpg.blind=0;S.party.forEach(a=>{a.poisoned=0;a.blind=0;a.sleep=0});message='万能治療結晶！ ミケと仲間全員の状態異常を治した！'}
+ else if(kind==='fullCure'){b.fullCure--;S.rpg.poisoned=0;S.rpg.poisonTimer=0;S.rpg.blind=0;S.party.forEach(a=>{a.poisoned=0;a.blind=0;a.sleep=0});message='万能治療結晶！ レオぽんと仲間全員の状態異常を治した！'}
  else if(kind==='mapCrystal'){b.mapCrystal--;for(let y=0;y<DHT;y++)for(let x=0;x<DWT;x++)if(dungeon.map[y][x]!==1)dungeon.explored[y][x]=true;message='迷宮透視の水晶！ この階の地形がすべて地図に記された！'}
  else if(kind==='repellent'){b.repellent--;dungeon.enemies.forEach(e=>{e.asleep=true;e.aggressive=false;e.repelled=1});message='魔物よけの香！ 周囲の魔物たちはしばらく襲ってこない！'}
  else if(kind==='treasureMap'){b.treasureMap--;const reward=300+dungeon.floor*45;S.gold+=reward;message=`財宝の地図！ 隠された小箱を発見、${reward}Gを手に入れた！`}
- else if(kind==='powerSeed'){b.powerSeed--;S.rpg.atk+=2;message='剛力の種！ ミケの攻撃力が永久に2上がった！'}
- else if(kind==='guardSeed'){b.guardSeed--;S.rpg.def+=2;message='守護の種！ ミケの防御力が永久に2上がった！'}
- else if(kind==='expBook'){b.expBook--;const gain=80+dungeon.floor*12;S.rpg.exp+=gain;S.party.forEach(a=>gainPartyExp(a,Math.floor(gain*.65)));checkRpgLevel();message=`冒険者の指南書！ ミケに${gain}EXP、仲間にも経験値！`}
+ else if(kind==='powerSeed'){b.powerSeed--;S.rpg.atk+=2;message='剛力の種！ レオぽんの攻撃力が永久に2上がった！'}
+ else if(kind==='guardSeed'){b.guardSeed--;S.rpg.def+=2;message='守護の種！ レオぽんの防御力が永久に2上がった！'}
+ else if(kind==='expBook'){b.expBook--;const gain=80+dungeon.floor*12;S.rpg.exp+=gain;S.party.forEach(a=>gainPartyExp(a,Math.floor(gain*.65)));checkRpgLevel();message=`冒険者の指南書！ レオぽんに${gain}EXP、仲間にも経験値！`}
  else if(kind==='dragonHeart'){b.dragonHeart--;S.rpg.max+=50;S.rpg.hp=Math.min(S.rpg.max,S.rpg.hp+50);S.rpg.atk+=3;message='竜心の結晶！ 最大HP+50、攻撃力+3！'}
  else if(kind==='fortuneCharm'){b.fortuneCharm--;const reward=12000+dungeon.floor*250;S.gold+=reward;message=`招福のお守り！ 幸運が訪れ${reward}Gを獲得！`}
- else if(kind==='ironSkin'){b.ironSkin--;S.rpg.def+=5;message='鉄壁の護符！ ミケの防御力が永久に5上がった！'}
- else if(kind==='speedCharm'){b.speedCharm--;S.rpg.atk+=3;message='疾風のお守り！ ミケの攻撃力が永久に3上がった！'}
+ else if(kind==='ironSkin'){b.ironSkin--;S.rpg.def+=5;message='鉄壁の護符！ レオぽんの防御力が永久に5上がった！'}
+ else if(kind==='speedCharm'){b.speedCharm--;S.rpg.atk+=3;message='疾風のお守り！ レオぽんの攻撃力が永久に3上がった！'}
  else if(kind==='luckyCoin'){b.luckyCoin--;S.gold+=5000+dungeon.floor*100;message='幸運の古銭！ 大金を手に入れた！'}
  else if(kind==='dragonScale'){b.dragonScale--;S.rpg.max+=25;S.rpg.hp=Math.min(S.rpg.max,S.rpg.hp+25);message='竜神の鱗！ 最大HPが25上がった！'}
 
@@ -5602,13 +5602,13 @@ function useDungeonItem(kind){
  if(relic&&relic.effect){
   const p=relic.power||20;
   if(relic.effect==='hp'){
-   if(S.rpg.hp>=S.rpg.max){say('ミケのHPは まんたんにゃ！',dungeonItemMenu);return}
+   if(S.rpg.hp>=S.rpg.max){say('レオぽんのHPは まんたんにゃ！',dungeonItemMenu);return}
    b[kind]--;const v=Math.min(p,S.rpg.max-S.rpg.hp);S.rpg.hp+=v;message=`${relic.name}！ HPが${v}回復！`;
   }else if(relic.effect==='mp'){
    if((S.rpg.mp||0)>=(S.rpg.maxMp||20)){say('MPは まんたんにゃ！',dungeonItemMenu);return}
    b[kind]--;const v=Math.min(p*0.7,(S.rpg.maxMp||20)-(S.rpg.mp||0));S.rpg.mp=(S.rpg.mp||0)+v;message=`${relic.name}！ MPが${Math.floor(v)}回復！`;
   }else if(relic.effect==='party'){
-   b[kind]--;const heal=(a,n)=>{const v=Math.min(n,a.max-a.hp);a.hp+=v;return v};const v=heal(S.rpg,p);S.party.forEach(a=>heal(a,Math.floor(p*.7)));message=`${relic.name}！ ミケと仲間のHPが回復！`;
+   b[kind]--;const heal=(a,n)=>{const v=Math.min(n,a.max-a.hp);a.hp+=v;return v};const v=heal(S.rpg,p);S.party.forEach(a=>heal(a,Math.floor(p*.7)));message=`${relic.name}！ レオぽんと仲間のHPが回復！`;
   }else if(relic.effect==='atk'){
    b[kind]--;const v=Math.max(1,Math.floor(p/18));S.rpg.atk+=v;message=`${relic.name}！ 攻撃力が永久に${v}上昇！`;
   }else if(relic.effect==='def'){
@@ -5638,7 +5638,7 @@ function openDungeonChest(chest){
  dungeonMsg=`鍵を使って宝箱を開けた！ ${reward}Gを手に入れた！`;
  jg([660,880,1175]);say(dungeonMsg);
 }
-function checkRpgLevel(){const r=S.rpg;ensureHeroJob();let up=[];while(r.lv<50&&r.exp>=r.lv*20){r.exp-=r.lv*20;r._expSpent=(r._expSpent||0)+r.lv*20;r.lv++;up.push(r.lv)}const cum=r.exp+(r._expSpent||0);let gain=cum-(r._expSeen??cum);if(gain<0)gain=0;r._expSeen=cum;if(gain>0){r.jobExp=(r.jobExp||0)+gain;let jup=0;while(r.jobLv<50&&r.jobExp>=r.jobLv*18){r.jobExp-=r.jobLv*18;r.jobLv++;jup++;learnJobSkills(r,true)}if(jup){applyJobStats(r,false);r.hp=r.max;dungeonMsg+=` ミケの${r.job}レベルが${r.jobLv}に上がった！`}}if(up.length){dqSfx('levelup');dungeonMsg+=` ミケはLv${r.lv}に上がった！`}}
+function checkRpgLevel(){const r=S.rpg;ensureHeroJob();let up=[];while(r.lv<50&&r.exp>=r.lv*20){r.exp-=r.lv*20;r._expSpent=(r._expSpent||0)+r.lv*20;r.lv++;up.push(r.lv)}const cum=r.exp+(r._expSpent||0);let gain=cum-(r._expSeen??cum);if(gain<0)gain=0;r._expSeen=cum;if(gain>0){r.jobExp=(r.jobExp||0)+gain;let jup=0;while(r.jobLv<50&&r.jobExp>=r.jobLv*18){r.jobExp-=r.jobLv*18;r.jobLv++;jup++;learnJobSkills(r,true)}if(jup){applyJobStats(r,false);r.hp=r.max;dungeonMsg+=` レオぽんの${r.job}レベルが${r.jobLv}に上がった！`}}if(up.length){dqSfx('levelup');dungeonMsg+=` レオぽんはLv${r.lv}に上がった！`}}
 function gainPartyExp(a,amount){a.exp=(a.exp||0)+amount;let up=0;while(a.lv<50&&a.exp>=a.lv*18){a.exp-=a.lv*18;a.lv++;up++}if(up)dungeonMsg+=` ${a.name}もLv${a.lv}に上がった！`;if(!Number.isFinite(a.jobLv))a.jobLv=1;a.jobExp=(a.jobExp||0)+amount;let jup=0;while(a.jobLv<50&&a.jobExp>=a.jobLv*18){a.jobExp-=a.jobLv*18;a.jobLv++;jup++;learnJobSkills(a,true)}if(jup){applyJobStats(a,false);a.hp=a.max;dungeonMsg+=` ${a.name}の${a.job||'せんし'}レベルが${a.jobLv}に上がった！`}}
 function dungeonNextStep(x,y,tx,ty){
  const sx=Math.floor(x/16),sy=Math.floor(y/16),gx=Math.floor(tx/16),gy=Math.floor(ty/16);
@@ -5701,7 +5701,7 @@ function dungeonTurnStep(dx,dy){
  // 敵も1ターンに1回だけ行動
  for(const e of [...dungeon.enemies]){
   if(e.asleep)continue;const d=Math.hypot(dungeon.x-e.x,dungeon.y-e.y);
-  if(d<=23){const dmg=Math.max(1,e.atk-S.rpg.def);S.rpg.hp-=dmg;dungeonMsg+=` ${e.name}の反撃！ ${dmg}ダメージ`;if(e.kind==='spider'&&Math.random()<.22){S.rpg.poisoned=18;dungeonMsg+=' 毒状態になった！'}if(S.rpg.hp<=0){S.rpg.hp=1;leaveDungeon();say('ミケは仲間に助けられて地上へ戻った…');return}}
+  if(d<=23){const dmg=Math.max(1,e.atk-S.rpg.def);S.rpg.hp-=dmg;dungeonMsg+=` ${e.name}の反撃！ ${dmg}ダメージ`;if(e.kind==='spider'&&Math.random()<.22){S.rpg.poisoned=18;dungeonMsg+=' 毒状態になった！'}if(S.rpg.hp<=0){S.rpg.hp=1;leaveDungeon();say('レオぽんは仲間に助けられて地上へ戻った…');return}}
   else if(d<145){const sx=Math.sign(dungeon.x-e.x),sy=Math.sign(dungeon.y-e.y),ax=Math.abs(dungeon.x-e.x)>Math.abs(dungeon.y-e.y)?sx:0,ay=ax?0:sy;if(!dungeonTile(e.x+ax*16,e.y+ay*16)){e.x+=ax*16;e.y+=ay*16}}
  }
 }
@@ -5827,7 +5827,7 @@ function dqMemberIdx(m){return m.isHero?0:1+S.party.indexOf(m)}
 function dqInflict(m,type,rounds){if(type==='sleep'&&S.rpg&&S.rpg.bag&&(S.rpg.bag.sleepcharm||0)>0){S.rpg.bag.sleepcharm--;return true}if(m.isHero){if(type==='poison')S.rpg.poisoned=Math.max(S.rpg.poisoned||0,18);else if(type==='blind')S.rpg.blind=Math.max(S.rpg.blind||0,rounds);else S.rpg.sleep=Math.max(S.rpg.sleep||0,rounds)}else{if(type==='poison')m.poisoned=Math.max(m.poisoned||0,rounds);else if(type==='blind')m.blind=Math.max(m.blind||0,rounds);else m.sleep=Math.max(m.sleep||0,rounds)}return false}
 function dqStatusTick(){
  if((S.rpg.sleep||0)>0)S.rpg.sleep--;if((S.rpg.blind||0)>0)S.rpg.blind--;
- if((S.rpg.poisoned||0)>0){S.rpg.poisoned=Math.max(0,S.rpg.poisoned-3);if(S.rpg.hp>1){S.rpg.hp=Math.max(1,S.rpg.hp-2);dungeonMsg+=' 毒でミケに2ダメージ！'}}
+ if((S.rpg.poisoned||0)>0){S.rpg.poisoned=Math.max(0,S.rpg.poisoned-3);if(S.rpg.hp>1){S.rpg.hp=Math.max(1,S.rpg.hp-2);dungeonMsg+=' 毒でレオぽんに2ダメージ！'}}
  for(const m of S.party){if(m.hp<=0)continue;if((m.poisoned||0)>0){m.poisoned--;const d=Math.min(3,m.hp-1);if(d>0){m.hp-=d;dungeonMsg+=` ${m.name}は毒で${d}ダメージ！`}}if((m.blind||0)>0)m.blind--;if((m.sleep||0)>0)m.sleep--}
 }
 const HUNTER_KINDS={wolf:1,beast:1,mantis:1,knight:1,oni:1,griffin:1,harpy:1,snake:1,scorpion:1};
@@ -6046,7 +6046,7 @@ function openDQBattleMenu(){
   const combo=dungeon.combo||0;
  const pickTarget=act=>{const es=dqFrontRowFoes();if(es.length<=1){dqBattleAction(act,es[0]);return}openMenu('どの敵を攻撃する？',es.map(e=>[`${e.name} HP ${e.hp}/${e.max}`,()=>dqBattleAction(act,e)]).concat([['もどる',openDQBattleMenu]]));$('menu').classList.add('battle-menu')};
  if(dqAuto){openMenu(`⚔ オートバトル中… コンボ${combo} 釣りボーナス+${dqFishBonus()}%`,[['オートをやめる',()=>{dqAuto=false;openDQBattleMenu()}]]);$('menu').classList.add('battle-menu');setTimeout(()=>{if(dungeon&&dungeon.battle&&dqAuto){if(S.rpg.hp<=Math.max(1,S.rpg.max*.2)){dqAuto=false;openDQBattleMenu()}else dqBattleAction('attack')}},750);return}
- const rows=[['全員で攻撃！',()=>pickTarget('attack')],['ミケのとくぎ',dqHeroSkillMenu],['仲間の職業特技',dqPartySkillMenu]];
+ const rows=[['全員で攻撃！',()=>pickTarget('attack')],['レオぽんのとくぎ',dqHeroSkillMenu],['仲間の職業特技',dqPartySkillMenu]];
   if((dungeon.gauge||0)>=100)rows.push(['🌟 必殺：にゃんこ大連携（ゲージMAX）',dqUltimate]);
  if(combo>=6)rows.push([`✨連携：トリプルにゃんこラッシュ（コンボ${combo}消費）`,dqComboRush]);
  rows.push([`🐟さかなアタック（魚かご${(S.inv||[]).length}匹）`,dqFishMenu]);
@@ -6079,7 +6079,7 @@ function dqPartySkillMenu(){
  $('statusView').style.display='block';
 }
 function dqUsePartySkill(a,skillName=a.skill,row){if(a.hp<=0){say(`${a.name}は倒れていて技を使えないにゃ。`,dqPartySkillMenu);return}const cost=skillCost(skillName);if(a.sp<cost){say('技ポイントが足りないにゃ。',dqPartySkillMenu);return}if(skillDef(skillName)[0]==='dmgAll'&&row===undefined){const choices=dqRowChoices();if(choices.length>1){openMenu(skillName+'：どの列を狙う？',choices.map(c=>[`${c.name}（${c.n}匹）`,()=>dqUsePartySkill(a,skillName,c.row)]).concat([['もどる',dqPartySkillMenu]]));$('menu').classList.add('battle-menu');return}row=choices.length?choices[0].row:0}a.sp-=cost;castSkill(a,skillName,dqChooseTarget(),{row});if(dqFinishIfClear())return;$('statusView').style.display='none';dqEnemyTurn()}
-function dqHeroSkillMenu(){ensureHeroJob();const r=S.rpg;const rows=(r.skills||[]).map(sk=>{const def=skillDef(sk);return[`${sk}（MP${def[2]}）`,()=>{if(r.mp<def[2]){say('MPが足りないにゃ。',dqHeroSkillMenu);return}const single=['dmg1','multi','poison','drain','gold'].includes(def[0]);if(single){const es=(dungeon.battleEnemies||[]).filter(e=>e.hp>0);if(es.length<=1)dqBattleAction('heroskill',es[0],sk);else{openMenu('どの敵を狙う？',es.map(e=>[`${e.name} HP ${e.hp}/${e.max}`,()=>dqBattleAction('heroskill',e,sk)]).concat([['もどる',dqHeroSkillMenu]]));$('menu').classList.add('battle-menu')}}else if(def[0]==='dmgAll'){const choices=dqRowChoices();if(choices.length>1){openMenu(sk+'：どの列を狙う？',choices.map(c=>[`${c.name}（${c.n}匹）`,()=>dqBattleAction('heroskill',(dungeon.battleEnemies||[]).find(e=>e.hp>0&&(e.row||0)===c.row),sk)]).concat([['もどる',dqHeroSkillMenu]]));$('menu').classList.add('battle-menu')}else dqBattleAction('heroskill',null,sk)}else dqBattleAction('heroskill',null,sk)}]});rows.push(['もどる',openDQBattleMenu]);openMenu(`ミケのとくぎ（MP ${r.mp}/${r.maxMp}）`,rows);$('menu').classList.add('battle-menu')}
+function dqHeroSkillMenu(){ensureHeroJob();const r=S.rpg;const rows=(r.skills||[]).map(sk=>{const def=skillDef(sk);return[`${sk}（MP${def[2]}）`,()=>{if(r.mp<def[2]){say('MPが足りないにゃ。',dqHeroSkillMenu);return}const single=['dmg1','multi','poison','drain','gold'].includes(def[0]);if(single){const es=(dungeon.battleEnemies||[]).filter(e=>e.hp>0);if(es.length<=1)dqBattleAction('heroskill',es[0],sk);else{openMenu('どの敵を狙う？',es.map(e=>[`${e.name} HP ${e.hp}/${e.max}`,()=>dqBattleAction('heroskill',e,sk)]).concat([['もどる',dqHeroSkillMenu]]));$('menu').classList.add('battle-menu')}}else if(def[0]==='dmgAll'){const choices=dqRowChoices();if(choices.length>1){openMenu(sk+'：どの列を狙う？',choices.map(c=>[`${c.name}（${c.n}匹）`,()=>dqBattleAction('heroskill',(dungeon.battleEnemies||[]).find(e=>e.hp>0&&(e.row||0)===c.row),sk)]).concat([['もどる',dqHeroSkillMenu]]));$('menu').classList.add('battle-menu')}else dqBattleAction('heroskill',null,sk)}else dqBattleAction('heroskill',null,sk)}]});rows.push(['もどる',openDQBattleMenu]);openMenu(`レオぽんのとくぎ（MP ${r.mp}/${r.maxMp}）`,rows);$('menu').classList.add('battle-menu')}
 function dqBattleAction(action,forcedTarget,skillName,normalOnly){
  if(!dungeon||!dungeon.battleEnemies||dqBusy)return;
  dungeon._round=(dungeon._round||0)+1;
@@ -6105,12 +6105,12 @@ function dqBattleAction(action,forcedTarget,skillName,normalOnly){
   if(!S.rpg.bag.meal){say('ねこまんまを持っていないにゃ。',openDQBattleMenu);return}
   S.rpg.bag.meal--;const parts=dqPartyMembers().map(a=>{if(a.hp<=0)return `${a.name}×`;const h=Math.min(15,a.max-a.hp);dqSetHp(a,a.hp+h);return `${a.name}+${h}`});dungeonMsg='ねこまんま！ '+parts.join(' / ');dqPhaseMsg=dungeonMsg;q.push(enemyPhase);dqRunQueue(q,finishRound);return;
  }
- // 味方フェーズ: ミケ→仲間の順に1体ずつ行動し、そのあと敵フェーズへ
+ // 味方フェーズ: レオぽん→仲間の順に1体ずつ行動し、そのあと敵フェーズへ
  const skill=action==='skill';dungeon.focusTarget=(forcedTarget&&forcedTarget.hp>0)?forcedTarget:null;
  q.push(()=>{
    if(action==='heroskill'){const r=S.rpg;const cost=skillCost(skillName);if(r.mp<cost){dungeonMsg='MPが足りないにゃ！';return}r.mp-=cost;castSkill(dqPartyMembers()[0],skillName,forcedTarget&&forcedTarget.hp>0?forcedTarget:dqChooseTarget());return}
   let target=dqChooseTarget(!skill);
-  if(target){if((S.rpg.sleep||0)>0){dungeonMsg='ミケは眠っていて動けない！'}else if((S.rpg.blind||0)>0&&Math.random()<.5){dungeonMsg='ミケは目がくらんで攻撃を外した！'}else if(target.evade&&Math.random()<target.evade){dungeonMsg=`${target.name}は攻撃をひらりとかわした！`}else{showBanner('ミケのこうげき！',target.name+'に攻撃');dqPushFx('e',target,0,jobFx(S.rpg));const dm=dqMult(heroElement(),target);dqLungeP(0,target);let dmg=Math.max(1,Math.round(((S.rpg.atk+weaponAtkBonus())+(Math.random()*4|0)-(target.def||0))*(skill?1.8:1)*dm.m*(dungeon.partyAtkMul||1)));const _crit=!skill&&Math.random()<critChance(S.rpg);if(_crit){dmg=Math.round(dmg*1.8);target._critT=time}dmg=Math.max(1,Math.round(dmg*bossGuardMul(target)));const _ch=dqComboHit(target,dmg,'水',skill);dmg=_ch.dmg;dqPushFx('e',target,(dungeon.battleEnemies||[]).filter(e=>e.hp>0).indexOf(target),skill?(EL_FX[heroElement()]||'water'):'slash');if(skill)dqBigFx('e',target,(dungeon.battleEnemies||[]).filter(e=>e.hp>0).indexOf(target),EL_FX[heroElement()]||'water');target.hp-=dmg;dungeon.combo=(dungeon.combo||0)+1;dungeonMsg=`ミケの${skill?'とくぎ':'こうげき'}！ ${_crit?'会心の一撃！ ':''}${target.name}に${dmg}ダメージ！${dm.weak?'弱点！':''}`;if(target.hp<=0)dqRewardEnemy(target);if(_ch.note)dungeonMsg+=_ch.note;if(weaponPoison()&&target.hp>0&&Math.random()<.25){target.poisonT=3;dungeonMsg+=' 毒を付与！'}}}
+  if(target){if((S.rpg.sleep||0)>0){dungeonMsg='レオぽんは眠っていて動けない！'}else if((S.rpg.blind||0)>0&&Math.random()<.5){dungeonMsg='レオぽんは目がくらんで攻撃を外した！'}else if(target.evade&&Math.random()<target.evade){dungeonMsg=`${target.name}は攻撃をひらりとかわした！`}else{showBanner('レオぽんのこうげき！',target.name+'に攻撃');dqPushFx('e',target,0,jobFx(S.rpg));const dm=dqMult(heroElement(),target);dqLungeP(0,target);let dmg=Math.max(1,Math.round(((S.rpg.atk+weaponAtkBonus())+(Math.random()*4|0)-(target.def||0))*(skill?1.8:1)*dm.m*(dungeon.partyAtkMul||1)));const _crit=!skill&&Math.random()<critChance(S.rpg);if(_crit){dmg=Math.round(dmg*1.8);target._critT=time}dmg=Math.max(1,Math.round(dmg*bossGuardMul(target)));const _ch=dqComboHit(target,dmg,'水',skill);dmg=_ch.dmg;dqPushFx('e',target,(dungeon.battleEnemies||[]).filter(e=>e.hp>0).indexOf(target),skill?(EL_FX[heroElement()]||'water'):'slash');if(skill)dqBigFx('e',target,(dungeon.battleEnemies||[]).filter(e=>e.hp>0).indexOf(target),EL_FX[heroElement()]||'water');target.hp-=dmg;dungeon.combo=(dungeon.combo||0)+1;dungeonMsg=`レオぽんの${skill?'とくぎ':'こうげき'}！ ${_crit?'会心の一撃！ ':''}${target.name}に${dmg}ダメージ！${dm.weak?'弱点！':''}`;if(target.hp<=0)dqRewardEnemy(target);if(_ch.note)dungeonMsg+=_ch.note;if(weaponPoison()&&target.hp>0&&Math.random()<.25){target.poisonT=3;dungeonMsg+=' 毒を付与！'}}}
  });
  for(const ally of [...S.party].sort((x,y)=>(y.agi||0)-(x.agi||0))){
   q.push(()=>{
@@ -6152,13 +6152,13 @@ function dungeonUpdateTurn(dt){
   if(dungeon.isFishingArea){dungeonPuddleFish();dungeonAdvanceTurnClock();dungeon.turnWait=.18;return}
   const puddle=dungeon.puddles.find(v=>Math.hypot(dungeon.x-v.x,dungeon.y-v.y)<22);if(puddle){dungeonPuddleFish();dungeonAdvanceTurnClock();dungeon.turnWait=.18;return}
   const chest=dungeon.chests.find(c=>!c.opened&&Math.hypot(dungeon.x-c.x,dungeon.y-c.y)<22);if(chest){openDungeonChest(chest);dungeonAdvanceTurnClock();dungeon.turnWait=.18;return}
-  dungeonAttack();dungeonAdvanceTurnClock();for(const e of [...dungeon.enemies]){const d=Math.hypot(dungeon.x-e.x,dungeon.y-e.y);if(d<=23){const dmg=Math.max(1,e.atk-S.rpg.def);S.rpg.hp-=dmg;dungeonMsg+=` ${e.name}の反撃！`;if(S.rpg.hp<=0){S.rpg.hp=1;leaveDungeon();say('ミケは地上へ戻ったにゃ。');return}}else if(d<145){const sx=Math.sign(dungeon.x-e.x),sy=Math.sign(dungeon.y-e.y),ax=Math.abs(dungeon.x-e.x)>Math.abs(dungeon.y-e.y)?sx:0,ay=ax?0:sy;if(!dungeonTile(e.x+ax*16,e.y+ay*16)){e.x+=ax*16;e.y+=ay*16}}}dungeon.turnWait=.18;
+  dungeonAttack();dungeonAdvanceTurnClock();for(const e of [...dungeon.enemies]){const d=Math.hypot(dungeon.x-e.x,dungeon.y-e.y);if(d<=23){const dmg=Math.max(1,e.atk-S.rpg.def);S.rpg.hp-=dmg;dungeonMsg+=` ${e.name}の反撃！`;if(S.rpg.hp<=0){S.rpg.hp=1;leaveDungeon();say('レオぽんは地上へ戻ったにゃ。');return}}else if(d<145){const sx=Math.sign(dungeon.x-e.x),sy=Math.sign(dungeon.y-e.y),ax=Math.abs(dungeon.x-e.x)>Math.abs(dungeon.y-e.y)?sx:0,ay=ax?0:sy;if(!dungeonTile(e.x+ax*16,e.y+ay*16)){e.x+=ax*16;e.y+=ay*16}}}dungeon.turnWait=.18;
  }
 }
 function dungeonUpdate(dt){
  ensureRPG();if(dungeon.combatStyle!==2){tickDungeonLight(dt);activateMonsterHouse(dungeonRoomAt(dungeon.x,dungeon.y));for(const it of (dungeon.items||[])){if(!it.taken&&Math.hypot(dungeon.x-it.x,dungeon.y-it.y)<12)dungeonLoot(it)}
- S.rpg.hungerTimer=(S.rpg.hungerTimer||0)+dt;if(S.rpg.hungerTimer>=15){S.rpg.hungerTimer-=15;S.rpg.hunger=Math.max(0,(S.rpg.hunger||100)-1);if(S.rpg.hunger===0){S.rpg.hp=Math.max(1,S.rpg.hp-1);dungeonMsg='空腹でミケのHPが減っている！'}}
- if(S.rpg.poisoned>0){S.rpg.poisonTimer=(S.rpg.poisonTimer||0)+dt;S.rpg.poisoned=Math.max(0,S.rpg.poisoned-dt);if(S.rpg.poisonTimer>=3){S.rpg.poisonTimer=0;S.rpg.hp=Math.max(1,S.rpg.hp-2);dungeonMsg='毒でミケのHPが2減った！'}}}
+ S.rpg.hungerTimer=(S.rpg.hungerTimer||0)+dt;if(S.rpg.hungerTimer>=15){S.rpg.hungerTimer-=15;S.rpg.hunger=Math.max(0,(S.rpg.hunger||100)-1);if(S.rpg.hunger===0){S.rpg.hp=Math.max(1,S.rpg.hp-1);dungeonMsg='空腹でレオぽんのHPが減っている！'}}
+ if(S.rpg.poisoned>0){S.rpg.poisonTimer=(S.rpg.poisonTimer||0)+dt;S.rpg.poisoned=Math.max(0,S.rpg.poisoned-dt);if(S.rpg.poisonTimer>=3){S.rpg.poisonTimer=0;S.rpg.hp=Math.max(1,S.rpg.hp-2);dungeonMsg='毒でレオぽんのHPが2減った！'}}}
  if(dungeon.turn){updateTurnBattle(dt);return}
  if(dungeon.shoot){updateShootBattle(dt);return}
  dungeonUpdateFirstPerson(dt);return
@@ -6198,7 +6198,7 @@ function dungeonUpdate(dt){
   for(const e of dungeon.enemies){
    const d=Math.hypot(dungeon.x-e.x,dungeon.y-e.y);
    if((d<150||e.aggressive||e.runAway)&&d>19&&!e.asleep){const sign=e.runAway?-1:1,dx=(dungeon.x-e.x)/d,dy=(dungeon.y-e.y)/d,nx=e.x+dx*20*sign,ny=e.y+dy*20*sign;if(!dungeonTile(nx,ny)){e.x=nx;e.y=ny}}
-   if(d<22&&!e.asleep){const damage=Math.max(1,e.atk-S.rpg.def);S.rpg.hp-=damage;dungeonMsg=`${e.name}の攻撃！ ${damage}ダメージ！`;if(e.kind==='spider'&&Math.random()<.22){S.rpg.poisoned=18;dungeonMsg+=' 毒を受けた！'}if(S.rpg.hp<=0){S.rpg.hp=1;leaveDungeon();say('ミケたちは迷宮から救出された… HPが少し残って地上へ戻ったにゃ。');return}}
+   if(d<22&&!e.asleep){const damage=Math.max(1,e.atk-S.rpg.def);S.rpg.hp-=damage;dungeonMsg=`${e.name}の攻撃！ ${damage}ダメージ！`;if(e.kind==='spider'&&Math.random()<.22){S.rpg.poisoned=18;dungeonMsg+=' 毒を受けた！'}if(S.rpg.hp<=0){S.rpg.hp=1;leaveDungeon();say('レオぽんたちは迷宮から救出された… HPが少し残って地上へ戻ったにゃ。');return}}
   }
  }
  for(const a of S.party)a.skillCooldown=Math.max(0,(a.skillCooldown||0)-dt);
@@ -6337,8 +6337,8 @@ function drawDQBattleScene(){
  for(let k=0;k<22;k++){const dx=((k*67.3)+time*(5+(k%5)*2.4))%VW;const dy=VH*.08+((k*47.7)%(VH*.62))+Math.sin(time*.8+k*1.7)*5;g.fillStyle=k%4?'rgba(255,240,200,.20)':'rgba(160,210,255,.22)';g.fillRect(dx,dy,2,2)}
  const entT=dungeon.battleT0?Math.min(1,Math.max(0,(time-dungeon.battleT0)/.45)):1;const entE=1-Math.pow(1-entT,3);
  const enemies=(dungeon.battleEnemies||[]).filter(e=>e.hp>0);
- // 左側にミケ・タマ・スズを並べて、3匹で戦う編成を見せる。
- const party=[{name:'ミケ',p:PAL,hp:S.rpg.hp,max:S.rpg.max},...S.party.map(a=>({name:a.name,p:a.p,hp:a.hp,max:a.max}))];
+ // 左側にレオぽん・タマ・スズを並べて、3匹で戦う編成を見せる。
+ const party=[{name:'レオぽん',p:PAL,hp:S.rpg.hp,max:S.rpg.max},...S.party.map(a=>({name:a.name,p:a.p,hp:a.hp,max:a.max}))];
  const py=party.map((_,i)=>VH*dqPartyYFrac(i,party.length));
  party.forEach((a,i)=>{
   let ox=-(1-entE)*46,oy=0;const L=dqLungeOff('p',i,null,VW*.19,py[i]);if(L){ox+=L.x;oy+=L.y}
@@ -6349,7 +6349,7 @@ function drawDQBattleScene(){
  });
  // FF式ステータスウィンドウ (画面下部の青ウィンドウに全員のHP/MPを表示)
  {const wy=VH-52,grad=g.createLinearGradient(0,wy,0,VH);grad.addColorStop(0,'#1d3176');grad.addColorStop(1,'#0a1440');g.fillStyle=grad;g.fillRect(4,wy,VW-8,48);g.strokeStyle='#e8e8f0';g.lineWidth=2;g.strokeRect(5,wy+1,VW-10,46);g.lineWidth=1;
- const members=[{name:'ミケ',hp:S.rpg.hp,max:S.rpg.max,sub:`MP ${S.rpg.mp}/${S.rpg.maxMp||20}`},...S.party.map(a=>({name:a.name,hp:a.hp,max:a.max,sub:`技 ${a.sp}/${a.maxSp}`}))];
+ const members=[{name:'レオぽん',hp:S.rpg.hp,max:S.rpg.max,sub:`MP ${S.rpg.mp}/${S.rpg.maxMp||20}`},...S.party.map(a=>({name:a.name,hp:a.hp,max:a.max,sub:`技 ${a.sp}/${a.maxSp}`}))];
  const cw=(VW-16)/members.length;
  members.forEach((a,i)=>{const x=8+i*cw,bw=cw-10;txt(a.name,x+2,wy+5,a.hp>0?'#fff':'#ff7777',8);g.fillStyle='#101827';g.fillRect(x+2,wy+17,bw,4);const dispB=(dqPBar&&dqPBar[i]!==undefined)?dqPBar[i]:a.hp;if(dispB>a.hp){g.fillStyle='#f2f5ff';g.fillRect(x+2,wy+17,Math.max(0,bw*dispB/a.max),4)}g.fillStyle=a.hp/a.max>.5?'#53d769':a.hp/a.max>.25?'#ffd34d':'#e6535b';g.fillRect(x+2,wy+17,Math.max(0,bw*a.hp/a.max),4);txt(`HP ${a.hp}/${a.max}`,x+2,wy+24,'#fff',7);txt(a.sub,x+2,wy+34,'#bcd2ff',7)});}
  // 敵は最大6匹を右側に並べる。HPバーも個別表示。
@@ -6515,17 +6515,17 @@ fmc.addEventListener('wheel',e=>fmZoom(1-e.deltaY*.002),{passive:true});
 $('fz1').onclick=()=>fmZoom(1.4);$('fz2').onclick=()=>fmZoom(1/1.4);$('fz3').onclick=()=>{fmX=fmc.width/2-pl.x/16*fmS;fmY=fmc.height/2-pl.y/16*fmS};$('fmx').onclick=closeMap;$('mm').onclick=openMap;
 const UIS=[1,1.2,1.4];function uiApply(){document.documentElement.style.setProperty('--fs',UIS[S.ui|0]||1)}
 function uiSize(){S.ui=((S.ui|0)+1)%3;uiApply();say('もじの おおきさを かえたにゃ！ (x'+UIS[S.ui]+')',mainMenu)}
-const TUT=[['いどうと カメラ',['画面を スワイプすると ミケが あるくにゃ。','2ほんの ゆびで ひらく・とじると ズームできるにゃ。PCは WASD と ホイールにゃ。']],
+const TUT=[['いどうと カメラ',['画面を スワイプすると レオぽんが あるくにゃ。','2ほんの ゆびで ひらく・とじると ズームできるにゃ。PCは WASD と ホイールにゃ。']],
 ['つりの しかた',['水辺に入るときは確認が出るにゃ。入水後は泳いでいる間だけHPが減るよ。釣りは水のほうを向いてAボタン！','ウキが しずんだら すぐ A で あわせるにゃ。','ファイトは さかなが ひく ほうと ぎゃくに たおすと まきよせられるにゃ。さかなが とまってたら どこでも タップで まきよせろ！','場所によって 釣れる魚が 変わるにゃ。水晶湖や東の海など、その土地ならではの魚がいるにゃ。','魚によって動きが違うにゃ。ダッシュする魚、ジャンプする魚、底に潜る魚…相手に合わせて糸を操るにゃ。ジャンプ中は巻くと危険、糸をゆるめると疲れさせられるにゃ。']],
 ['釣りレベルと解放',['魚を釣ると釣り経験値が増えて、釣りレベルが上がるにゃ。大きさ・希少度・引きの強さ・価値で経験値が変わるよ。','レベルが上がると、新しい釣り方・仕掛け・竿・釣り場が解放されるにゃ。最初は川と池から始めて、湖、海、秘境、深海へ広がっていくよ。','メニューの「🎣 釣りレベル」で、現在レベル、次までの経験値、習得済み／未習得の技術、解放済み／未解放の釣り場を確認できるにゃ。','釣りレベル5からは、格下の小魚を一瞬で釣り上げられるにゃ。レベルが上がるほど、大きな魚でも一瞬で釣れるようになるよ。ぬし級は対象外にゃ。']],
 ['つり方式（長押しとタイミング）',['長押しタイプは つなひきにゃ！ Aボタン長押しで ゲージが 増えて、魚の力で 少しずつ 減っていくにゃ。','魚が「あばれてる」間に 押しっぱなしにすると ゲージが さらに 減るにゃ！ あばれたら はなして、しのぎきれば「つかれた」チャンスタイム。その間に 長押しで 一気に 巻き上げるにゃ。','スタンダードは リール・糸の張り・引き寄せ距離だけにゃ。A長押しでリールを巻いて引き寄せ、糸が張りすぎたら はなして力を逃がすにゃ。魚が暴れている間は張りが一気に上がるから、張りを見ながら巻くか逃がすか選ぶにゃ。釣りレベルと竿が良くなるほど、どの魚でもゲージが進みやすくなるにゃ。','糸はメートルで買う消耗品にゃ。切れると魚が持っていった分だけ短くなって、傷むと切れやすくなるにゃ。釣具屋で巻き替えるか、先端を切って傷みを取るにゃ。ナイロンは伸びて扱いやすく、フロロは岩に強く魚に見えにくく、PEは強いけど岩で傷みやすいにゃ。','強い魚ほど あばれる力が 強くて 長い戦いに なるにゃ。ゲージが 空っぽになると 逃げられるにゃ。','タイミングバーは 緑のゾーンが ゆらゆら 動くにゃ。成功するたび ゾーンは 狭く、線は 速くなるにゃ。','ゾーンの 真ん中は「ドンピシャ」で 2回分ヒット！ 外すと 線が 速くなって、3回 外すと 逃げられるにゃ。強い魚ほど 必要ヒット数が 多いにゃ。']],
 ['ミニマップと ちず',['右上の ミニマップは あるいた ばしょだけ ひらくにゃ。','タップすると ぜんたいマップ。ドラッグで うごかして、＋－か ピンチで かくだい・しゅくしょうにゃ。','みずいろの ふちは つりが できる みずべ、しろい てんは まだ とってない たからにゃ。']],
 ['たんさく',['フィールドは ひがし へ ひろがっているにゃ。みちを すすむと 草原と 森に つくにゃ。','キラッと ひかる ばしょで A を おすと アイテムが みつかるにゃ。','迷宮では宝箱を開けて回復薬や爆弾を集めるにゃ。☰のもちものから使えるよ。']],
-['メニューと セーブ',['☰で メニュー。ちず・セーブ・もじの おおきさも ここにゃ。','🏆 実績も メニューから 見られるにゃ。条件を 満たすと 自動で 解除されて 報酬が もらえるにゃ。','99階の ボスを 倒すと、迷宮前の 宿場に 裏ダンジョンと ボス再戦が 解放されるにゃ。','武器は ねこ宿の 武器屋で 買えるにゃ。釣り竿の 強さも 攻撃力に 加算されるにゃ。属性つきの 爪は ミケの 攻撃属性を 変えるにゃ。強い 武器は モンスターが 落とすことも あるにゃ。','迷宮の 探索は 全部 3D一人称にゃ。PCは 矢印キー左右で カニ歩き、A/Dキーで 旋回にゃ。スマホは 画面の ◀▶ボタンで カニ歩きにゃ。フィールドの 戦闘方式は メインメニューで ターン制と シューティングを 切り替えられるにゃ。','タイトルで「つづきから」を おすと、その場で セーブスロットが えらべるにゃ。','セーブは スロット画面から ファイルに書き出せるにゃ。スマホの引っ越しや バックアップに 使って、読み込む時は 同じ画面から ファイルを選ぶにゃ。','「🔦 明かり」は フィールドでも 使えるにゃ。松明やランタンを つけると、夜でも 周りが 明るく 見えるにゃ。夕方は 空が オレンジに 染まるにゃ。','わからなく なったら いつでも わたしに はなしかけてにゃ！']],
+['メニューと セーブ',['☰で メニュー。ちず・セーブ・もじの おおきさも ここにゃ。','🏆 実績も メニューから 見られるにゃ。条件を 満たすと 自動で 解除されて 報酬が もらえるにゃ。','99階の ボスを 倒すと、迷宮前の 宿場に 裏ダンジョンと ボス再戦が 解放されるにゃ。','武器は ねこ宿の 武器屋で 買えるにゃ。釣り竿の 強さも 攻撃力に 加算されるにゃ。属性つきの 爪は レオぽんの 攻撃属性を 変えるにゃ。強い 武器は モンスターが 落とすことも あるにゃ。','迷宮の 探索は 全部 3D一人称にゃ。PCは 矢印キー左右で カニ歩き、A/Dキーで 旋回にゃ。スマホは 画面の ◀▶ボタンで カニ歩きにゃ。フィールドの 戦闘方式は メインメニューで ターン制と シューティングを 切り替えられるにゃ。','タイトルで「つづきから」を おすと、その場で セーブスロットが えらべるにゃ。','セーブは スロット画面から ファイルに書き出せるにゃ。スマホの引っ越しや バックアップに 使って、読み込む時は 同じ画面から ファイルを選ぶにゃ。','「🔦 明かり」は フィールドでも 使えるにゃ。松明やランタンを つけると、夜でも 周りが 明るく 見えるにゃ。夕方は 空が オレンジに 染まるにゃ。','わからなく なったら いつでも わたしに はなしかけてにゃ！']],
 ['せんとう (れんけい)',['戦闘は ターン制と シューティングの 2つにゃ。こうげきが 当たるたび コンボが たまって ダメージが 上がるにゃ。','コンボ6以上で「連携：トリプルにゃんこラッシュ」が 使えるにゃ！ 3匹で 敵全体を 一斉こうげきにゃ。','必殺ゲージは 戦うほど 溜まって、MAXで「🌟 にゃんこ大連携」が 使えるにゃ。','ぼうぎょ中は ダメージ半減に 加えて、攻撃してきた 敵に 反撃するにゃ。','状態コンボ： 水で 濡れた 敵に 雷→感電、毒の 敵に 炎→引火爆発、眠った 敵に 特技→不意打ちにゃ。','賢い 敵は 弱った 味方を 狙ったり、回復役が 仲間を 癒したり、臆病な 敵は 逃げたりするにゃ。','シューティングは 避けて撃つ アクションにゃ。Bボタンで コマンドが 開いて 一時停止するにゃ。武器の 攻撃力と 属性が ショットに 乗るにゃ。仲間は 援護射撃してくれるにゃ。']],
-['ぞくせい と じゃくてん',['敵も猫も 炎・水・雷・氷の 属性を 持つにゃ。弱点は 炎→氷→雷→水→炎 の順で つながっているにゃ (氷の敵には炎、水の敵には雷が弱点)。','弱点を つくと 1.5倍ダメージにゃ！ ミケは水、タマは炎、スズは氷、魔法使いの特技は雷にゃ。']],
+['ぞくせい と じゃくてん',['敵も猫も 炎・水・雷・氷の 属性を 持つにゃ。弱点は 炎→氷→雷→水→炎 の順で つながっているにゃ (氷の敵には炎、水の敵には雷が弱点)。','弱点を つくと 1.5倍ダメージにゃ！ レオぽんは水、タマは炎、スズは氷、魔法使いの特技は雷にゃ。']],
 ['さかなアタック',['釣った魚は 戦闘で 投げて こうげき できるにゃ！ 大きい魚ほど 痛いにゃ。','90cm以上の 大物は「召喚」になって 敵全体こうげきにゃ。投げた魚は なくなるから 売るか投げるか 考えてにゃ。','魚図鑑に 登録した 種類が 増えるほど 戦闘ダメージが 上がる「釣りボーナス」も あるにゃ (最大+20%)。']],
-['モンスター',['モンスターは ダンジョンの中にいるにゃ。フィールドでは出ないから、釣りと探索に集中できるにゃ。','深い階ほど強いモンスターが出るにゃ。各階には行商人もいて、深い階ほど良い武具を売るにゃ。']],['ねこ銀行',['ねこ宿の 銀行では お金を 預けたり 引き出したり できるにゃ。持って歩くのが 不安なときに 使ってにゃ。','預金には 1日0.1%の利息が付くにゃ。銀行を開いたときに まとめて入るにゃ。宿代は釣りレベルで上がるにゃ（Lv1で30G、Lv30で494G）。']],['戦闘方式',['戦闘は ターン制と シューティングの2方式にゃ。ダンジョン入り口で選べるにゃ。','ターン制では「1ターンオート」で全員こうげきを自動でくりかえせるにゃ。シューティングではBボタンで特技・アイテム・逃げるのメニューが開くにゃ。']],['のりもの',['乗り物屋は 港町ミャオポートの 船大工ゴローのところにゃ。船・自転車・バイク・車・飛空艇が 買えるにゃ。速い乗り物ほど 高いにゃ (1G=1円)。最初の船（タライ船）は 魚を10種類釣ると ゴローが くれるにゃ。','船は ランクを 上げるほど 水の上で 速くなるにゃ。地上の乗り物は 陸でだけ 速いにゃ。']],['てきの とくちょう と 特殊こうげき',['敵には 種類ごとに 特殊こうげきが あるにゃ！ ドラゴンの「かえんブレス」は 全員こうげき、ロボットの「サンダービーム」は 大ダメージにゃ。','毒・目くらまし・眠りの 状態異常も あるにゃ。毒は 毎ターン HPが 減り、目くらましは 攻撃が 外れやすく、眠ると そのターンは 行動できないにゃ。','治すには 僧侶のキュアー、毒消し、目薬草、聖水が 効くにゃ。','グリフィンや騎士の 連続こうげき、ミミックの「まるのみ」(HP吸収)も 要注意にゃ。弱点属性で 早めに 倒すのが コツにゃ。','ブレスや 大技は、敵が 1ターン 溜めてから 放ってくるにゃ。頭の上に 予告が出たら、「ぼうぎょ」で 備えたり、先に 倒しきるのが 大事にゃ。✦マークは 次に 特殊こうげきが 来る 合図にゃ。','ボスは HPが 半分を 切ると 本気を 出して 攻撃が 強くなるにゃ。最終ボスは 残り 4分の1で さらに 凶暴化するにゃ。']],['時間帯と 天気の さかな',['魚には 活動する 時間帯が あるにゃ。朝（5〜10時）だけ／夜（18〜5時）だけ 出てくる 魚が いるにゃ。','天気も 大事にゃ。雨の 日だけ 出てくる 魚も いれば、「雨の 夜」にしか 出ない 特別な 魚も いるにゃ。','天気は 数時間ごとに 変わるにゃ。画面の 時計に 🌧 が ついていたら 雨にゃ。','どの 魚が いつ 出るかは、魚図鑑の「出現条件」に 書いてあるにゃ。寝る 時間を 工夫すると 狙いの 時間帯に 合わせやすいにゃ。']],['職業と転職・パーティ編成',['職業は全部で52種類にゃ。10系統がそれぞれ5段階で、複合転職はなし。同じ系統の1つ前をLv20まで上げると次の段階に進めるにゃ。そうりょ系の召喚士とまほうつかい系の元素術士は第4段階の分岐で、そこからでも最上位職に進めるにゃ。','特技は職業Lv3/6/9/…/30で覚えるにゃ。初めての上位職はLv1からだけど、ステータスは下位職Lv20から大きくは落ちないにゃ。前に育てた職業に戻ると、その時のLvから再開できるにゃ。習得した特技と固有スキルはそのまま使えるにゃ。','職業ごとに、初めて転職で離れる時に攻撃・防御・すばやさ・かしこさ・運+5%。到達Lvが10/20/30/40/50だとMP初期値+2/+4/+6/+9/+12、HP+10/+20/+30/+45/+60のボーナスが付くにゃ。同じ職業を行き来しても重複しないにゃ。最高レベルは50にゃ。','ミケも転職できるにゃ。なかまたち画面から変更できるにゃ。','パーティはミケ＋5人まで。酒場の「パーティ編成」で控えの仲間と入れ替えできるにゃ。満員でも新しい仲間は控えに入るにゃ。','すばやさは行動順と回避、かしこさは特技・魔法と回復の威力、運は会心の一撃・獲得ゴールド・逃走成功率に影響するにゃ。','全体攻撃の特技・魔法は前列・中列・後列のどれか1列だけに当たるにゃ。その分、1体あたりの威力は上がってるにゃ。後列の回復役を狙うのも手にゃ。']],['暦と季節・季節の魚',['この世界には 暦が あるにゃ。画面の 時計に 月日と 曜日、季節の 印が 出るにゃ。','季節は 春🌸 夏☀️ 秋🍁 冬❄️。冬は 雪が 降るにゃ。春は 花びら、秋は 紅葉が 舞うにゃ。','季節限定の 魚も いるにゃ。春は せせらぎ川の サクラヒメ、夏は 青の入り江の ヒマワリマンボウ、秋は 神秘の湖の モミジニシキ、冬は 月の池の コオリリュウにゃ（月の池は 夜だけ 釣れるにゃ）。','酒場の 客も 日によって 入れ替わるにゃ。季節の客が 来ていたら 話を聞くと いいことが あるにゃ。','日付は 夜中を 過ぎるか、寝て 起きると 進むにゃ。']]];
+['モンスター',['モンスターは ダンジョンの中にいるにゃ。フィールドでは出ないから、釣りと探索に集中できるにゃ。','深い階ほど強いモンスターが出るにゃ。各階には行商人もいて、深い階ほど良い武具を売るにゃ。']],['ねこ銀行',['ねこ宿の 銀行では お金を 預けたり 引き出したり できるにゃ。持って歩くのが 不安なときに 使ってにゃ。','預金には 1日0.1%の利息が付くにゃ。銀行を開いたときに まとめて入るにゃ。宿代は釣りレベルで上がるにゃ（Lv1で30G、Lv30で494G）。']],['戦闘方式',['戦闘は ターン制と シューティングの2方式にゃ。ダンジョン入り口で選べるにゃ。','ターン制では「1ターンオート」で全員こうげきを自動でくりかえせるにゃ。シューティングではBボタンで特技・アイテム・逃げるのメニューが開くにゃ。']],['のりもの',['乗り物屋は 港町ミャオポートの 船大工ゴローのところにゃ。船・自転車・バイク・車・飛空艇が 買えるにゃ。速い乗り物ほど 高いにゃ (1G=1円)。最初の船（タライ船）は 魚を10種類釣ると ゴローが くれるにゃ。','船は ランクを 上げるほど 水の上で 速くなるにゃ。地上の乗り物は 陸でだけ 速いにゃ。']],['てきの とくちょう と 特殊こうげき',['敵には 種類ごとに 特殊こうげきが あるにゃ！ ドラゴンの「かえんブレス」は 全員こうげき、ロボットの「サンダービーム」は 大ダメージにゃ。','毒・目くらまし・眠りの 状態異常も あるにゃ。毒は 毎ターン HPが 減り、目くらましは 攻撃が 外れやすく、眠ると そのターンは 行動できないにゃ。','治すには 僧侶のキュアー、毒消し、目薬草、聖水が 効くにゃ。','グリフィンや騎士の 連続こうげき、ミミックの「まるのみ」(HP吸収)も 要注意にゃ。弱点属性で 早めに 倒すのが コツにゃ。','ブレスや 大技は、敵が 1ターン 溜めてから 放ってくるにゃ。頭の上に 予告が出たら、「ぼうぎょ」で 備えたり、先に 倒しきるのが 大事にゃ。✦マークは 次に 特殊こうげきが 来る 合図にゃ。','ボスは HPが 半分を 切ると 本気を 出して 攻撃が 強くなるにゃ。最終ボスは 残り 4分の1で さらに 凶暴化するにゃ。']],['時間帯と 天気の さかな',['魚には 活動する 時間帯が あるにゃ。朝（5〜10時）だけ／夜（18〜5時）だけ 出てくる 魚が いるにゃ。','天気も 大事にゃ。雨の 日だけ 出てくる 魚も いれば、「雨の 夜」にしか 出ない 特別な 魚も いるにゃ。','天気は 数時間ごとに 変わるにゃ。画面の 時計に 🌧 が ついていたら 雨にゃ。','どの 魚が いつ 出るかは、魚図鑑の「出現条件」に 書いてあるにゃ。寝る 時間を 工夫すると 狙いの 時間帯に 合わせやすいにゃ。']],['職業と転職・パーティ編成',['職業は全部で52種類にゃ。10系統がそれぞれ5段階で、複合転職はなし。同じ系統の1つ前をLv20まで上げると次の段階に進めるにゃ。そうりょ系の召喚士とまほうつかい系の元素術士は第4段階の分岐で、そこからでも最上位職に進めるにゃ。','特技は職業Lv3/6/9/…/30で覚えるにゃ。初めての上位職はLv1からだけど、ステータスは下位職Lv20から大きくは落ちないにゃ。前に育てた職業に戻ると、その時のLvから再開できるにゃ。習得した特技と固有スキルはそのまま使えるにゃ。','職業ごとに、初めて転職で離れる時に攻撃・防御・すばやさ・かしこさ・運+5%。到達Lvが10/20/30/40/50だとMP初期値+2/+4/+6/+9/+12、HP+10/+20/+30/+45/+60のボーナスが付くにゃ。同じ職業を行き来しても重複しないにゃ。最高レベルは50にゃ。','レオぽんも転職できるにゃ。なかまたち画面から変更できるにゃ。','パーティはレオぽん＋5人まで。酒場の「パーティ編成」で控えの仲間と入れ替えできるにゃ。満員でも新しい仲間は控えに入るにゃ。','すばやさは行動順と回避、かしこさは特技・魔法と回復の威力、運は会心の一撃・獲得ゴールド・逃走成功率に影響するにゃ。','全体攻撃の特技・魔法は前列・中列・後列のどれか1列だけに当たるにゃ。その分、1体あたりの威力は上がってるにゃ。後列の回復役を狙うのも手にゃ。']],['暦と季節・季節の魚',['この世界には 暦が あるにゃ。画面の 時計に 月日と 曜日、季節の 印が 出るにゃ。','季節は 春🌸 夏☀️ 秋🍁 冬❄️。冬は 雪が 降るにゃ。春は 花びら、秋は 紅葉が 舞うにゃ。','季節限定の 魚も いるにゃ。春は せせらぎ川の サクラヒメ、夏は 青の入り江の ヒマワリマンボウ、秋は 神秘の湖の モミジニシキ、冬は 月の池の コオリリュウにゃ（月の池は 夜だけ 釣れるにゃ）。','酒場の 客も 日によって 入れ替わるにゃ。季節の客が 来ていたら 話を聞くと いいことが あるにゃ。','日付は 夜中を 過ぎるか、寝て 起きると 進むにゃ。']]];
 function sensei(){openMenu('🐱 物知りものしりハカセ',[...TUT.map(([n,l])=>[n,()=>say(l,sensei)]),['やめる']])}
 const free=(x,y)=>inShop
  ?x>18&&x<238&&y>48&&y<178&&!(y<101&&x>48&&x<207)&&!(y<94&&x>203)
@@ -6807,10 +6807,10 @@ function openFieldBattleMenu(){
  if(!fieldBattle)return;
  ensureRPG();
  const m=fieldBattle;
- openMenu(`⚔ ${m.name}が あらわれた！\n敵HP ${m.hp}/${m.max}　ミケHP ${S.rpg.hp}/${S.rpg.max}\n仲間もいっしょに戦うにゃ！`,[
+ openMenu(`⚔ ${m.name}が あらわれた！\n敵HP ${m.hp}/${m.max}　レオぽんHP ${S.rpg.hp}/${S.rpg.max}\n仲間もいっしょに戦うにゃ！`,[
   ['みんなで攻撃！',()=>fieldBattleAction('attack')],
-  ['ミケの強攻撃（MP 3）',()=>fieldBattleAction('skill')],
-  ['薬草でミケを回復',()=>fieldBattleAction('heal')],
+  ['レオぽんの強攻撃（MP 3）',()=>fieldBattleAction('skill')],
+  ['薬草でレオぽんを回復',()=>fieldBattleAction('heal')],
   ['逃げる',()=>fieldBattleAction('run')]
  ]);
 }
@@ -6828,7 +6828,7 @@ function fieldBattleAction(action){
   if((bag.herb||bag.potion||0)<=0){say('薬草を持っていないにゃ。',openFieldBattleMenu);return}
   if(bag.herb>0)bag.herb--;else bag.potion--;
   r.hp=Math.min(r.max,r.hp+28);
-  say('薬草を使った！ ミケのHPが回復したにゃ。',()=>fieldEnemyTurn());
+  say('薬草を使った！ レオぽんのHPが回復したにゃ。',()=>fieldEnemyTurn());
   return;
  }
  let damage=Math.max(1,(r.atk||9)+(r.lv||1)*2-(m.def||0));
@@ -6837,7 +6837,7 @@ function fieldBattleAction(action){
   r.mp-=3;damage=Math.floor(damage*1.8)+4;
  }
  m.hp-=damage;
- let message=`ミケの攻撃！ ${m.name}に${damage}ダメージ！`;
+ let message=`レオぽんの攻撃！ ${m.name}に${damage}ダメージ！`;
  if(m.hp<=0){fieldBattleWin(message);return}
  if(action==='attack'){
   for(const a of (S.party||[])){
@@ -6855,8 +6855,8 @@ function fieldEnemyTurn(){
  if(Math.random()<.28||!party.length){
   const dmg=Math.max(1,m.atk-(S.rpg.def||0));
   S.rpg.hp=Math.max(0,S.rpg.hp-dmg);
-  if(S.rpg.hp<=0){fieldBattle=null;S.rpg.hp=Math.max(1,Math.floor(S.rpg.max*.45));party.forEach(a=>{a.hp=Math.max(1,Math.floor(a.max*.4))});pl.x=HOME.x;pl.y=HOME.y;pl.d=HOME.d;closeMenu();say('ミケが力尽きた…村へ運ばれて、少し回復したにゃ。');return}
-  say(`${m.name}の攻撃！ ミケに${dmg}ダメージ！`,openFieldBattleMenu);
+  if(S.rpg.hp<=0){fieldBattle=null;S.rpg.hp=Math.max(1,Math.floor(S.rpg.max*.45));party.forEach(a=>{a.hp=Math.max(1,Math.floor(a.max*.4))});pl.x=HOME.x;pl.y=HOME.y;pl.d=HOME.d;closeMenu();say('レオぽんが力尽きた…村へ運ばれて、少し回復したにゃ。');return}
+  say(`${m.name}の攻撃！ レオぽんに${dmg}ダメージ！`,openFieldBattleMenu);
  }else{
   const a=party[Math.random()*party.length|0],dmg=Math.max(1,m.atk-(a.def||0));
   a.hp=Math.max(0,a.hp-dmg);
@@ -7830,15 +7830,15 @@ scene:[{field:1,lines:['――ぬしを 釣り上げた その時、','水面を
 {title:'試練の扉',target:'迷宮で 10階に 到達しよう',cond:{type:'floor',n:10},reward:3000,
 scene:[{field:1,lines:['迷宮から 戻ると、ものしりハカセが 待っていた。','ものしりハカセ「10階の 門番を 越えたか。報酬で 竿は 良くなったかにゃ？','ものしりハカセ「冒険で 稼いで 釣り道具を 揃える。それが 釣り猫の 生き方にゃ。','ものしりハカセ「あの迷宮は 竜神の 試練の間。','ものしりハカセ「降りるほどに、竜神の 声が 近づくにゃ」']}]},
 {title:'深まる謎',target:'迷宮で 50階に 到達しよう',cond:{type:'floor',n:50},reward:8000,
-scene:[{field:1,lines:['ものしりハカセ「50階…。もう 半分じゃな」','ものしりハカセ「実は わしは、ただの 村の先生では ないにゃ」','ものしりハカセ「竜神に 仕えた 眷属の末――千年、次の『番人』を 待っておった」','ものしりハカセ「ミケ、お前が その番人に なるかも しれんにゃ」']}]},
+scene:[{field:1,lines:['ものしりハカセ「50階…。もう 半分じゃな」','ものしりハカセ「実は わしは、ただの 村の先生では ないにゃ」','ものしりハカセ「竜神に 仕えた 眷属の末――千年、次の『番人』を 待っておった」','ものしりハカセ「レオぽん、お前が その番人に なるかも しれんにゃ」']}]},
 {title:'深海への船出',target:'沖の深海で 魚を 1匹 釣ろう（船が必要）',cond:{type:'fish',area:9},reward:10000,
-scene:[{img:'sp:竜宮の深海竜',lines:['沖の深海で 釣りを していると、','海の底から 青い巨影が ゆっくりと 昇ってきた。','――青竜だ。','青竜は しばらく ミケの糸を 眺め、','やがて 深海へと 還って いった。','スズ「認めて くれたんだ…きっと」']}]},
+scene:[{img:'sp:竜宮の深海竜',lines:['沖の深海で 釣りを していると、','海の底から 青い巨影が ゆっくりと 昇ってきた。','――青竜だ。','青竜は しばらく レオぽんの糸を 眺め、','やがて 深海へと 還って いった。','スズ「認めて くれたんだ…きっと」']}]},
 {title:'巨龍との対面',target:'古代の超巨龍を 釣り上げよう',cond:{type:'species',name:'古代の超巨龍'},reward:100000,
 scene:[{img:'sp:古代の超巨龍',lines:['古代の超巨龍を 釣り上げた！','巨龍の番人「千年…。あの子は 千年、深淵を 押さえ続けて きた」','巨龍の番人「釣り上げて くれて ありがとう」','巨龍の番人「あの子の 苦しみは、少しだけ 軽くなったはずじゃ」','――深海が、ほんの少し 静かになった 気がした。']}]},
 {title:'竜神の影',target:'迷宮99階の ボスを 倒そう',cond:{type:'clear'},reward:50000,
 scene:[{img:'sp:竜宮の深海竜',lines:['迷宮の 最下層で、竜神の影を 破った その先に――','まばゆい 光とともに、竜神が 目を 開いた。','竜神「よくぞ 来た、小さな 釣り猫よ」','竜神「海は 静まる。だが わしが 目覚めた今、','竜神「深淵の楔は 抜けた。影は やがて、わしの姿を 真似て 這い出そう」','――物語は、最終章へと つづく。']}]},
 {title:'深淵の竜神',target:'裏ダンジョン最深部の 深淵の竜神を 倒そう',cond:{type:'ura'},reward:300000,
-scene:[{img:'sp:古代の超巨龍',lines:['深淵の 最深部で、闇の竜神は 倒れた。','楔の穴は、ミケの 竿の光で 静かに ふさがれていく。','竜神「お前が 新しい 海の番人じゃ」','――猫の村に、魚と 笑い声が 戻った。','嵐の夜には 今も、沖に 二柱の竜の影が 見えるという。','ミケの 釣りは 続く。海が ある限り。','ありがとう、釣り猫ミケ。']}]}
+scene:[{img:'sp:古代の超巨龍',lines:['深淵の 最深部で、闇の竜神は 倒れた。','楔の穴は、レオぽんの 竿の光で 静かに ふさがれていく。','竜神「お前が 新しい 海の番人じゃ」','――猫の村に、魚と 笑い声が 戻った。','嵐の夜には 今も、沖に 二柱の竜の影が 見えるという。','レオぽんの 釣りは 続く。海が ある限り。','ありがとう、釣り猫レオぽん。']}]}
 ];
 function storyQuest(){return STORY_QUESTS[(typeof S!=='undefined'&&S?S.story:0)||0]||null}
 function storyOnCatch(id,len){const q=storyQuest();if(!q||S.storyReady)return;const f=FISH[id];if(!f)return;const c=q.cond;let ok=false;
@@ -7860,10 +7860,10 @@ const STORY_SCENES=[
  {img:'sp:古代の超巨龍',lines:['竜神は 二柱の竜に 海を 委ねた。','青海を 巡る 青竜と、深海に 眠る 黒き 古代の超巨龍。','そして 竜神 自らは、世界の影『深淵』の 楔（くさび）となり、\n海の底で 眠りに ついた。']},
  {img:'sp:モササウルス',lines:['――千年が 経った。','封印は 弱まり、深淵の 気が 海に 混じり始める。','魚は 巨大化して『ぬし』となり、海は 荒れ、\n陸には 怪物が 現れるように なった。']},
  {field:1,lines:['猫の村にも 不漁の影が 落ちていた。','港の灯は 細り、村の猫たちは 空の網を 眺める 日々。']},
- {field:1,lines:['嵐の夜。若い釣り猫 ミケは 夢を 見た。','――糸を 引く、巨大な 竜の影を。']},
+ {field:1,lines:['嵐の夜。若い釣り猫 レオぽんは 夢を 見た。','――糸を 引く、巨大な 竜の影を。']},
  {field:1,lines:['村長「言い伝えじゃ。','村長「竜神に 会いたくば、ぬしを 釣り上げ、\n迷宮の 底へ 行くのじゃ」','村長「お前の 祖父も かつて 竜神を 探した。\nあの竿が、お前を 導いて くれるじゃろう」']},
- {field:1,lines:['ミケの 本分は あくまで 釣り。','だが 良い竿も 糸も リールも 船も、どれも お金が かかる。','村長「釣りで 稼ぎ、足りぬ分は 冒険者として 迷宮で 稼ぐのじゃ。','村長「迷宮の 宝と 魔物の 報酬で 釣り道具を 揃え、','村長「やがて 竜神の 糸を 引くほどの 釣り猫に なるのじゃ」','ミケは 祖父の 形見の竿を 背負い、村を 旅立った。','タマと スズも、村の未来を 託されて 一緒に ついてくる。']},
- {img:'sp:竜宮の深海竜',lines:['――伝説の 竜神に あうため、','ミケの たびが はじまる。']}
+ {field:1,lines:['レオぽんの 本分は あくまで 釣り。','だが 良い竿も 糸も リールも 船も、どれも お金が かかる。','村長「釣りで 稼ぎ、足りぬ分は 冒険者として 迷宮で 稼ぐのじゃ。','村長「迷宮の 宝と 魔物の 報酬で 釣り道具を 揃え、','村長「やがて 竜神の 糸を 引くほどの 釣り猫に なるのじゃ」','レオぽんは 祖父の 形見の竿を 背負い、村を 旅立った。','タマと スズも、村の未来を 託されて 一緒に ついてくる。']},
+ {img:'sp:竜宮の深海竜',lines:['――伝説の 竜神に あうため、','レオぽんの たびが はじまる。']}
 ];
 function startStory(scenes,done){if(Array.isArray(scenes))story={i:0,l:0,fade:0,scenes:scenes,done:done||null};else story={i:0,l:0,fade:0,scenes:STORY_SCENES,done:scenes||null};mode='story'}
 function endStory(){const d=story&&story.done;story=null;mode='play';if(d)d()}
