@@ -1522,7 +1522,7 @@ function townMenu(t){
  rows.push(['📋 依頼掲示板',()=>requestBoardMenu(t.name,back)],['👂 巨大魚の噂を聞く',()=>rumorMenu(back)],['🎆 祭り',()=>festivalMenu(t.name,back)]);
  if(t.art==='port')rows.push(['⛵ 船大工ゴロー（船のイベント・乗り物屋）',()=>boatEvent(back)],['⚔ 武器屋',()=>weaponShopMenu(back)],['🎣 漁業組合（本部）',()=>gyokyoMenu(back)],['🔨 朝の競り市',()=>auctionMenu(back)]);
  if(t.art==='snow')rows.push(['🛏️ 宿屋で休む（'+innPrice()+'G）',()=>innRest(back)],['🛡 防具屋',()=>armorShopMenu(back)],['おまもり',()=>charm(back)]);
- if(t.art==='bazaar')rows.push(['迷宮用品を買う',()=>dungeonSupplyShop(back)],['✨ とんでもアイテム',()=>curioMenu(back)],['🐟 魚を売る',()=>sell(back)],['📦 密輸品を売る（所持'+(S.smuggle||0)+'個・1個25,000G）',()=>{if((S.smuggle||0)>0){const n=S.smuggle;S.smuggle=0;S.gold+=n*25000;say('📦 密輸品'+n+'個を '+(n*25000).toLocaleString()+'G で売った！',back)}else say('密輸品を持っていない。海賊船を倒すと手に入るよ。',back)}]);
+ if(t.art==='bazaar')rows.push(['迷宮用品を買う',()=>dungeonSupplyShop(back)],['✨ とんでもアイテム',()=>curioMenu(back)],['🐟 魚を売る',()=>sell(back)],['📦 密輸品を売る（所持'+(S.smuggle||0)+'個・船の大きさで値段が変わる）',()=>{if((S.smuggle||0)>0){const n=S.smuggle;const v=S.smuggleVal||n*25000;S.smuggle=0;S.smuggleVal=0;S.gold+=v;say('📦 密輸品'+n+'個を '+v.toLocaleString()+'G で売った！',back)}else say('密輸品を持っていない。海賊船を倒すと手に入るよ。',back)}]);
  if(t.art==='shrine')rows.push(['🛏️ 社で休む（全回復・'+innPrice()+'G）',()=>innRest(back)],['🍶 旅の酒場',()=>tavernMenu(back)],['おまもり',()=>charm(back)]);
  rows.push([t.npc+'と話す',()=>say([t.npc+'「'+t.name+'へようこそ。'+t.desc+'だよ」','「竜神の羽根（1枚100,000G）を使うと、調べた石碑の場所へ飛べるよ」'],()=>townMenu(t))]);
  rows.push(['🪶 竜神の羽根を使う',useTravelFeather]);const _h=HOUSES.find(h=>t.name&&t.name.includes(h.town.replace('港町','').replace('雪国宿','').replace('砂漠',''))||h.town===t.name);if(_h)rows.push(['🏠 自分の小屋（'+_h.town+'）',()=>houseMenu(_h,back)]);
@@ -1999,7 +1999,7 @@ function auctionMenu(back){
    say(['🔨 競り開始…「'+base.toLocaleString()+'Gから！」','🔨 落札！ '+got.toLocaleString()+'G（'+mul.toFixed(1)+'倍）'],()=>auctionMenu(back));
  }]});
  if(S.smuggle>0)rows.push(['📦 密輸品×'+S.smuggle+'を競りに出す',()=>{
-  const got=Math.round(S.smuggle*25000*(.7+Math.random()*1.1));S.smuggle=0;S.gold+=got;
+  const got=Math.round((S.smuggleVal||S.smuggle*25000)*(.7+Math.random()*1.1));S.smuggle=0;S.smuggleVal=0;S.gold+=got;
   say('🔨 密輸品が '+got.toLocaleString()+'G で落札された！',()=>auctionMenu(back));
  }]);
  rows.push(['もどる',back]);
@@ -2530,11 +2530,11 @@ function blackMarketMenu(back){
  const hour=(tod*24)%24;
  if(!(hour>=20||hour<4)){say('闇市は夜20時〜朝4時だけ開くよ',back);return}
  openMenu('🌙 闇市（見つかるリスクあり）',[
-  ['📦 密輸品を売る（所持'+(S.smuggle||0)+'・1個40,000G）',()=>{
+  ['📦 密輸品を売る（所持'+(S.smuggle||0)+'・通常の1.6倍）',()=>{
    if(!(S.smuggle>0)){say('密輸品が無いよ',back);return}
-   if(Math.random()<.25){const fine=Math.min(S.gold,10000);S.gold-=fine;S.smuggle=0;
+   if(Math.random()<.25){const fine=Math.min(S.gold,10000);S.gold-=fine;S.smuggle=0;S.smuggleVal=0;
     say('👮 監視員に見つかった！ 密輸品は没収、罰金 '+fine.toLocaleString()+'G',back);return}
-   const got=S.smuggle*40000;S.smuggle=0;S.gold+=got;
+   const got=Math.round((S.smuggleVal||S.smuggle*25000)*1.6);S.smuggle=0;S.smuggleVal=0;S.gold+=got;
    say('🌙 密輸品を '+got.toLocaleString()+'G で売った…',back);
   }],
   ['🐟 魚を高く売る（通常の1.8倍）',()=>{
@@ -3359,7 +3359,7 @@ function fishermanTalk(sh){
 }
 function startSeaBattle(kind){
  const t=S.boatTier||0;
- const emax=Math.round((kind==='coast'?260+t*110:kind==='pirate'?90+t*45:65+t*30)*(kind==='pirate'?1+Math.min(5,S.pirateStreak||0)*.18:kind==='coast'?1+(S.wanted||0)*.45:1));
+ const emax=Math.round((kind==='coast'?260+t*110:kind==='pirate'?90+t*45:65+t*30)*(kind==='pirate'?1+Math.min(5,S.pirateStreak||0)*.18:kind==='coast'?((S.wanted||0)===0?.7:1+(S.wanted||0)*.45):1));
  seaBattle={kind,ehp:emax,emax,px:VW/2,ex:VW/2,edir:1,shots:[],eshots:[],fireT:0,efireT:1.2,shake:0,inv:0,
   msg:kind==='coast'?'🚨 海上保安庁の艦隊だ！ 停船命令を無視したな、逮捕する！（指名手配Lv'+(S.wanted||0)+'）':kind==='pirate'?'🏴‍☠️ 海賊船が襲ってきた！ 船を動かして弾を避けろ！':'🎣 漁師船と船上バトル！'};
  mode='sea';bp(180,.35);
@@ -3728,7 +3728,7 @@ function seaWin(){
  const B=seaBattle;seaBattle=null;mode='play';seaSpawnT=Math.min(seaSpawnT,7);const _onWin=B.onWin;
  if(B.kind==='coast'){S.wanted=(S.wanted||0)+1;say(['🚨 海上保安庁の艦隊を振り切った！','でも指名手配Lv'+S.wanted+'になった… 次はもっと強い艦隊が追ってくる。','逮捕されるまで追われ続けるぞ。']);if(_onWin)setTimeout(_onWin,400);}else if(B.kind==='pirate'){
   const gold=3000+Math.round(Math.random()*7000)*(1+(S.boatTier||0));
-  S.gold+=gold;S.smuggle=(S.smuggle||0)+1;if(!S.treasureMap&&Math.random()<.4){S.treasureMap=true;S.treasureSeed=Math.floor(Math.random()*3)}S.pirateStreak=(S.pirateStreak||0)+1;
+  S.gold+=gold;S.smuggle=(S.smuggle||0)+1;S.smuggleVal=(S.smuggleVal||0)+[2000,5000,10000,17000,25000][S.boatTier||0];if(!S.treasureMap&&Math.random()<.4){S.treasureMap=true;S.treasureSeed=Math.floor(Math.random()*3)}S.pirateStreak=(S.pirateStreak||0)+1;
   say(['🏴‍☠️ 海賊船を撃退した！（'+S.pirateStreak+'連勝・賞金首ランク'+Math.min(5,S.pirateStreak)+'）','💰 お宝 '+gold.toLocaleString()+'G と 📦密輸品×1 を手に入れた！','密輸品は砂漠バザールで高く売れる。連勝するほど強い海賊が来るよ。']);
   if(_onWin)setTimeout(_onWin,400);
  }else{
@@ -5314,7 +5314,7 @@ function showMonsterDexDetail(name){
 $('mdClose').addEventListener('click',()=>{$('monsterDexView').style.display='none';monsterDexMenu()});
 
 function confirmLeaveDungeon(back,after){openMenu('地上へ戻る？',[['いいえ',()=>{if(back)back()}],['はい、地上へ戻る',()=>{leaveDungeon();if(after)after()}]])}
-function openDungeonMenu(){openMenu('迷宮メニュー',[['ステータス',playerStatusMenu],['もちもの',inventoryWindow],['🎒 アイテムを使う',dungeonItemMenu],['魔法を使う',dungeonMagicMenu],['✨ とくぎを使う',fieldSkillMenu],['魚図鑑',fishDexMenu],['モンスター図鑑',monsterDexMenu],['🏆 実績',achMenu],['明かりを使う',lightMenu],['仲間の状態・特技',partyMenu],['⛺ キャンプ',campMenu],...(((S.dungeonClearedFloors||[]).includes(99)||S.gameClear||S.uraClear)?[['⚔ ボスラッシュ（99F踏破のおまけ）',()=>bossRushMenu(openDungeonMenu)],['🕳 深淵ダンジョン（隠し・裏101階〜）',()=>abyssMenu(openDungeonMenu)]]:[]),['📍 ここを復活ポイントにする（地下'+(dungeon?dungeon.floor:1)+'階）',()=>{S.dungeonRespawn=dungeon?dungeon.floor:1;say('📍 地下'+S.dungeonRespawn+'階を復活ポイントに設定した。倒れたらここで目を覚ますよ',openDungeonMenu)}],['地上へ戻る',()=>confirmLeaveDungeon(openDungeonMenu,()=>say('無事に地上へ戻ったにゃ。'))],['閉じる']])}
+function openDungeonMenu(){openMenu('迷宮メニュー',[['ステータス',playerStatusMenu],['もちもの',inventoryWindow],['🎒 アイテムを使う',dungeonItemMenu],['魔法を使う',dungeonMagicMenu],['✨ とくぎを使う',fieldSkillMenu],['魚図鑑',fishDexMenu],['モンスター図鑑',monsterDexMenu],['🏆 実績',achMenu],['明かりを使う',lightMenu],['仲間の状態・特技',partyMenu],['⛺ キャンプ',campMenu],...(((S.dungeonClearedFloors||[]).includes(99)||S.gameClear||S.uraClear)?[['⚔ ボスラッシュ（99F踏破のおまけ）',()=>bossRushMenu(openDungeonMenu)],['🕳 深淵ダンジョン（隠し・裏101階〜）',()=>abyssMenu(openDungeonMenu)]]:[]),['📍 ここを復活ポイントにする（地下'+(dungeon?dungeon.floor:1)+'階・10,000G）',()=>{if(S.gold<10000){say('お金が足りないよ（10,000G必要）',openDungeonMenu);return}S.gold-=10000;S.dungeonRespawn=dungeon?dungeon.floor:1;say('📍 地下'+S.dungeonRespawn+'階を復活ポイントに設定した。倒れたらここで目を覚ますよ',openDungeonMenu)}],['地上へ戻る',()=>confirmLeaveDungeon(openDungeonMenu,()=>say('無事に地上へ戻ったにゃ。'))],['閉じる']])}
 function activateMonsterHouse(room){if(!room||!dungeon.houseRoom||room.id!==dungeon.houseRoom.id||dungeon.houseActive)return;dungeon.houseActive=true;const pack=dungeon.enemies.filter(e=>e.house&&e.roomId===room.id);pack.forEach(e=>{e.asleep=false;e.aggressive=true});dungeonMsg='⚠ モンスターハウスだ！！ 大量の魔物が一斉に襲いかかってきた！';bp(130,.35)}
 function checkMonsterHouseClear(){if(!dungeon||!dungeon.houseRoom||dungeon.houseRewardGiven)return;const left=dungeon.enemies.some(e=>e.house&&e.roomId===dungeon.houseRoom.id);if(!left){dungeon.houseRewardGiven=true;const reward=80+dungeon.floor*15;S.gold+=reward;dungeonMsg=`モンスターハウス制圧！ 討伐報酬として${reward}Gを獲得！`}}
 function dungeonLoot(item){if(!item||item.taken)return;item.taken=true;const b=S.rpg.bag,k=item.kind,def=DUNGEON_ITEMS[k]||{name:k,rarity:'N'};if(k==='food')S.rpg.hunger=Math.min(100,(S.rpg.hunger||50)+35);else b[k]=(b[k]||0)+1;dungeonMsg=`${def.rarity}ランク！ ${def.name}を拾った！`;bp(def.rarity==='LR'?1175:def.rarity==='SSR'?990:880,.1)}
@@ -6706,7 +6706,7 @@ function vehicleShopMenu(back){const backFn=back||shopMenu;ensureRPG();S.boatOwn
    else{S.gold-=cost;S.shipUp[k]=lv+1;if(k==='armor')S.hull=hullMax();say('ゴロー「強化したよ！ '+label+' Lv'+(lv+1)+'」',()=>vehicleShopMenu(backFn))}
   }]);
  }
- for(const [k,label,price,n] of [['stone','🪨 スリングショットの石',50,20],['gun','🔫 機銃の弾薬',30,100],['cannon','💣 大砲の砲弾',800,5]]){
+ for(const [k,label,price,n] of [['stone','🪨 スリングショットの石',20,20],['gun','🔫 機銃の弾薬',12,100],['cannon','💣 大砲の砲弾',300,5]]){
   rows.push([label+' ×'+n+'（所持'+ammo()[k]+'）'+(price*n).toLocaleString()+'G',()=>{
    if(S.gold<price*n)say('ゴロー「お金が足りないね」',()=>vehicleShopMenu(backFn));
    else{S.gold-=price*n;ammo()[k]+=n;say('ゴロー「まいど！ 弾薬を補充したよ」',()=>vehicleShopMenu(backFn))}
