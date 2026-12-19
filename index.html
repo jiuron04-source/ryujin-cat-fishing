@@ -1069,13 +1069,14 @@ const PAL=['#e8913a','#a85a1c','#fff3e0','#d8344a'];
 /* リアル猫スプライト（生成画像・4方向×4フレーム、フレーム補間でヌルヌル） */
 const realCatImg=new Image();realCatImg.src='assets/asset_webp_001.webp';
 function palHue(hex){const n=parseInt(hex.slice(1),16),r=(n>>16&255)/255,g=(n>>8&255)/255,b=(n&255)/255,mx=Math.max(r,g,b),mn=Math.min(r,g,b);if(mx===mn)return[0,0];const d=mx-mn;let h=mx===r?((g-b)/d)%6:mx===g?(b-r)/d+2:(r-g)/d+4;return[h*60,d/Math.max(mx,.01)]}
+const NPC_ART_SRC={"船大工のゴロー": "assets/asset_webp_294.webp", "宿の女将ユキ": "assets/asset_webp_295.webp", "商人ラシード": "assets/asset_webp_296.webp", "巫女のミコ": "assets/asset_webp_297.webp", "船頭のゴン太": "assets/asset_webp_298.webp", "物知りハカセ": "assets/asset_webp_299.webp", "行商人": "assets/asset_webp_300.webp", "ねこ親子": "assets/asset_webp_301.webp", "おばあちゃん猫": "assets/asset_webp_302.webp", "村の子猫ミー": "assets/asset_webp_303.webp", "伝説の釣り猫": "assets/asset_webp_304.webp", "灯台守の猫": "assets/asset_webp_305.webp", "森のきこり猫": "assets/asset_webp_306.webp", "沼地の薬師猫": "assets/asset_webp_307.webp", "水晶湖の画家猫": "assets/asset_webp_308.webp", "港の荷運び猫": "assets/asset_webp_309.webp", "竜骨海岸の漁師猫": "assets/asset_webp_310.webp", "南の大陸の探検猫": "assets/asset_webp_311.webp", "東大陸の開拓猫": "assets/asset_webp_312.webp", "迷宮前のキャンプ猫": "assets/asset_webp_313.webp", "入江の猫": "assets/asset_webp_314.webp", "南の村の子猫": "assets/asset_webp_315.webp", "南の畑猫": "assets/asset_webp_316.webp", "村の子供猫": "assets/asset_webp_317.webp", "橋のたもとの猫": "assets/asset_webp_318.webp", "河原の猫": "assets/asset_webp_319.webp", "湖畔の猫": "assets/asset_webp_320.webp", "風車守りの猫": "assets/asset_webp_321.webp", "高原の猫": "assets/asset_webp_322.webp", "虫取り猫": "assets/asset_webp_323.webp", "貝拾い猫": "assets/asset_webp_324.webp", "月夜の猫又": "assets/asset_webp_325.webp", "村長": "assets/asset_webp_326.webp", "図鑑の賢者": "assets/asset_webp_327.webp", "巨龍の番人": "assets/asset_webp_328.webp", "タマ": "assets/asset_webp_329.webp", "スズ": "assets/asset_webp_330.webp", "クロ": "assets/asset_webp_331.webp", "シロ": "assets/asset_webp_332.webp", "トラ": "assets/asset_webp_333.webp", "サクラ": "assets/asset_webp_334.webp", "ソラ": "assets/asset_webp_335.webp", "ハナ": "assets/asset_webp_336.webp", "モモ": "assets/asset_webp_337.webp", "リン": "assets/asset_webp_338.webp", "ムギ": "assets/asset_webp_339.webp", "フク": "assets/asset_webp_340.webp", "ユメ": "assets/asset_webp_341.webp", "ミルク": "assets/asset_webp_342.webp", "キンタ": "assets/asset_webp_343.webp", "ジロウ": "assets/asset_webp_344.webp", "サブロー": "assets/asset_webp_345.webp", "タロウ": "assets/asset_webp_346.webp", "ハチ": "assets/asset_webp_347.webp", "ダイ": "assets/asset_webp_348.webp", "ギンジ": "assets/asset_webp_349.webp", "旅の商人": "assets/asset_webp_350.webp", "川辺の料理人": "assets/asset_webp_351.webp", "湖の釣り名人": "assets/asset_webp_352.webp", "河口の漁師": "assets/asset_webp_353.webp", "宝探しの旅人": "assets/asset_webp_354.webp", "遺跡研究家": "assets/asset_webp_355.webp", "水晶職人": "assets/asset_webp_356.webp", "草原のポチ": "assets/asset_webp_357.webp"};const NPC_ART_IMG={};function npcArt(name){if(name==='ものしりハカセ')name='物知りハカセ';if(!NPC_ART_SRC[name])return null;if(!NPC_ART_IMG[name]){const im=new Image();im.src=NPC_ART_SRC[name];NPC_ART_IMG[name]=im}const im=NPC_ART_IMG[name];return im.complete&&im.naturalWidth?im:null} function drawNpcArt(name,x,yBottom,h){const im=npcArt(name);if(!im)return false;const w=h*im.width/im.height;g.imageSmoothingEnabled=true;g.drawImage(im,x-w/2,yBottom-h,w,h);return true}
 function drawRealCat(x,y,d,fr,p,sc){
  if(!realCatImg.complete||!realCatImg.naturalWidth)return false;
  const row=[1,3,0,2][d]??0,moving=sc==='w';
  const f=moving?Math.floor(time*12)%8:0;
- const bob=moving?Math.abs(Math.sin(time*20))*2.2:Math.sin(time*2.4)*0.6;
- const squash=moving?1+Math.sin(time*20)*0.045:1+Math.sin(time*2.4)*0.012;
- const sway=moving?Math.sin(time*10)*0.035:Math.sin(time*1.8)*0.01;
+ const bob=0;
+ const squash=1;
+ const sway=0;
  const W2=50,H2=50*squash;
  g.fillStyle='rgba(0,0,0,.25)';g.beginPath();g.ellipse(x,y+9,14,4,0,0,Math.PI*2);g.fill();
  const hs=palHue(p[0]||'#e8913a'),hue=hs[0],sat=hs[1];
@@ -1511,6 +1512,8 @@ function drawTowns(cx,cy){
   if(x<-160||x>VW+160||y<-160||y>VH+160)continue;
   const im=TOWN_ART[t.art];
   if(im&&im.complete&&im.naturalWidth)g.drawImage(im,x-70,y-110,140,110);
+  if(t.npc&&drawNpcArt(t.npc,x-52,y+6,52))txt(t.npc,x-52,y+18,'#fff2a8',7,'center');
+  if(t.art==='shrine'&&typeof tavernGuestCheck==='function'&&tavernGuestCheck()&&drawNpcArt('ギンジ',x+52,y+6,52))txt('ギンジ',x+52,y+18,'#fff2a8',7,'center');
   txt(t.name,x,y+14,'#fff',11,'c');
  }
 }
@@ -2782,10 +2785,10 @@ function travelerTip(){const uncaught=FISH.map((f,i)=>i).filter(i=>!S.rec[i]);
  lines.push('ギンジ「釣れたら 図鑑に 記録される。がんばってね」');
  say(lines)}
 /* ===== 顔グラ（ターン制バトル用） ===== */
-const FACE_SRC={mike:'assets/asset_webp_008.webp',tama:'assets/asset_webp_009.webp',suzu:'assets/asset_webp_010.webp'};
+const FACE_SRC={'ハチ':'assets/asset_webp_358.webp','タロウ':'assets/asset_webp_359.webp','サブロー':'assets/asset_webp_360.webp','ジロウ':'assets/asset_webp_361.webp','キンタ':'assets/asset_webp_362.webp','ミルク':'assets/asset_webp_363.webp','ユメ':'assets/asset_webp_364.webp','フク':'assets/asset_webp_365.webp','ムギ':'assets/asset_webp_366.webp','リン':'assets/asset_webp_367.webp','モモ':'assets/asset_webp_368.webp','ハナ':'assets/asset_webp_369.webp','ソラ':'assets/asset_webp_370.webp','サクラ':'assets/asset_webp_371.webp','トラ':'assets/asset_webp_372.webp','シロ':'assets/asset_webp_373.webp','クロ':'assets/asset_webp_374.webp',kuro:'assets/asset_webp_374.webp',mike:'assets/asset_webp_375.webp',tama:'assets/asset_webp_376.webp',suzu:'assets/asset_webp_377.webp'};
 const FACE_IMG={};
 function faceImg(k){if(!FACE_IMG[k]){const im=new Image();im.src=FACE_SRC[k];FACE_IMG[k]=im}return FACE_IMG[k]}
-function tbFaceKey(a){if(a.isHero)return 'mike';if(a.id==='tama'||(a.name||'').includes('タマ'))return 'tama';if(a.id==='suzu'||(a.name||'').includes('スズ'))return 'suzu';return null}
+function tbFaceKey(a){if(a.isHero)return 'mike';if(a.id==='tama'||(a.name||'').includes('タマ'))return 'tama';if(a.id==='suzu'||(a.name||'').includes('スズ'))return 'suzu';if(FACE_SRC[a.name])return a.name;return null}
 /* ===== 防具 ===== */
 const ARMORS=[
  {name:'紙の鎧',def:0,price:10},{name:'布の服',def:1,price:120},{name:'またたびの服',def:2,price:500},{name:'旅人の服',def:2,price:300},
@@ -4605,7 +4608,7 @@ function useFieldSkill(m,sn,t){
 }
 
 function playerStatusMenu(){
- ensureRPG();ensureFishingLevel(false);const svHead=$('statusView').querySelector('.sv-head');if(svHead)svHead.textContent='🐾 レオぽんのステータス';$('statusClose').style.display='';
+ ensureRPG();ensureFishingLevel(false);const svHead=$('statusView').querySelector('.sv-head');if(svHead){svHead.innerHTML='';const _fi=document.createElement('img');_fi.src=FACE_SRC.mike;_fi.style.cssText='width:64px;height:64px;border-radius:10px;vertical-align:middle;margin-right:10px';svHead.appendChild(_fi);svHead.appendChild(document.createTextNode('🐾 レオぽんのステータス'))}$('statusClose').style.display='';
  const r=S.rpg,cleared=(S.dungeonClearedFloors||[]).slice().sort((a,b)=>a-b),best=cleared.length?Math.max(...cleared):0,unlocked=Math.floor(best/5)*5;
  ensureHeroJob();const hs=dqPartyMembers()[0];
  const cards=[
@@ -8086,7 +8089,7 @@ if(S.boat){const bt=S.boatTier||0,bImg=bt>0?sceneArt('boat'):null;
 else if(!inShop&&S.flying){const aImg=sceneArt('airship');g.fillStyle='rgba(0,0,0,.30)';g.beginPath();g.ellipse(px,py+3,20,6,0,0,PI*2);g.fill();if(aImg){const w=76,h=w*aImg.height/aImg.width;g.save();g.translate(px,py-24+Math.sin(time*2)*2);if(pl.d===3)g.scale(-1,1);g.drawImage(aImg,-w/2,-h,w,h);g.restore()}rideY=-16}
 else if(!inShop&&S.vehicle&&S.riding){const vv=VEHICLES.find(v=>v.key===S.vehicle),vImg=vv?sceneArt(vv.img):null;if(vImg){const w=vv.w,h=w*vImg.height/vImg.width;g.save();g.translate(px,py+4);if(pl.d===3)g.scale(-1,1);g.drawImage(vImg,-w/2,-h,w,h);g.restore();rideY=-8}}
 cat(px,py+pj+rideY,pl.d,pl.mv&&(walkT|0)%2,PAL,stt,S.hat|0);if(stt=='z')txt('Z',px+8,py-30-(time*8)%6,'#9ad8ff',8)}}];
- if(inShop)ents.push({y:76,f:()=>cat(128-cx,76-cy,2,(time*2|0)%2,KP)});else NP.forEach(n=>ents.push({y:n.y,f:()=>{cat(n.x-cx,n.y-cy,n.k=='elder'?1:2,0,n.p,'i',n.k=='sensei'?1:0);if(n.name)txt(n.name,n.x-cx,n.y-cy-31,'#fff2a8',7,'center')}}));
+ if(inShop)ents.push({y:76,f:()=>cat(128-cx,76-cy,2,(time*2|0)%2,KP)});else NP.forEach(n=>ents.push({y:n.y,f:()=>{const _na=npcArt(n.name);if(_na){const _h=52,_w=_h*_na.width/_na.height;g.imageSmoothingEnabled=true;g.drawImage(_na,n.x-cx-_w/2,n.y-cy+10-_h,_w,_h)}else cat(n.x-cx,n.y-cy,n.k=='elder'?1:2,0,n.p,'i',n.k=='sensei'?1:0);if(n.name)txt(n.name,n.x-cx,n.y-cy-46,'#fff2a8',7,'center')}}));
  TRAVEL_POINTS.forEach(p=>{let mx=p[1],my=p[2];const nn=NP.find(n=>Math.hypot(n.x-mx,n.y-my)<26);if(nn){let bd=-1;for(const [ox,oy] of [[26,10],[-26,10],[0,30],[0,-26],[40,16],[-40,16],[0,46],[58,22],[-58,22],[0,66],[58,-22],[-58,-22],[0,-48]]){const ax=p[1]+ox,ay=p[2]+oy;if(solid(ax,ay))continue;const d=Math.min(...NP.map(n2=>Math.hypot(n2.x-ax,n2.y-ay)));if(d>bd){bd=d;mx=ax;my=ay}if(d>=26)break}}const sx=mx-cx,sy=my-cy;if(sx<-30||sx>VW+30||sy<-60||sy>VH+30)return;ents.push({y:my,f:()=>{const mi=fieldObjImgs.monument;g.fillStyle='rgba(0,0,0,.22)';g.beginPath();g.ellipse(sx,sy+3,14,5,0,0,7);g.fill();if(mi&&mi.complete&&mi.naturalWidth){g.save();g.imageSmoothingEnabled=true;const h=58,w=h*mi.naturalWidth/mi.naturalHeight;g.drawImage(mi,sx-w/2,sy+4-h+Math.sin(time*2+p[1])*.8,w,h);g.restore()}const pu=1+Math.sin(time*3+p[1])*.25;g.fillStyle='rgba(255,211,77,.35)';g.beginPath();g.ellipse(sx,sy-46,9*pu,11*pu,0,0,7);g.fill()}})});
  if(!inShop){
   // 迷宮入口の石碑もY座標Zソート＋多層楕円影
@@ -8102,7 +8105,7 @@ cat(px,py+pj+rideY,pl.d,pl.mv&&(walkT|0)%2,PAL,stt,S.hat|0);if(stt=='z')txt('Z',
    else if(o.type==='lamp') ents.push({y:o.y, f:()=>drawLampObj(o.x-cx, o.y-cy)});
    else if(o.type==='houseR'||o.type==='houseG'||o.type==='lighthouse') ents.push({y:o.y, f:()=>drawBuildingObj(o.type,o.x-cx,o.y-cy)});
   }
-  if(!(S.boat||S.flying||(S.riding&&S.vehicle)))S.party.forEach((a,i)=>{const ox=a.x??(pl.x-22*(i+1)),oy=a.y??(pl.y+10*(i+1));ents.push({y:oy,f:()=>cat(ox-cx,oy-cy,a.d??2,a.mv?(time*7|0)%8:0,a.p,a.mv?'w':'i')})});
+  if(!(S.boat||S.flying||(S.riding&&S.vehicle)))S.party.forEach((a,i)=>{const ox=a.x??(pl.x-22*(i+1)),oy=a.y??(pl.y+10*(i+1));ents.push({y:oy,f:()=>{cat(ox-cx,oy-cy,a.d??2,a.mv?(time*7|0)%8:0,a.p,a.mv?'w':'i')}})});
  }
 
  if(!inShop){
