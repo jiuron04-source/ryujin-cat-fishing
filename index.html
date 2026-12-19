@@ -4682,7 +4682,7 @@ function dungeonEntrance(){
  const cleared=S.dungeonClearedFloors.length,unlocked=Math.floor(Math.max(0,...S.dungeonClearedFloors)/5)*5;
  const rows=[['宿屋で休む（全員回復・'+innPrice()+'G）',dungeonInn],['迷宮用品を買う',dungeonSupplyShop],['迷宮へ入る',chooseDungeonMode]];
  if(unlocked>=5)rows.push([`踏破済み階層から選ぶ（地下${unlocked}階まで）`,()=>chooseDungeonMode(true)]);
-  if(S.gameClear||(S.dungeonClearedFloors||[]).includes(99)){rows.push(['🌀 裏ダンジョン「深淵」へ',chooseUraMode]);rows.push(['👑 ボス再戦（闘技場）',bossRematchMenu])}
+  if(S.gameClear||S.uraClear||(S.dungeonClearedFloors||[]).includes(99)){rows.push(['⚔ ボスラッシュ（ボス再戦・闘技場）',()=>bossRushMenu(dungeonEntrance)]);rows.push(['🕳 深淵ダンジョン（裏101階〜）',()=>abyssMenu(dungeonEntrance)])}
  rows.push(['やめる']);openMenu(`🏚 迷宮前の小さな宿場\n踏破済み：${cleared}階層`,rows);
 }
 function dungeonInn(){const price=innPrice();if(S.gold<price){say('宿代が足りないにゃ。'+price+'G必要だよ。',dungeonEntrance);return}S.gold-=price;S.rpg.hp=S.rpg.max;S.rpg.mp=S.rpg.maxMp||20;S.rpg.hunger=100;S.party.concat(S.bench||[]).forEach(a=>{a.hp=a.max;a.sp=a.maxSp||14});say('一晩ゆっくり休んだ！ レオぽんたち全員のHPが全回復したにゃ。',dungeonEntrance)}
