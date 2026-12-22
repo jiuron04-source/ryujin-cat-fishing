@@ -14,7 +14,7 @@
 @media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--ui:#1b2a4a;--ink:#f3f7ff}}
 :root[data-theme="dark"]{--ui:#1b2a4a;--ink:#f3f7ff}
 html,body{height:100%;margin:0;overflow:hidden;background:#0b1830;font-family:'DotGothic16',monospace;user-select:none;-webkit-user-select:none;touch-action:none}
-canvas{display:block;width:100%;height:100%;image-rendering:pixelated}
+canvas{display:block;width:100%;height:100%;image-rendering:auto}
 .bx{background:var(--ui);color:var(--ink);border-radius:4px;box-shadow:0 0 0 3px #1d3557,0 8px 16px rgba(0,0,0,0.45),inset 0 1px 0 rgba(255,255,255,0.4)}
 #hud{position:absolute;left:8px;top:10px;display:flex;gap:8px;flex-wrap:wrap;max-width:calc(100vw - 150px)}#hud span{padding:3px 8px;font-size:13px}
 #questTracker{position:absolute;z-index:4;left:50%;transform:translateX(-50%);top:8px;width:auto;max-width:min(420px,calc(100vw - 24px));text-align:center;cursor:pointer;padding:7px 10px;border:2px solid #ffe29a;border-radius:6px;background:rgba(20,39,65,.92);color:#fff6d6;text-align:left;font:12px/1.45 'DotGothic16',monospace;box-shadow:0 3px 10px #0008;display:none;white-space:normal;touch-action:manipulation;cursor:pointer}
@@ -61,8 +61,8 @@ body.in-dungeon #hud{display:none}body.in-dungeon #questTracker{top:8px;bottom:a
 #title button{opacity:1;visibility:visible;pointer-events:auto}
 #title.ready button{opacity:1;visibility:visible;pointer-events:auto}
 #musicCtl{position:absolute;left:8px;bottom:10px;z-index:3;display:flex;gap:5px;align-items:center;max-width:70vw;flex-wrap:wrap}#musicCtl button{border:1px solid #fff;border-radius:4px;background:#24395f;color:#fff;padding:6px 8px;font:11px inherit;font-family:inherit}#musicName{color:#fff;background:#0009;padding:4px 6px;border-radius:3px;font:10px sans-serif;max-width:34vw;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-#mm{position:absolute;right:8px;top:8px;width:128px;height:51px;image-rendering:pixelated;border:2px solid #fff;box-shadow:0 0 0 2px #1d3557;background:#000;cursor:pointer;display:none}
-#fmw{position:absolute;inset:6% 4%;display:none;padding:6px;box-sizing:border-box;z-index:5}#fm{width:100%;height:calc(100% - 46px);background:#000;image-rendering:pixelated;touch-action:none;display:block}
+#mm{position:absolute;right:8px;top:8px;width:128px;height:51px;image-rendering:auto;border:2px solid #fff;box-shadow:0 0 0 2px #1d3557;background:#000;cursor:pointer;display:none}
+#fmw{position:absolute;inset:6% 4%;display:none;padding:6px;box-sizing:border-box;z-index:5}#fm{width:100%;height:calc(100% - 46px);background:#000;image-rendering:auto;touch-action:none;display:block}
 #fmb{display:flex;gap:6px;justify-content:center;margin-top:6px}#fmb button{padding:7px 12px;border:0;border-radius:3px;background:#ff7aa8;color:#fff;font-family:inherit;font-size:14px}
 #msg{font-size:calc(15px*var(--fs,1))}#menu button,#menu .t{font-size:calc(15px*var(--fs,1))}#hud span{font-size:calc(13px*var(--fs,1))}
 
@@ -154,7 +154,7 @@ body.in-dungeon #hud{display:none}body.in-dungeon #questTracker{top:8px;bottom:a
 @media (max-width:640px){.menu-desc{right:6px;width:36vw;font-size:12px}}
 @keyframes titleFloat{0%,100%{transform:scale(1.02) translateY(0)}50%{transform:scale(1.06) translateY(-6px)}}
 @keyframes titleFade{from{opacity:0;transform:translateY(14px) scale(.96)}to{opacity:1;transform:none}}
-</style><style>
+canvas{}/*hqGraphics: 全画面CSSフィルターは毎フレーム重いので使わない。色味は各スプライト側で付ける */</style><style>
 #menu.battle-menu{width:min(92vw,440px)}
 #menu.battle-menu .menu-head{font-size:20px}
 #menu.battle-menu .menu-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
@@ -193,9 +193,10 @@ body.in-dungeon #hud{display:none}body.in-dungeon #questTracker{top:8px;bottom:a
 <script defer src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
 <script>
 const $=id=>document.getElementById(id),PI=Math.PI,cv=$('c'),g=cv.getContext('2d');
-let VW=960,VH=540,zoom=1;
-// 描画解像度を前版の480×270から縦横2倍の960×540へ。補間を無効にしてドットの輪郭を保持する。
-function rs(){VH=Math.round(540/zoom);VW=Math.min(1920,Math.max(VH,Math.round(VH*innerWidth/innerHeight)));cv.width=VW;cv.height=VH;g.imageSmoothingEnabled=false}addEventListener('resize',rs);
+let VW=960,VH=540,zoom=1,RS=1;
+// 論理画面960×540はそのまま、実描画だけ画面の実ピクセルに合わせて最大2倍まで上げる（3倍は重くて動きがカクつく）。
+// ドット絵の輪郭は補間なしで保持し、写真系の絵だけ各描画側で高品質補間する。
+function rs(){VH=Math.round(540/zoom);VW=Math.min(1920,Math.max(VH,Math.round(VH*innerWidth/innerHeight)));RS=1;cv.width=VW*RS;cv.height=VH*RS;g.setTransform(RS,0,0,RS,0,0);g.imageSmoothingEnabled=false;try{g.imageSmoothingQuality='high'}catch(e){}}addEventListener('resize',rs);
 /* 入力 */
 const K={u:0,d:0,l:0,r:0,a:0,b:0,sl:0,sr:0},joy={x:0,y:0};let P={};
 const press=(k,v)=>{if(v&&!K[k])P[k]=1;K[k]=v?1:0;ac()};
@@ -441,7 +442,7 @@ const FISH=[['ハヤ',0,8,15,10,50,1],['アユ',0,12,30,25,30,2,4],['ヤマメ',
 ['沖合のジンベエザメ',9,800,1200,30000,.05,14],['マッコウクジラ',9,1200,1800,60000,.02,20,1],
 ['イクチオサウルス',9,400,700,25000,.05,15],['リードシクティス',9,1200,1600,55000,.02,19,1],
 ['シャチ',9,500,900,35000,.04,16,1],['ハンマーヘッドシャーク',9,300,600,18000,.06,13],['ノコギリエイ',9,400,700,22000,.05,14],
-['アロワナ',102,60,120,15000,.08,10],['ビワコオオナマズ',1,80,150,12000,.1,11,1],['メコンオオナマズ',102,150,300,28000,.05,14,1],['爽やかイケメン魚',107,60,120,300,30.0,3],['クールイケメン魚',107,65,130,500,28.2,3],['ワイルドイケメン魚',107,70,140,700,26.4,4],['王子様イケメン魚',107,75,150,900,24.6,4],['執事イケメン魚',107,80,160,1100,22.8,5],['アイドルイケメン魚',107,85,170,1300,21.0,5],['騎士イケメン魚',107,90,180,1500,19.2,6],['和風イケメン魚',107,95,190,1700,17.4,6],['海賊イケメン魚',107,100,200,1900,15.6,7],['魔法使いイケメン魚',107,105,210,2100,13.8,7],['スポーツマンイケメン魚',107,110,220,2300,12.0,8],['ミステリアスイケメン魚',107,115,230,2500,10.2,8],['天使イケメン魚',107,120,240,2700,8.4,9],['悪魔イケメン魚',107,125,250,2900,6.6,9],['貴族イケメン魚',107,130,260,3100,4.8,10],['伝説のイケメン魚',107,135,270,3300,3.0,10,1]];
+['アロワナ',102,60,120,15000,.08,10],['ビワコオオナマズ',1,80,150,12000,.1,11,1],['メコンオオナマズ',102,150,300,28000,.05,14,1],['爽やかイケメン魚',107,60,120,300,30.0,3],['クールイケメン魚',107,65,130,500,28.2,3],['ワイルドイケメン魚',107,70,140,700,26.4,4],['王子様イケメン魚',107,75,150,900,24.6,4],['執事イケメン魚',107,80,160,1100,22.8,5],['アイドルイケメン魚',107,85,170,1300,21.0,5],['騎士イケメン魚',107,90,180,1500,19.2,6],['和風イケメン魚',107,95,190,1700,17.4,6],['海賊イケメン魚',107,100,200,1900,15.6,7],['魔法使いイケメン魚',107,105,210,2100,13.8,7],['スポーツマンイケメン魚',107,110,220,2300,12.0,8],['ミステリアスイケメン魚',107,115,230,2500,10.2,8],['天使イケメン魚',107,120,240,2700,8.4,9],['悪魔イケメン魚',107,125,250,2900,6.6,9],['貴族イケメン魚',107,130,260,3100,4.8,10],['伝説のイケメン魚',107,135,270,3300,3.0,10,1],['トラフグ',2,25,70,4500,2.5,7],['マコガレイ',2,20,55,2800,3.5,6],['マルスズキ',2,35,110,3600,3.0,7],['シーラカンス',7,120,200,60000,.15,14,1],['サケ',2,40,90,1800,8,6],['サクラマス',0,25,60,900,10,5],['カムルチー',1,40,90,1500,6,7],['メダカ',0,2,4,30,40,1],['金魚',3,5,20,500,15,2],['錦鯉',3,30,80,6000,5,5],['エンゼルフィッシュ',101,8,18,1200,10,3],['グッピー',101,2,5,300,25,1],['ベタ',101,4,8,800,15,2],['ミズクラゲ',2,15,40,400,18,2],['ワタリガニ',2,10,25,900,14,3],['クルマエビ',2,10,22,1100,14,3],['ヒオウギガイ',2,6,15,700,16,2],['ホッケ',2,25,50,700,16,4],['スケトウダラ',2,40,90,1200,10,5],['アコウダイ',9,30,60,9000,4,8],['クエ',2,60,140,15000,3.5,10],['イシダイ',2,25,60,3500,7,7],['クロダイ',2,25,55,2200,10,6],['メジナ',2,20,45,1300,14,5],['クロソイ',2,25,55,1800,10,6],['オオスジハタ',104,50,110,12000,4,9],['バラクーダ',104,60,150,6000,5,9],['ロウニンアジ',104,60,160,9000,4,10],['アマダイ',2,25,50,3200,8,6],['イトヨリ',2,20,40,1600,12,5],['レンコダイ',2,20,40,1400,14,5],['チダイ',2,20,45,1500,14,5],['ヘダイ',2,25,50,1700,12,5],['キダイ',2,15,35,1200,16,4],['チョウチョウウオ',105,10,22,1800,12,3],['ナンヨウハギ',105,12,30,2600,9,4],['カクレクマノミ',105,5,11,1500,14,2],['ミノカサゴ',105,15,35,2800,8,5],['ウニ',105,20,45,2000,9,5],['ウツボ',103,60,150,3500,6,8,2],['コバンザメ',9,40,90,4000,5,7],['メガマウス',9,350,550,90000,0.3,15,1],['シュモクザメ',9,200,400,45000,0.8,13,1],['ノコギリザメ',9,80,150,20000,3.5,11],['イタチザメ',9,250,450,60000,0.5,14,1],['ミシマオコゼ',7,15,30,6000,5,6],['アカグツ',7,15,35,7000,5,6],['ニュウドウカジカ',7,25,50,8000,4.5,7],['ダンゴウオ',2,3,6,900,12,2],['フウセンウオ',2,3,7,800,12,2],['ホテイウオ',2,20,40,1600,9,4],['コンペイトウ',2,5,10,1100,10,3],['トビウオ',2,20,35,900,16,4],['サヨリ',2,20,40,800,16,4],['ダツ',2,50,100,1400,9,7],['カマス',2,25,50,1000,15,5],['ムツ',9,30,70,7000,5,8],['アカヤガラ',9,80,160,9000,4,9],['ヘラヤガラ',9,70,140,8000,4.5,9],['アオハタ',2,30,60,4500,7,7],['キジハタ',2,25,55,6000,6,7],['マハタ',2,50,110,14000,3.5,10],['スジアラ',104,40,90,13000,4,9],['アカハタ',105,25,50,5500,6,7],['オオモンハタ',2,30,65,7000,5.5,8],['チャイロマルハタ',104,60,130,18000,3.5,10],['タマカイ',104,120,250,70000,0.4,14,1],['ナポレオンフィッシュ',104,80,180,40000,0.6,12,1],['ブダイ',105,30,60,3000,8,6],['カンムリブダイ',104,70,130,25000,0.8,11,1],['ウミイグアナ',105,60,120,9000,4,7],['コブダイ',2,40,90,5000,5,8],['トカゲウオ',2,15,30,700,18,3],['ホンソメワケベラ',105,6,12,1300,13,2],['オトヒメベラ',105,10,20,1700,11,3],['アユカケ',0,8,18,55,24,2],['ヨシノボリ',0,3,7,14,36,1],['ギギ',1,15,35,220,9,5],['ネコギギ',0,8,16,900,4.5,6]];
 const AREAS=['せせらぎ川','神秘の湖','青の入り江','月の池','遺跡の清流','水晶の泉','溶岩の水脈','深海の泉','迷宮の水辺','沖合の深海'];
 const RODS=[
  ['木の万能竿',0,1],['竹の渓流竿',300,2],['振出し万能竿',650,2.6],['グラスファイバー竿',950,3],
@@ -779,7 +780,8 @@ const SLOT_COUNT=6,slotKey=i=>SK+'_slot_'+i,AUTO_KEY=SK+'_auto';
 function readSlot(i){try{const raw=localStorage.getItem(slotKey(i));if(raw){const v=JSON.parse(raw);return v&&v.game?v:null}if(i===0){const old=localStorage.getItem(SK);if(old){const game=JSON.parse(old);return{game,player:{x:320,y:248,d:2},time:0,savedAt:0,legacy:true}}}}catch(e){}return null}
 function readAuto(){try{const v=JSON.parse(localStorage.getItem(AUTO_KEY));return v&&v.game&&v.player?v:null}catch(e){return null}}
 let autoSaveT=0;
-function writeAuto(){try{if(!S||mode==='title'||mode==='story')return false;S.tod=tod;S.ex=Array.from(EX).join('');localStorage.setItem(AUTO_KEY,JSON.stringify({game:S,player:{x:pl.x,y:pl.y,d:pl.d},time,inShop,savedAt:Date.now()}));return true}catch(e){return false}}
+function exString(){const u=new Uint8Array(EX.length);for(let i=0;i<EX.length;i++)u[i]=48+EX[i];let r='';for(let i=0;i<u.length;i+=8192)r+=String.fromCharCode.apply(null,u.subarray(i,i+8192));return r}
+function writeAuto(){try{if(!S||mode==='title'||mode==='story')return false;S.tod=tod;S.ex=exString();localStorage.setItem(AUTO_KEY,JSON.stringify({game:S,player:{x:pl.x,y:pl.y,d:pl.d},time,inShop,savedAt:Date.now()}));return true}catch(e){return false}}
 const hasSave=()=>{if(readAuto())return true;for(let i=0;i<SLOT_COUNT;i++)if(readSlot(i))return true;return false};
 function fmtPlayTime(sec){sec=Math.floor(sec||0);const h=Math.floor(sec/3600),m=Math.floor(sec%3600/60);return h+'時間'+String(m).padStart(2,'0')+'分'}
 function slotMenu(action){const rows=[];
@@ -789,7 +791,7 @@ function slotMenu(action){const rows=[];
    pon();begin(true,activeSaveSlot,av);say('🔄 オートセーブから再開したにゃ！');
   }]);
  }for(let i=0;i<SLOT_COUNT;i++){const v=readSlot(i),label=v?`スロット${i+1}　${v.game.gold||0}G　プレイ ${fmtPlayTime(v.game.playTimeSec)}　${v.savedAt?new Date(v.savedAt).toLocaleString('ja-JP'):'保存データあり'}`:`スロット${i+1}　（空き）`;rows.push([label,()=>{if(action==='save'){pon();saveSlot(i)}else if(v){pon();begin(true,i)}else{bp(180,.12);say('このスロットには セーブデータがないにゃ。',()=>slotMenu('load'))}}])}rows.push(['💾 セーブをファイルに書き出す',exportSave],['📥 セーブをファイルから読み込む',importSavePick]);rows.push(['もどる',()=>{if(mode==='play'||mode==='dungeon')mainMenu();else{$('menu').style.display='none';$('title').style.display='flex'}}]);openMenu(action==='save'?'どこにセーブする？':'どのデータをロードする？',rows)}
-function saveSlot(i){try{activeSaveSlot=i;S.tod=tod;S.ex=Array.from(EX).join('');const data={game:S,player:{x:pl.x,y:pl.y,d:pl.d},time,inShop:inShop,savedAt:Date.now()};localStorage.setItem(slotKey(i),JSON.stringify(data));say(`スロット${i+1}に セーブしたにゃ！`)}catch(e){say('セーブできなかった… ストレージの空きを確認してにゃ。')}}
+function saveSlot(i){try{activeSaveSlot=i;S.tod=tod;S.ex=exString();const data={game:S,player:{x:pl.x,y:pl.y,d:pl.d},time,inShop:inShop,savedAt:Date.now()};localStorage.setItem(slotKey(i),JSON.stringify(data));say(`スロット${i+1}に セーブしたにゃ！`)}catch(e){say('セーブできなかった… ストレージの空きを確認してにゃ。')}}
 function exportSave(){try{
  const slots={};let n=0;
  for(let i=0;i<SLOT_COUNT;i++){const raw=localStorage.getItem(slotKey(i));if(raw){try{slots[i]=JSON.parse(raw);n++}catch(e){}}}
@@ -1071,8 +1073,9 @@ const PAL=['#e8913a','#a85a1c','#fff3e0','#d8344a'];
 /* リアル猫スプライト（生成画像・4方向×4フレーム、フレーム補間でヌルヌル） */
 const realCatImg=new Image();realCatImg.src='assets/asset_webp_001.webp';
 function palHue(hex){const n=parseInt(hex.slice(1),16),r=(n>>16&255)/255,g=(n>>8&255)/255,b=(n&255)/255,mx=Math.max(r,g,b),mn=Math.min(r,g,b);if(mx===mn)return[0,0];const d=mx-mn;let h=mx===r?((g-b)/d)%6:mx===g?(b-r)/d+2:(r-g)/d+4;return[h*60,d/Math.max(mx,.01)]}
-const NPC_ART_SRC={"船大工のゴロー": "assets/asset_webp_294.webp", "宿の女将ユキ": "assets/asset_webp_295.webp", "商人ラシード": "assets/asset_webp_296.webp", "巫女のミコ": "assets/asset_webp_297.webp", "船頭のゴン太": "assets/asset_webp_298.webp", "物知りハカセ": "assets/asset_webp_299.webp", "行商人": "assets/asset_webp_300.webp", "ねこ親子": "assets/asset_webp_301.webp", "おばあちゃん猫": "assets/asset_webp_302.webp", "村の子猫ミー": "assets/asset_webp_303.webp", "伝説の釣り猫": "assets/asset_webp_304.webp", "灯台守の猫": "assets/asset_webp_305.webp", "森のきこり猫": "assets/asset_webp_306.webp", "沼地の薬師猫": "assets/asset_webp_307.webp", "水晶湖の画家猫": "assets/asset_webp_308.webp", "港の荷運び猫": "assets/asset_webp_309.webp", "竜骨海岸の漁師猫": "assets/asset_webp_310.webp", "南の大陸の探検猫": "assets/asset_webp_311.webp", "東大陸の開拓猫": "assets/asset_webp_312.webp", "迷宮前のキャンプ猫": "assets/asset_webp_313.webp", "入江の猫": "assets/asset_webp_314.webp", "南の村の子猫": "assets/asset_webp_315.webp", "南の畑猫": "assets/asset_webp_316.webp", "村の子供猫": "assets/asset_webp_317.webp", "橋のたもとの猫": "assets/asset_webp_318.webp", "河原の猫": "assets/asset_webp_319.webp", "湖畔の猫": "assets/asset_webp_320.webp", "風車守りの猫": "assets/asset_webp_321.webp", "高原の猫": "assets/asset_webp_322.webp", "虫取り猫": "assets/asset_webp_323.webp", "貝拾い猫": "assets/asset_webp_324.webp", "月夜の猫又": "assets/asset_webp_325.webp", "村長": "assets/asset_webp_326.webp", "図鑑の賢者": "assets/asset_webp_327.webp", "巨龍の番人": "assets/asset_webp_328.webp", "タマ": "assets/asset_webp_329.webp", "スズ": "assets/asset_webp_330.webp", "クロ": "assets/asset_webp_331.webp", "シロ": "assets/asset_webp_332.webp", "トラ": "assets/asset_webp_333.webp", "サクラ": "assets/asset_webp_334.webp", "ソラ": "assets/asset_webp_335.webp", "ハナ": "assets/asset_webp_336.webp", "モモ": "assets/asset_webp_337.webp", "リン": "assets/asset_webp_338.webp", "ムギ": "assets/asset_webp_339.webp", "フク": "assets/asset_webp_340.webp", "ユメ": "assets/asset_webp_341.webp", "ミルク": "assets/asset_webp_342.webp", "キンタ": "assets/asset_webp_343.webp", "ジロウ": "assets/asset_webp_344.webp", "サブロー": "assets/asset_webp_345.webp", "タロウ": "assets/asset_webp_346.webp", "ハチ": "assets/asset_webp_347.webp", "ダイ": "assets/asset_webp_348.webp", "ギンジ": "assets/asset_webp_349.webp", "旅の商人": "assets/asset_webp_350.webp", "川辺の料理人": "assets/asset_webp_351.webp", "湖の釣り名人": "assets/asset_webp_352.webp", "河口の漁師": "assets/asset_webp_353.webp", "宝探しの旅人": "assets/asset_webp_354.webp", "遺跡研究家": "assets/asset_webp_355.webp", "水晶職人": "assets/asset_webp_356.webp", "草原のポチ": "assets/asset_webp_357.webp", "大会受付": "assets/asset_webp_381.webp", "昼寝のタロ": "assets/asset_webp_382.webp", "湿原の案内人": "assets/asset_webp_383.webp", "みなみの案内人": "assets/asset_webp_384.webp", "港の船頭": "assets/asset_webp_385.webp", "貝殻拾いの猫": "assets/asset_webp_386.webp"};const NPC_ART_IMG={};function npcArt(name){if(name==='ものしりハカセ')name='物知りハカセ';if(!NPC_ART_SRC[name])return null;if(!NPC_ART_IMG[name]){const im=new Image();im.src=NPC_ART_SRC[name];NPC_ART_IMG[name]=im}const im=NPC_ART_IMG[name];return im.complete&&im.naturalWidth?im:null} function drawNpcArt(name,x,yBottom,h){const im=npcArt(name);if(!im)return false;const w=h*im.width/im.height;g.imageSmoothingEnabled=true;g.imageSmoothingQuality='high';try{g.filter='contrast(1.1) saturate(1.12)'}catch(e){}g.drawImage(im,x-w/2,yBottom-h,w,h);try{g.filter='none'}catch(e){}return true}
-function drawRealCat(x,y,d,fr,p,sc){g.imageSmoothingEnabled=true;g.imageSmoothingQuality='high';try{g.filter='contrast(1.12) saturate(1.15)'}catch(e){}
+const NPC_ART_SRC={"船大工のゴロー": "assets/asset_webp_294.webp", "宿の女将ユキ": "assets/asset_webp_295.webp", "商人ラシード": "assets/asset_webp_296.webp", "巫女のミコ": "assets/asset_webp_297.webp", "船頭のゴン太": "assets/asset_webp_298.webp", "物知りハカセ": "assets/asset_webp_299.webp", "行商人": "assets/asset_webp_300.webp", "ねこ親子": "assets/asset_webp_301.webp", "おばあちゃん猫": "assets/asset_webp_302.webp", "村の子猫ミー": "assets/asset_webp_303.webp", "伝説の釣り猫": "assets/asset_webp_304.webp", "灯台守の猫": "assets/asset_webp_305.webp", "森のきこり猫": "assets/asset_webp_306.webp", "沼地の薬師猫": "assets/asset_webp_307.webp", "水晶湖の画家猫": "assets/asset_webp_308.webp", "港の荷運び猫": "assets/asset_webp_309.webp", "竜骨海岸の漁師猫": "assets/asset_webp_310.webp", "南の大陸の探検猫": "assets/asset_webp_311.webp", "東大陸の開拓猫": "assets/asset_webp_312.webp", "迷宮前のキャンプ猫": "assets/asset_webp_313.webp", "入江の猫": "assets/asset_webp_314.webp", "南の村の子猫": "assets/asset_webp_315.webp", "南の畑猫": "assets/asset_webp_316.webp", "村の子供猫": "assets/asset_webp_317.webp", "橋のたもとの猫": "assets/asset_webp_318.webp", "河原の猫": "assets/asset_webp_319.webp", "湖畔の猫": "assets/asset_webp_320.webp", "風車守りの猫": "assets/asset_webp_321.webp", "高原の猫": "assets/asset_webp_322.webp", "虫取り猫": "assets/asset_webp_323.webp", "貝拾い猫": "assets/asset_webp_324.webp", "月夜の猫又": "assets/asset_webp_325.webp", "村長": "assets/asset_webp_326.webp", "図鑑の賢者": "assets/asset_webp_327.webp", "巨龍の番人": "assets/asset_webp_328.webp", "タマ": "assets/asset_webp_329.webp", "スズ": "assets/asset_webp_330.webp", "クロ": "assets/asset_webp_331.webp", "シロ": "assets/asset_webp_332.webp", "トラ": "assets/asset_webp_333.webp", "サクラ": "assets/asset_webp_334.webp", "ソラ": "assets/asset_webp_335.webp", "ハナ": "assets/asset_webp_336.webp", "モモ": "assets/asset_webp_337.webp", "リン": "assets/asset_webp_338.webp", "ムギ": "assets/asset_webp_339.webp", "フク": "assets/asset_webp_340.webp", "ユメ": "assets/asset_webp_341.webp", "ミルク": "assets/asset_webp_342.webp", "キンタ": "assets/asset_webp_343.webp", "ジロウ": "assets/asset_webp_344.webp", "サブロー": "assets/asset_webp_345.webp", "タロウ": "assets/asset_webp_346.webp", "ハチ": "assets/asset_webp_347.webp", "ダイ": "assets/asset_webp_348.webp", "ギンジ": "assets/asset_webp_349.webp", "旅の商人": "assets/asset_webp_350.webp", "川辺の料理人": "assets/asset_webp_351.webp", "湖の釣り名人": "assets/asset_webp_352.webp", "河口の漁師": "assets/asset_webp_353.webp", "宝探しの旅人": "assets/asset_webp_354.webp", "遺跡研究家": "assets/asset_webp_355.webp", "水晶職人": "assets/asset_webp_356.webp", "草原のポチ": "assets/asset_webp_357.webp", "大会受付": "assets/asset_webp_381.webp", "昼寝のタロ": "assets/asset_webp_382.webp", "湿原の案内人": "assets/asset_webp_383.webp", "みなみの案内人": "assets/asset_webp_384.webp", "港の船頭": "assets/asset_webp_385.webp", "貝殻拾いの猫": "assets/asset_webp_386.webp"};const NPC_ART_IMG={};function npcArt(name){if(name==='ものしりハカセ')name='物知りハカセ';if(!NPC_ART_SRC[name])return null;if(!NPC_ART_IMG[name]){const im=new Image();im.src=NPC_ART_SRC[name];NPC_ART_IMG[name]=im}const im=NPC_ART_IMG[name];return im.complete&&im.naturalWidth?im:null} function drawNpcArt(name,x,yBottom,h){const im=npcArt(name);if(!im)return false;const w=h*im.width/im.height;g.imageSmoothingEnabled=true;g.imageSmoothingQuality='high';try{g.filter='none'}catch(e){}g.drawImage(__scaled(im,w,h),x-w/2,yBottom-h,w,h);try{g.filter='none'}catch(e){}return true}
+const __catFrames={};function __catFrame(f,row){const k=row+'_'+f;let c=__catFrames[k];if(!c){c=document.createElement('canvas');c.width=100;c.height=100;const x=c.getContext('2d');x.imageSmoothingEnabled=true;try{x.imageSmoothingQuality='high'}catch(e){}x.drawImage(realCatImg,f*256,row*256,256,256,0,0,100,100);__catFrames[k]=c}return c}
+function drawRealCat(x,y,d,fr,p,sc){g.imageSmoothingEnabled=true;g.imageSmoothingQuality='high';
  if(!realCatImg.complete||!realCatImg.naturalWidth){try{g.filter='none'}catch(e){}return false;}
  const row=[1,3,0,2][d]??0,moving=sc==='w';
  const f=moving?Math.floor(time*12)%8:0;
@@ -1082,10 +1085,10 @@ function drawRealCat(x,y,d,fr,p,sc){g.imageSmoothingEnabled=true;g.imageSmoothin
  const W2=50,H2=50*squash;
  g.fillStyle='rgba(0,0,0,.25)';g.beginPath();g.ellipse(x,y+9,14,4,0,0,Math.PI*2);g.fill();
  const hs=palHue(p[0]||'#e8913a'),hue=hs[0],sat=hs[1];
- try{g.filter='hue-rotate('+((((hue-32)%360)+360)%360)+'deg) contrast(1.12) saturate('+Math.max(.15,Math.min(1.15,sat*1.5))+')'}catch(_e){}
+ try{g.filter='none'}catch(_e){}
  g.imageSmoothingEnabled=true;try{g.imageSmoothingQuality='high'}catch(_e){}
  g.save();g.translate(x,y+10-bob);g.rotate(sway);
- g.drawImage(realCatImg,f*256,row*256,256,256,-W2/2,-H2,W2,H2);
+ g.drawImage(__catFrame(f,row),-W2/2,-H2,W2,H2);
  g.restore();
  try{g.filter='none'}catch(_e){}
  return true;
@@ -1508,6 +1511,7 @@ const TOWNS=[
  {name:'最東の小屋',x:14900,y:3200,art:'cottage',npc:'ねこ親子',desc:'ねこ親子が暮らす小さな家'},
 ];
 function snapTown(t){if(t.art==='cottage'&&!t._snap){const q=nearestLand(t.x,t.y,90);t.x=q.x;t.y=q.y;t._snap=true}}
+const IKEMEN_SPRING_IMG=new Image();IKEMEN_SPRING_IMG.src='assets/asset_webp_419.webp';
 function drawIkemenSpring(cx,cy){const x=1240-cx,y=340-cy;if(x<-220||y<-220||x>VW+220||y>VH+220)return;
  g.fillStyle='#7ec8e3';g.beginPath();g.ellipse(x,y,62,34,0,0,Math.PI*2);g.fill();
  g.fillStyle='#a8dcf0';g.beginPath();g.ellipse(x-14,y-7,38,18,0,0,Math.PI*2);g.fill();
@@ -1520,7 +1524,7 @@ function drawTowns(cx,cy){
   const x=t.x-cx,y=t.y-cy;
   if(x<-160||x>VW+160||y<-160||y>VH+160)continue;
   const im=TOWN_ART[t.art];
-  if(im&&im.complete&&im.naturalWidth)g.drawImage(im,x-70,y-110,140,110);
+  if(im&&im.complete&&im.naturalWidth)g.drawImage(__scaled(im,140,110),x-70,y-110,140,110);
   if(t.npc&&drawNpcArt(t.npc,x-52,y+6,52))txt(t.npc,x-52,y+18,'#fff2a8',7,'center');
   if(t.art==='shrine'&&typeof tavernGuestCheck==='function'&&tavernGuestCheck()&&drawNpcArt('ギンジ',x+52,y+6,52))txt('ギンジ',x+52,y+18,'#fff2a8',7,'center');
   txt(t.name,x,y+14,'#fff',11,'c');
@@ -1813,7 +1817,8 @@ function menuColorSettings(){
  fields.forEach(([label,key])=>{const row=document.createElement('label');row.className='color-row';const name=document.createElement('span');name.textContent=label;const input=document.createElement('input');input.type='color';input.value=current[key];input.setAttribute('aria-label',label);input.addEventListener('input',()=>{current[key]=input.value;applyMenuColors(current)});row.append(name,input);panel.appendChild(row)});
  const note=document.createElement('div');note.className='color-note';note.textContent='色を選ぶとすぐ反映され、自動で保存されるにゃ。次回起動時もこの色になるよ。';panel.appendChild(note);$('menu').appendChild(panel);
 }
-function mainMenu(){ensureRPG();openMenu('メニュー',[['📜 クエスト詳細',activeQuestDetails],['ステータス',playerStatusMenu],['なかまたち',partyMenu],['まほう',dungeonMagicMenu],['✨ とくぎを使う',fieldSkillMenu],['もちもの',inventoryWindow],['🎒 回復アイテム',fieldItemMenu],['生物図鑑',fishDexMenu],['モンスター図鑑',monsterDexMenu],['🏆 実績',achMenu],['エサ：'+BAITS[S.sel][0],baitSelectMenu],['竿・仕掛け・釣り方',()=>tackleGearMenu(mainMenu)],['🎣 釣りレベル Lv'+(S.fishLv||1),()=>fishingLevelMenu(mainMenu)],['釣り方式：'+fishingModeName(),fishingModeMenu],['🪶 竜神の羽根を使う（所持'+(S.travelFeather||0)+'枚）',useTravelFeather],['🌟 暮らしと冒険',()=>lifeHubMenu(mainMenu)],['🗺 宝の地図',()=>treasureMapMenu(mainMenu)],['🎁 仲間に魚をプレゼント',()=>companionGiftMenu(mainMenu)],['⛵ '+(S.boat?'船をおりる':'船に乗る'),boatMenu],['🌊 水辺（泳ぐ・船に乗る・乗り換え）',watersideMenu],...((S.vehicleOwned&&S.vehicleOwned.length)?[['🛵 '+(S.riding?'乗り物から降りる':'乗り物に乗る'),rideToggle]]:[]),...(S.airshipOwned?[['🛩 '+(S.flying?'着陸する':'飛空艇で飛ぶ'),airshipToggle]]:[]),['🏃 移動速度：×'+(S.speedMult||1),()=>{cycleSpeed();say('移動速度を ×'+S.speedMult+' にしたにゃ！',mainMenu)}],['ちず',openMap],['おしえて',sensei],['もじサイズ',uiSize],['🎨 メニュー色を変更',menuColorSettings],['🎵 BGM ON/OFF',bgmToggle],['📜 クレジット',()=>say('🎵 BGMクレジット\n戦闘：Prairie ／ ボス戦：EpicBattle_Deity\n宿・お店：Pastorale\nby PeriTune（https://peritune.com）\nフィールド・釣り・ダンジョン：ケイスケ作曲',mainMenu)],['🔦 明かり',fieldLightMenu],['⚔ フィールド戦闘：'+fieldStyleName(),fieldStyleToggle],['セーブ',save],['ロード',()=>slotMenu('load')],['とじる']])}
+function equipWindow(){ensureRPG();ensureJobGear();const rows=[];const members=[S.rpg,...(S.party||[])];for(const m of members){ensureWeapons();ensureArmor();const sw=(m===S.rpg?S.weapon:m.sharedW),sa=(m===S.rpg?S.armor:m.sharedA);const gw=m.gearW&&gearInfo(m.gearW),ga=m.gearA&&gearInfo(m.gearA),w=sw>=0&&WEAPONS[sw],a=sa>=0&&ARMORS[sa];const wtxt=[gw&&gw.name,w&&w.name].filter(Boolean).join('＋')||'なし',atxt=[ga&&ga.name,a&&a.name].filter(Boolean).join('＋')||'なし';rows.push([(m.name||'レオぽん')+'　武器:'+wtxt+'　防具:'+atxt,()=>gearMenu(m,equipWindow)])}rows.push(['← もどる',mainMenu]);openMenu('🛡 武具の装備',rows)}
+function mainMenu(){ensureRPG();openMenu('メニュー',[['📜 クエスト詳細',activeQuestDetails],['ステータス',playerStatusMenu],['なかまたち',partyMenu],['🛡 武具の装備',equipWindow],['まほう',dungeonMagicMenu],['✨ とくぎを使う',fieldSkillMenu],['もちもの',inventoryWindow],['🎒 回復アイテム',fieldItemMenu],['生物図鑑',fishDexMenu],['モンスター図鑑',monsterDexMenu],['🏆 実績',achMenu],['エサ：'+BAITS[S.sel][0],baitSelectMenu],['竿・仕掛け・釣り方',()=>tackleGearMenu(mainMenu)],['🎣 釣りレベル Lv'+(S.fishLv||1),()=>fishingLevelMenu(mainMenu)],['釣り方式：'+fishingModeName(),fishingModeMenu],['🪶 竜神の羽根を使う（所持'+(S.travelFeather||0)+'枚）',useTravelFeather],['🌟 暮らしと冒険',()=>lifeHubMenu(mainMenu)],['🗺 宝の地図',()=>treasureMapMenu(mainMenu)],['🎁 仲間に魚をプレゼント',()=>companionGiftMenu(mainMenu)],['⛵ '+(S.boat?'船をおりる':'船に乗る'),boatMenu],['🌊 水辺（泳ぐ・船に乗る・乗り換え）',watersideMenu],...((S.vehicleOwned&&S.vehicleOwned.length)?[['🛵 '+(S.riding?'乗り物から降りる':'乗り物に乗る'),rideToggle]]:[]),...(S.airshipOwned?[['🛩 '+(S.flying?'着陸する':'飛空艇で飛ぶ'),airshipToggle]]:[]),['🏃 移動速度：×'+(S.speedMult||1),()=>{cycleSpeed();say('移動速度を ×'+S.speedMult+' にしたにゃ！',mainMenu)}],['ちず',openMap],['おしえて',sensei],['もじサイズ',uiSize],['🎨 メニュー色を変更',menuColorSettings],['🎵 BGM ON/OFF',bgmToggle],['📜 クレジット',()=>say('🎵 BGMクレジット\n戦闘：Prairie ／ ボス戦：EpicBattle_Deity\n宿・お店：Pastorale\nby PeriTune（https://peritune.com）\nフィールド・釣り・ダンジョン：ケイスケ作曲',mainMenu)],['🔦 明かり',fieldLightMenu],['⚔ フィールド戦闘：'+fieldStyleName(),fieldStyleToggle],['セーブ',save],['ロード',()=>slotMenu('load')],['とじる']])}
 const TALK=['川と 湖と 海には「ぬし」が おるぞ。','夜になると 月の池に ふしぎな さかなが あらわれるそうじゃ。','ファイトは リールを まいて ひきよせ、糸が 張りすぎたら ゆるめるんじゃ。張りを見ながら まくか ゆるめるか 選ぶんじゃぞ。'];
 
 const NPC_QUESTS={
@@ -1842,12 +1847,12 @@ function activeQuestDetails(){
  rows.push(['閉じる']);openMenu(`📜 受注中クエスト ${list.length}/3`,rows);
 }
 function renderQuestTracker(){
- const el=$('questTracker');if(!el)return;
- if(mode==='title'||!S||(dungeon&&(dungeon.battle||dungeon.turn||dungeon.shoot))){el.style.display='none';return}
- ensureNpcQuests();const list=S.npcQuests.active;el.style.display='block';const sq=storyQuest();const sqReq=sq&&sq.cond&&sq.cond.area!==undefined?fishAreaInfo(sq.cond.area).lv:sq&&sq.cond&&sq.cond.type==='species'?22:0;const sline=sq?'<br>📖 物語「'+sq.title+'」：'+sq.target+(sqReq&&(S.fishLv||1)<sqReq?'（必要釣りLv'+sqReq+'／現在Lv'+(S.fishLv||1)+'）':''):'';if(!window.__questOpen){el.innerHTML='📜'+(list.length?` <span class="qt-progress">${list.length}</span>`:'');el.title='クエスト';return}
- if(!list.length){el.innerHTML='<strong>📜 クエスト 0/3</strong>受注中の依頼はありません'+sline+'<br><span style="color:#ffe29a">［タップで閉じる］</span>';return}
+ const el=$('questTracker');if(!el)return;const _set=(disp,html,title)=>{if(el.style.display!==disp)el.style.display=disp;if(html!==undefined&&el.__qtHtml!==html){el.__qtHtml=html;el.innerHTML=html}if(title!==undefined&&el.title!==title)el.title=title};
+ if(mode==='title'||!S||(dungeon&&(dungeon.battle||dungeon.turn||dungeon.shoot))){_set('none');return}
+ ensureNpcQuests();const list=S.npcQuests.active;const sq=storyQuest();const sqReq=sq&&sq.cond&&sq.cond.area!==undefined?fishAreaInfo(sq.cond.area).lv:sq&&sq.cond&&sq.cond.type==='species'?22:0;const sline=sq?'<br>📖 物語「'+sq.title+'」：'+sq.target+(sqReq&&(S.fishLv||1)<sqReq?'（必要釣りLv'+sqReq+'／現在Lv'+(S.fishLv||1)+'）':''):'';if(!window.__questOpen){_set('block','📜'+(list.length?` <span class="qt-progress">${list.length}</span>`:''),'クエスト');return}
+ if(!list.length){_set('block','<strong>📜 クエスト 0/3</strong>受注中の依頼はありません'+sline+'<br><span style="color:#ffe29a">［タップで閉じる］</span>');return}
  const lines=list.map(a=>{const q=NPC_QUESTS[a.id];return q?`${q.title}　${a.count}/${q.count}${a.count>=q.count?' ★':''}`:''}).filter(Boolean);
- el.innerHTML=`<strong>📜 クエスト ${list.length}/3</strong>${lines.join('<br>')}${sline}<br><span style="color:#ffe29a">［タップで閉じる］</span>`;
+ _set('block',`<strong>📜 クエスト ${list.length}/3</strong>${lines.join('<br>')}${sline}<br><span style="color:#ffe29a">［タップで閉じる］</span>`);
 }
 $('questTracker').addEventListener('click',e=>{e.preventDefault();e.stopPropagation();if(mode==='title'||!S)return;window.__questOpen=!window.__questOpen;renderQuestTracker()});
 function npcQuestFishHint(q){
@@ -2385,7 +2390,7 @@ function pirateBaseMenu(back){
   ['乗り込んで親分と決戦',()=>{
    say(['🏴‍☠️ 海賊団の本拠地に乗り込んだ！','親分「よく来たな、猫！」'],()=>{
     S.boat=true;startSeaBattle('pirate');
-    if(seaBattle){seaBattle.ehp*=3;seaBattle.emax*=3;seaBattle.msg='🏴‍☠️ 海賊団の親分！ 最終決戦！';seaBattle.onWin=()=>{S.boat=false;S.pirateBaseCleared=(S.pirateBaseCleared||0)+1;S.gold+=50000;say('🏴‍☠️ 海賊団の本拠地を制圧した！ 親分の財宝 50,000G を手に入れた！')}}
+    if(seaBattle){seaBattle.ehp*=3;seaBattle.emax*=3;seaBattle.msg='🏴‍☠️ 海賊団の親分！ 最終決戦！';seaBattle.onWin=()=>{S.boat=false;const first=!(S.pirateBaseCleared>0);S.pirateBaseCleared=(S.pirateBaseCleared||0)+1;if(first){S.gold+=50000;say('🏴‍☠️ 海賊団の本拠地を制圧した！ 親分の財宝 50,000G を手に入れた！')}else say('🏴‍☠️ 海賊団の本拠地を制圧した！')}}
    });
   }],
   ['もどる',back],
@@ -3113,8 +3118,8 @@ function drawTurnBattle(){
  const bossBg=T.foes.some(e=>e.boss);
  drawBattleBg(bossBg);
  const alive=T.foes.filter(e=>e.hp>0);
- alive.slice().sort((a,b)=>(b.row||0)-(a.row||0)).forEach((e)=>{const [x,y]=tbFoePos(e);const im=monsterArtImage(e.artKind||e.kind);const sz=e.boss?308:e.elite?220:128*(DQ_ROW_SCALE[e.row||0]||1);
-  if(im){const iw=sz*im.width/im.height,sa=e._spawnT?time-e._spawnT:9,pop=sa>=.45&&sa<.75?1+Math.sin((sa-.45)/.3*Math.PI)*.18:1;g.save();if(sa<.45){g.filter='brightness(0) invert(1)';g.globalAlpha=.95}g.drawImage(im,x-iw*pop/2,y-sz*pop/2,iw*pop,sz*pop);g.restore();if(sa>=.45&&sa<.75){g.save();g.strokeStyle='rgba(255,240,180,'+(1-(sa-.45)/.3)+')';g.lineWidth=3;g.beginPath();g.ellipse(x,y+sz/2+6,iw*.62,14,0,0,6.283);g.stroke();g.restore()}}else drawDungeonMonster(e,x,y+28);
+ alive.slice().sort((a,b)=>(b.row||0)-(a.row||0)).forEach((e)=>{const [x,y]=tbFoePos(e);const im=e.dragonFish?fishFightArtImage(e.fishId):monsterArtImage(e.artKind||e.kind);const sz=e.dragonFish?300:e.boss?308:e.elite?220:128*(DQ_ROW_SCALE[e.row||0]||1);
+  if(im){const iw=sz*im.width/im.height,sa=e._spawnT?time-e._spawnT:9,pop=sa>=.45&&sa<.75?1+Math.sin((sa-.45)/.3*Math.PI)*.18:1;g.save();if(sa<.45){g.filter='brightness(0) invert(1)';g.globalAlpha=.95}const br=pop*(1+Math.sin(time*2.6+(e._ph||(e._ph=Math.random()*6.28)))*0.025);g.drawImage(im,x-iw*br/2+Math.sin(time*2.2+(e._ph||0))*5,y-sz*br/2+Math.sin(time*2.8+(e._ph||0))*6,iw*br,sz*br);g.restore();if(sa>=.45&&sa<.75){g.save();g.strokeStyle='rgba(255,240,180,'+(1-(sa-.45)/.3)+')';g.lineWidth=3;g.beginPath();g.ellipse(x,y+sz/2+6,iw*.62,14,0,0,6.283);g.stroke();g.restore()}}else drawDungeonMonster(e,x,y+28);
   txt(e.name,x,y+sz/2+8,e.boss?'#ffd94a':'#fff',e.boss?17:15,'c');
   const bw=e.boss?200:110,bh=e.boss?12:8;g.fillStyle=e.boss?'#3a2a08':'rgba(0,0,0,.6)';g.fillRect(x-bw/2,y+sz/2+26,bw,bh);if(e.boss){g.strokeStyle='#ffcf3f';g.lineWidth=2;g.strokeRect(x-bw/2,y+sz/2+26,bw,bh);g.lineWidth=1}g.fillStyle=e.boss?'#ffcf3f':(e.hp/e.max>.3?'#5ad35a':'#e84a4a');g.fillRect(x-bw/2+1,y+sz/2+27,(bw-2)*Math.max(0,e.hp/e.max),bh-2);});
  g.fillStyle='rgba(8,12,28,.85)';g.fillRect(30,266,VW-60,76);g.strokeStyle='#8a7a4a';g.strokeRect(30,266,VW-60,76);
@@ -3125,7 +3130,7 @@ function drawTurnBattle(){
   g.fillStyle=tbHp(a)<=0?'rgba(30,30,40,.92)':'rgba(16,24,52,.92)';g.fillRect(x,y,w,h);
   g.strokeStyle=cur?'#ffd94a':'#5a6a9a';g.lineWidth=cur?3:1.5;g.strokeRect(x,y,w,h);g.lineWidth=1;
   const fk=tbFaceKey(a),im=fk?faceImg(fk):null;
-  if(im&&im.complete&&im.naturalWidth){g.imageSmoothingEnabled=true;g.imageSmoothingQuality='high';try{g.filter='contrast(1.1) saturate(1.12)'}catch(e){}g.drawImage(im,x+10,y+(many?6:12),many?52:74,many?52:74);try{g.filter='none'}catch(e){}}else cat(x+(many?36:47),y+(many?32:49),2,0,(a.p||['#e8a04c','#7a4a2a','#fff','#4ecdc4']),many?0.85:1.1);
+  if(im&&im.complete&&im.naturalWidth){g.imageSmoothingEnabled=true;g.imageSmoothingQuality='high';try{g.filter='none'}catch(e){}g.drawImage(im,x+10,y+(many?6:12),many?52:74,many?52:74);try{g.filter='none'}catch(e){}}else cat(x+(many?36:47),y+(many?32:49),2,0,(a.p||['#e8a04c','#7a4a2a','#fff','#4ecdc4']),many?0.85:1.1);
   const hp=tbHp(a),mx=tbMax(a);
   txt(a.name,x+(many?68:94),y+(many?8:16),'#fff',many?13:17,'l');
   drawBuffIcons(a.name,x+(many?68:94)+Math.min(w*0.45,14+a.name.length*(many?13:17)),y+(many?2:10),many?20:26);
@@ -3213,7 +3218,7 @@ function startFish(w){if(dungeon&&(dungeon.battle||dungeon.turn||dungeon.shoot))
  fs={ph:'cast',baitIx:S.sel,baitUsed:false,t:0,id,len,str:fishFightStrength(f,len),from:rodTip(),tgt:tg,edge:e,bx:0,by:0,ax:w.dx?'y':'x',nx:-w.dy,ny:w.dx,hd:pl.d,dist:60,st:100,ten:25,dp:0,tp:1,lat:0,slack:0,w:0,a:w.a,poachArea:(zone?zone.id:effectiveArea),boatFishing:!!(S.boat&&w.a===2),fx:0,fy:0,cameraIn:0,cueTime:0,big:len>=48,shake:0};mode='fish';bp(300,.15)}
 
 /* 大物フィッシュファイト動画 */
-const FISHFIGHT_VIDEO='assets/asset_mp4_002.mp4';
+const FISHFIGHT_VIDEO='';const DRAGON_CUT_VIDEO='';
 let fishFightVideoEl=null;
 function fishFightVideoTick(){
  const big=typeof fs!=='undefined'&&fs&&['fight','mash','timing','auto'].includes(fs.ph)&&((fs.len||0)>=100||(FISH[fs.id]&&(FISH[fs.id][6]>=12||(FISH[fs.id][7]&1))));
@@ -4721,6 +4726,7 @@ function bossRematchMenu(){
  rows.push(['やめる',dungeonEntrance]);
  openMenu('👑 ボス再戦（闘技場）',rows);
 }
+function playDragonCut(done){const v=document.createElement('video');v.src=DRAGON_CUT_VIDEO;v.autoplay=true;v.playsInline=true;v.style.cssText='position:fixed;inset:0;width:100%;height:100%;object-fit:cover;z-index:10004;background:#000';document.body.appendChild(v);const end=()=>{v.remove();done&&done()};v.onended=end;v.onclick=end;setTimeout(end,11000)}
 function startDragonBattle(id,len){
  const hp=Math.round(200000*(0.7+len/12000*0.6));
  const dragon={name:'古代の超巨龍',kind:'dragon',x:pl.x+26,y:pl.y,hp,max:hp,atk:380,def:60,exp:5000,gold:0,color:'#3a4a5a',boss:true,dragonFish:true,fishId:id,fishLen:len,fieldRef:null};
@@ -5246,8 +5252,7 @@ function drawShootBattle(){
  const ELD={'炎':'#ff7a3c','氷':'#7ad4ff','雷':'#ffe14d','水':'#4dc3ff'};
  for(const it of sh.list){
   const e=it.e,bob=Math.round(Math.sin(time*3+it.ph)*2);
-  const artImg=monsterArtImage(e.artKind||e.kind);
-  if(artImg){const h=e.boss?96:64,w=h*artImg.width/artImg.height;g.drawImage(artImg,Math.round(it.x-w/2),Math.round(it.y-h/2+bob),Math.round(w),h)}
+  const artImg=e.dragonFish?fishFightArtImage(e.fishId):monsterArtImage(e.artKind||e.kind);   if(artImg){const br=1+Math.sin(time*2.6+it.ph)*0.03,h=(e.dragonFish?128:e.boss?96:64)*br,w=h*artImg.width/artImg.height,swx=Math.sin(time*1.9+it.ph)*(e.boss?7:5);g.drawImage(artImg,Math.round(it.x-w/2+swx),Math.round(it.y-h/2+bob*1.6),Math.round(w),Math.round(h))}
   else drawDungeonMonster(e,Math.round(it.x),Math.round(it.y+bob));
   const bw=e.boss?84:56,bx=Math.round(it.x-bw/2),by=Math.round(it.y-(e.boss?58:40));
   g.fillStyle='#17121a';g.fillRect(bx-1,by-1,bw+2,6);
@@ -6702,7 +6707,7 @@ function drawDQBattleScene(){
   e._sx=px;e._sy=pY-30;
   const L=dqLungeOff('e',0,e,px,pY-30);if(L){px+=Math.round(L.x);pY+=Math.round(L.y*.6)}
   const ht=time-(e._hitT||-9);let sq=1;if(ht<.25){px+=Math.round(Math.sin(ht/.25*Math.PI)*11);sq=1-Math.sin(ht/.25*Math.PI)*.09}
-  const artImg=e.dragonFish?fishArtImage(e.fishId):monsterArtImage(e.artKind||e.kind);
+  const artImg=e.dragonFish?fishFightArtImage(e.fishId):monsterArtImage(e.artKind||e.kind);
   if(artImg){
    const _maxW=e.dragonFish?VW*.72:Infinity,h=Math.round(Math.min(Math.min(VH*.82,(e.dragonFish?432:e.boss?184:e.elite?140:72*(DQ_ROW_SCALE[sl.row]||1)))*sq,_maxW*artImg.height/artImg.width)),w=h*artImg.width/artImg.height,bob=Math.round(Math.sin(time*3+sl.j*1.7)*2);
    {const sa=e._spawnT?time-e._spawnT:9;if(sa<.75){const pop=sa<.45?1:1+Math.sin((sa-.45)/.3*Math.PI)*.18;g.save();if(sa<.45)g.filter='brightness(0) invert(1)';g.globalAlpha=sa<.45?.95:1;g.drawImage(artImg,Math.round(px-w*pop/2),Math.round(pY-h*pop+8+bob),Math.round(w*pop),Math.round(h*pop));g.restore();if(sa>=.45&&sa<.75){g.save();g.strokeStyle='rgba(255,240,180,'+(1-(sa-.45)/.3)+')';g.lineWidth=3;g.beginPath();g.ellipse(px,pY+6,w*.62,14,0,0,6.283);g.stroke();g.restore()}}else g.drawImage(artImg,Math.round(px-w/2),pY-h+8+bob,Math.round(w),h)}
@@ -6843,11 +6848,30 @@ function collect(i){S.sp.push(i);const questDone=advanceNpcQuest('sparkle');cons
 const EX=new Uint8Array(TW*TH),mmc=$('mm'),mg=mmc.getContext('2d'),fmc=$('fm'),fg_=fmc.getContext('2d');let fmS=1,fmX=0,fmY=0,fmOpen=false,lm=0;
 const TC=['#5aa447','#d9bb7c','#2f84d0','#2b78c0','#1c5aa4','#4a3fb0','#a8703a','#1f6b3a','#8a8a94','#c9404a','#5a3a18'],tcol=(x,t)=>t==0?(x>=60?'#37722f':x>=40?'#6cb852':'#5aa447'):TC[t];
 const shore=(x,y)=>{const t=TT[y][x];if(t<2||t>5)return false;for(const[a,b]of[[1,0],[-1,0],[0,1],[0,-1]]){const u=TT[y+b]&&TT[y+b][x+a];if(u===0||u===1||u===6)return true}return false};
-function reveal(){const tx=pl.x>>4,ty=pl.y>>4;for(let y=ty-6;y<=ty+6;y++)for(let x=tx-6;x<=tx+6;x++)if(x>=0&&y>=0&&x<TW&&y<TH&&(x-tx)**2+(y-ty)**2<=38)EX[y*TW+x]=1}
-function mapDraw(c,W,H,s,ox,oy){c.fillStyle='#000';c.fillRect(0,0,W,H);
- for(let y=0;y<TH;y++)for(let x=0;x<TW;x++)if(EX[y*TW+x]){c.fillStyle=shore(x,y)?'#bff4ff':tcol(x,TT[y][x]);c.fillRect(Math.floor(ox+x*s),Math.floor(oy+y*s),Math.ceil(s),Math.ceil(s))}
- const m=Math.max(2,s*.8);c.fillStyle='#ffd34d';for(const n of NP)if(EX[(n.y>>4)*TW+(n.x>>4)])c.fillRect(ox+(n.x>>4)*s,oy+(n.y>>4)*s,m,m);
- c.fillStyle='#fff';SP.forEach((p,i)=>{if(!S.sp.includes(i)&&EX[(p.y>>4)*TW+(p.x>>4)])c.fillRect(ox+(p.x>>4)*s,oy+(p.y>>4)*s,m*.8,m*.8)});
+function reveal(){const tx=pl.x>>4,ty=pl.y>>4;for(let y=ty-6;y<=ty+6;y++)for(let x=tx-6;x<=tx+6;x++)if(x>=0&&y>=0&&x<TW&&y<TH&&(x-tx)**2+(y-ty)**2<=38){if(!EX[y*TW+x]){EX[y*TW+x]=1;window.__exVer=(window.__exVer||0)+1;(window.__exDirty=window.__exDirty||[]).push([y*TW+x,window.__exVer]);if(window.__exDirty.length>30000){window.__exDirty.length=0;try{for(const k in __mapSlots)__mapSlots[k].ver=-2}catch(e){}}}}}
+const __mapSlots={};
+function mapDraw(c,W,H,s,ox,oy){
+ /* ミニマップと全体マップで土台を分け、探索が進んだ分だけ描き足す。
+    以前は土台が1枚で両マップが奪い合い、新しいマスが開くたび全38万マスを描き直していた。 */
+ const __name=(W===160&&H===64)?'mini':'full';
+ let __sl=__mapSlots[__name];if(!__sl)__sl=__mapSlots[__name]={cv:document.createElement('canvas'),geo:'',sp:'',ver:-1};
+ const __geo=[W,H,s,ox,oy].join('|'),__sp=(S.sp||[]).join(','),__ver=window.__exVer||0;
+ const __tile=(b,x,y)=>{b.fillStyle=shore(x,y)?'#bff4ff':tcol(x,TT[y][x]);b.fillRect(Math.floor(ox+x*s),Math.floor(oy+y*s),Math.ceil(s),Math.ceil(s))};
+ const __marks=(b,only)=>{const m=Math.max(2,s*.8);b.fillStyle='#ffd34d';for(const n of NP){const i=(n.y>>4)*TW+(n.x>>4);if(EX[i]&&(!only||only.has(i)))b.fillRect(ox+(n.x>>4)*s,oy+(n.y>>4)*s,m,m)}b.fillStyle='#fff';SP.forEach((p,i)=>{const j=(p.y>>4)*TW+(p.x>>4);if(!S.sp.includes(i)&&EX[j]&&(!only||only.has(j)))b.fillRect(ox+(p.x>>4)*s,oy+(p.y>>4)*s,m*.8,m*.8)})};
+ if(__sl.ver<0||__sl.geo!==__geo||__sl.sp!==__sp){
+  if(__sl.cv.width!==W)__sl.cv.width=W;if(__sl.cv.height!==H)__sl.cv.height=H;
+  const b=__sl.cv.getContext('2d');b.fillStyle='#000';b.fillRect(0,0,W,H);
+  for(let y=0;y<TH;y++)for(let x=0;x<TW;x++)if(EX[y*TW+x])__tile(b,x,y);
+  __marks(b,null);__sl.geo=__geo;__sl.sp=__sp;__sl.ver=__ver;
+ }else if(__sl.ver<__ver){
+  const b=__sl.cv.getContext('2d'),only=new Set();
+  for(const e of (window.__exDirty||[]))if(e[1]>__sl.ver){only.add(e[0]);__tile(b,e[0]%TW,(e[0]/TW)|0)}
+  if(only.size)__marks(b,only);
+  __sl.ver=__ver;
+ }
+ if(window.__exDirty&&window.__exDirty.length){let minV=__ver;for(const k in __mapSlots)minV=Math.min(minV,__mapSlots[k].ver);if(window.__exDirty[0][1]<=minV)window.__exDirty=window.__exDirty.filter(e=>e[1]>minV)}
+ c.drawImage(__sl.cv,0,0);
+ const m=Math.max(2,s*.8);
  const pp=inShop?{x:320,y:232}:pl,px=ox+pp.x/16*s,py=oy+pp.y/16*s,r=Math.max(3,s*.9);c.fillStyle=(time*3|0)%2?'#ff3b5c':'#fff';c.fillRect(px-r/2,py-r/2,r,r);c.fillStyle='#ffe040';c.fillRect(px+DX[pl.d]*r-1,py+DY[pl.d]*r-1,2,2);
  if(s>=4){c.font=Math.round(s*1.6)+'px DotGothic16,monospace';[['猫の村',20,2],['ひだまり草原',49,2],['ささやきの森',69,2],['つりぐや',18.5,11.5],['風わたる湿原',103,5],['水晶湖',137,25],['星降る入江',94,46],['南の大河',119,55],['風車高原',184,17],['三日月沼',203,53],['竜骨海岸',174,75]].forEach(([t,x,y])=>{if(EX[(y|0)*TW+(x|0)]){c.fillStyle='#000';c.fillText(t,ox+x*s+1,oy+y*s+1);c.fillStyle='#fff';c.fillText(t,ox+x*s,oy+y*s)}})}}
 function openMap(){if(mode!='play'||dlg||menu)return;fmOpen=true;$('fmw').style.display='block';fmc.width=fmc.clientWidth||300;fmc.height=fmc.clientHeight||200;fmS=Math.min(fmc.width/TW,fmc.height/TH);fmX=(fmc.width-TW*fmS)/2;fmY=(fmc.height-TH*fmS)/2}
@@ -7336,7 +7360,150 @@ loadFishArt('sp:沖合のミツクリザメ','assets/asset_webp_021.webp');
 loadFishArt('sp:沖合のダイオウイカ','assets/asset_webp_022.webp');
 loadFishArt('sp:沖合の巨鯨','assets/asset_webp_023.webp');
 loadFishArt('sp:竜骨海岸のウミガメ','assets/asset_webp_024.webp');
-function fishArtImage(id){const f=FISH[id];if(!f)return null;const alias={'沖合の巨鯨':'深海の巨鯨'}[f[0]];return FISH_ART['sp:'+f[0]]||(alias&&FISH_ART['sp:'+alias])||FISH_ART['sp:'+f[0].replace(/^(沖合の|竜骨海岸の)/,'')]||FISH_ART[fishArtKey(f[0])]||null}
+function fishArtImage(id){const f=FISH[id];if(!f)return null;const alias={'沖合の巨鯨':'深海の巨鯨'}[f[0]];const keys=['sp:'+f[0],alias&&('sp:'+alias),'sp:'+f[0].replace(/^(沖合の|竜骨海岸の)/,''),fishArtKey(f[0])];for(const k of keys){if(!k)continue;if(FISH_ART[k])return FISH_ART[k];if(FISH_ART_SRC[k]){const im=new Image();im.src=FISH_ART_SRC[k];FISH_ART[k]=im;return im}}return null}
+const FISH_ANIM_ART={},FISH_ANIM_SRC={};function loadFishAnim(name,src){FISH_ANIM_SRC[name]=src}
+loadFishAnim('古代の超巨龍',`assets/asset_webp_420.webp`);
+loadFishAnim('沖合の巨鯨',`assets/asset_webp_421.webp`);
+loadFishAnim('マグロ',`assets/asset_webp_422.webp`);
+loadFishAnim('コイ',`assets/asset_webp_423.webp`);
+loadFishAnim('竜神の化身',`assets/asset_webp_424.webp`);
+loadFishAnim('モササウルス',`assets/asset_webp_425.webp`);
+loadFishAnim('皇帝カジキ',`assets/asset_webp_426.webp`);
+loadFishAnim('ナマズ',`assets/asset_webp_427.webp`);
+loadFishAnim('ホホジロザメ',`assets/asset_webp_428.webp`);
+loadFishAnim('タコ',`assets/asset_webp_429.webp`);
+loadFishAnim('ウナギ',`assets/asset_webp_430.webp`);
+loadFishAnim('リュウグウノツカイ',`assets/asset_webp_431.webp`);
+loadFishAnim('アオリイカ',`assets/asset_webp_432.webp`);
+loadFishAnim('マンタの幼魚',`assets/asset_webp_433.webp`);
+loadFishAnim('ブリ',`assets/asset_webp_434.webp`);
+loadFishAnim('タイ',`assets/asset_webp_435.webp`);
+loadFishAnim('ヒラメ',`assets/asset_webp_436.webp`);
+loadFishAnim('カツオ',`assets/asset_webp_437.webp`);
+loadFishAnim('サバ',`assets/asset_webp_438.webp`);
+loadFishAnim('アジ',`assets/asset_webp_439.webp`);
+loadFishAnim('沖合のチョウチンアンコウ',`assets/asset_webp_440.webp`);
+loadFishAnim('ヒマワリマンボウ',`assets/asset_webp_441.webp`);
+loadFishAnim('チョウザメ',`assets/asset_webp_442.webp`);
+loadFishAnim('ピラルク',`assets/asset_webp_443.webp`);
+loadFishAnim('カレイ',`assets/asset_webp_444.webp`);
+loadFishAnim('スズキ',`assets/asset_webp_445.webp`);
+loadFishAnim('マンボウ',`assets/asset_webp_441.webp`);
+loadFishAnim('シーラカンス',`assets/asset_webp_446.webp`);
+loadFishAnim('イワナ',`assets/asset_webp_447.webp`);
+loadFishAnim('アユ',`assets/asset_webp_448.webp`);
+loadFishAnim('ヤマメ',`assets/asset_webp_449.webp`);
+loadFishAnim('ニジマス',`assets/asset_webp_450.webp`);
+loadFishAnim('ブラックバス',`assets/asset_webp_451.webp`);
+loadFishAnim('ドジョウ',`assets/asset_webp_452.webp`);
+loadFishAnim('フナ',`assets/asset_webp_453.webp`);
+loadFishAnim('ハヤ',`assets/asset_webp_454.webp`);
+loadFishAnim('ワカサギ',`assets/asset_webp_455.webp`);
+loadFishAnim('アロワナ',`assets/asset_webp_456.webp`);
+loadFishAnim('タツノオトシゴ',`assets/asset_webp_457.webp`);
+loadFishAnim('イワシ',`assets/asset_webp_458.webp`);
+loadFishAnim('サンマ',`assets/asset_webp_459.webp`);
+loadFishAnim('キンメダイ',`assets/asset_webp_460.webp`);
+loadFishAnim('カサゴ',`assets/asset_webp_461.webp`);
+loadFishAnim('メバル',`assets/asset_webp_462.webp`);
+loadFishAnim('アイナメ',`assets/asset_webp_463.webp`);
+loadFishAnim('カンパチ',`assets/asset_webp_464.webp`);
+loadFishAnim('ヒラマサ',`assets/asset_webp_465.webp`);
+loadFishAnim('シイラ',`assets/asset_webp_466.webp`);
+loadFishAnim('サワラ',`assets/asset_webp_467.webp`);
+loadFishAnim('タチウオ',`assets/asset_webp_468.webp`);
+loadFishAnim('デメニギス',`assets/asset_webp_469.webp`);
+loadFishAnim('ミツクリザメ',`assets/asset_webp_470.webp`);
+loadFishAnim('ラブカ',`assets/asset_webp_471.webp`);
+loadFishAnim('ダイオウイカ',`assets/asset_webp_472.webp`);
+loadFishAnim('ジンベエザメ',`assets/asset_webp_473.webp`);
+loadFishAnim('オオカミウオ',`assets/asset_webp_474.webp`);
+loadFishAnim('クロムツ',`assets/asset_webp_475.webp`);
+loadFishAnim('トラフグ',`assets/asset_webp_476.webp`);
+function fishFightArtImage(id){const f=FISH[id];if(!f)return fishArtImage(id);let a=FISH_ANIM_ART[f[0]];if(!a&&FISH_ANIM_SRC[f[0]]){a=new Image();a.src=FISH_ANIM_SRC[f[0]];FISH_ANIM_ART[f[0]]=a}return (a&&a.complete&&a.naturalWidth)?a:fishArtImage(id)}
+loadFishAnim('アユカケ',`assets/asset_webp_477.webp`);FISH_ART_SRC['sp:アユカケ']=FISH_ANIM_SRC['アユカケ'];
+loadFishAnim('ヨシノボリ',`assets/asset_webp_478.webp`);FISH_ART_SRC['sp:ヨシノボリ']=FISH_ANIM_SRC['ヨシノボリ'];
+loadFishAnim('ウグイ',`assets/asset_webp_479.webp`);FISH_ART_SRC['sp:ウグイ']=FISH_ANIM_SRC['ウグイ'];
+loadFishAnim('オイカワ',`assets/asset_webp_480.webp`);FISH_ART_SRC['sp:オイカワ']=FISH_ANIM_SRC['オイカワ'];
+loadFishAnim('カワムツ',`assets/asset_webp_481.webp`);FISH_ART_SRC['sp:カワムツ']=FISH_ANIM_SRC['カワムツ'];
+loadFishAnim('モロコ',`assets/asset_webp_482.webp`);FISH_ART_SRC['sp:モロコ']=FISH_ANIM_SRC['モロコ'];
+loadFishAnim('タナゴ',`assets/asset_webp_483.webp`);FISH_ART_SRC['sp:タナゴ']=FISH_ANIM_SRC['タナゴ'];
+loadFishAnim('ドンコ',`assets/asset_webp_484.webp`);FISH_ART_SRC['sp:ドンコ']=FISH_ANIM_SRC['ドンコ'];
+loadFishAnim('ギギ',`assets/asset_webp_485.webp`);FISH_ART_SRC['sp:ギギ']=FISH_ANIM_SRC['ギギ'];
+loadFishAnim('アカザ',`assets/asset_webp_486.webp`);FISH_ART_SRC['sp:アカザ']=FISH_ANIM_SRC['アカザ'];
+loadFishAnim('ネコギギ',`assets/asset_webp_487.webp`);FISH_ART_SRC['sp:ネコギギ']=FISH_ANIM_SRC['ネコギギ'];
+loadFishAnim('ビワコオオナマズ',`assets/asset_webp_488.webp`);FISH_ART_SRC['sp:ビワコオオナマズ']=FISH_ANIM_SRC['ビワコオオナマズ'];
+loadFishAnim('サケ',`assets/asset_webp_489.webp`);FISH_ART_SRC['sp:サケ']=FISH_ANIM_SRC['サケ'];
+loadFishAnim('サクラマス',`assets/asset_webp_490.webp`);FISH_ART_SRC['sp:サクラマス']=FISH_ANIM_SRC['サクラマス'];
+loadFishAnim('カムルチー',`assets/asset_webp_491.webp`);FISH_ART_SRC['sp:カムルチー']=FISH_ANIM_SRC['カムルチー'];
+loadFishAnim('メダカ',`assets/asset_webp_492.webp`);FISH_ART_SRC['sp:メダカ']=FISH_ANIM_SRC['メダカ'];
+loadFishAnim('金魚',`assets/asset_webp_493.webp`);FISH_ART_SRC['sp:金魚']=FISH_ANIM_SRC['金魚'];
+loadFishAnim('錦鯉',`assets/asset_webp_494.webp`);FISH_ART_SRC['sp:錦鯉']=FISH_ANIM_SRC['錦鯉'];
+loadFishAnim('エンゼルフィッシュ',`assets/asset_webp_495.webp`);FISH_ART_SRC['sp:エンゼルフィッシュ']=FISH_ANIM_SRC['エンゼルフィッシュ'];
+loadFishAnim('グッピー',`assets/asset_webp_496.webp`);FISH_ART_SRC['sp:グッピー']=FISH_ANIM_SRC['グッピー'];
+loadFishAnim('ベタ',`assets/asset_webp_497.webp`);FISH_ART_SRC['sp:ベタ']=FISH_ANIM_SRC['ベタ'];
+loadFishAnim('ミズクラゲ',`assets/asset_webp_498.webp`);FISH_ART_SRC['sp:ミズクラゲ']=FISH_ANIM_SRC['ミズクラゲ'];
+loadFishAnim('ワタリガニ',`assets/asset_webp_499.webp`);FISH_ART_SRC['sp:ワタリガニ']=FISH_ANIM_SRC['ワタリガニ'];
+loadFishAnim('クルマエビ',`assets/asset_webp_500.webp`);FISH_ART_SRC['sp:クルマエビ']=FISH_ANIM_SRC['クルマエビ'];
+loadFishAnim('ヒオウギガイ',`assets/asset_webp_501.webp`);FISH_ART_SRC['sp:ヒオウギガイ']=FISH_ANIM_SRC['ヒオウギガイ'];
+loadFishAnim('ホッケ',`assets/asset_webp_502.webp`);FISH_ART_SRC['sp:ホッケ']=FISH_ANIM_SRC['ホッケ'];
+loadFishAnim('スケトウダラ',`assets/asset_webp_503.webp`);FISH_ART_SRC['sp:スケトウダラ']=FISH_ANIM_SRC['スケトウダラ'];
+loadFishAnim('アコウダイ',`assets/asset_webp_504.webp`);FISH_ART_SRC['sp:アコウダイ']=FISH_ANIM_SRC['アコウダイ'];
+loadFishAnim('クエ',`assets/asset_webp_505.webp`);FISH_ART_SRC['sp:クエ']=FISH_ANIM_SRC['クエ'];
+loadFishAnim('イシダイ',`assets/asset_webp_506.webp`);FISH_ART_SRC['sp:イシダイ']=FISH_ANIM_SRC['イシダイ'];
+loadFishAnim('クロダイ',`assets/asset_webp_507.webp`);FISH_ART_SRC['sp:クロダイ']=FISH_ANIM_SRC['クロダイ'];
+loadFishAnim('メジナ',`assets/asset_webp_508.webp`);FISH_ART_SRC['sp:メジナ']=FISH_ANIM_SRC['メジナ'];
+loadFishAnim('クロソイ',`assets/asset_webp_509.webp`);FISH_ART_SRC['sp:クロソイ']=FISH_ANIM_SRC['クロソイ'];
+loadFishAnim('オオスジハタ',`assets/asset_webp_510.webp`);FISH_ART_SRC['sp:オオスジハタ']=FISH_ANIM_SRC['オオスジハタ'];
+loadFishAnim('バラクーダ',`assets/asset_webp_511.webp`);FISH_ART_SRC['sp:バラクーダ']=FISH_ANIM_SRC['バラクーダ'];
+loadFishAnim('ロウニンアジ',`assets/asset_webp_512.webp`);FISH_ART_SRC['sp:ロウニンアジ']=FISH_ANIM_SRC['ロウニンアジ'];
+loadFishAnim('アマダイ',`assets/asset_webp_513.webp`);FISH_ART_SRC['sp:アマダイ']=FISH_ANIM_SRC['アマダイ'];
+loadFishAnim('イトヨリ',`assets/asset_webp_514.webp`);FISH_ART_SRC['sp:イトヨリ']=FISH_ANIM_SRC['イトヨリ'];
+loadFishAnim('レンコダイ',`assets/asset_webp_515.webp`);FISH_ART_SRC['sp:レンコダイ']=FISH_ANIM_SRC['レンコダイ'];
+loadFishAnim('チダイ',`assets/asset_webp_516.webp`);FISH_ART_SRC['sp:チダイ']=FISH_ANIM_SRC['チダイ'];
+loadFishAnim('ヘダイ',`assets/asset_webp_517.webp`);FISH_ART_SRC['sp:ヘダイ']=FISH_ANIM_SRC['ヘダイ'];
+loadFishAnim('キダイ',`assets/asset_webp_518.webp`);FISH_ART_SRC['sp:キダイ']=FISH_ANIM_SRC['キダイ'];
+loadFishAnim('チョウチョウウオ',`assets/asset_webp_519.webp`);FISH_ART_SRC['sp:チョウチョウウオ']=FISH_ANIM_SRC['チョウチョウウオ'];
+loadFishAnim('ナンヨウハギ',`assets/asset_webp_520.webp`);FISH_ART_SRC['sp:ナンヨウハギ']=FISH_ANIM_SRC['ナンヨウハギ'];
+loadFishAnim('カクレクマノミ',`assets/asset_webp_521.webp`);FISH_ART_SRC['sp:カクレクマノミ']=FISH_ANIM_SRC['カクレクマノミ'];
+loadFishAnim('ミノカサゴ',`assets/asset_webp_522.webp`);FISH_ART_SRC['sp:ミノカサゴ']=FISH_ANIM_SRC['ミノカサゴ'];
+loadFishAnim('ウニ',`assets/asset_webp_523.webp`);FISH_ART_SRC['sp:ウニ']=FISH_ANIM_SRC['ウニ'];
+loadFishAnim('ウツボ',`assets/asset_webp_524.webp`);FISH_ART_SRC['sp:ウツボ']=FISH_ANIM_SRC['ウツボ'];
+loadFishAnim('コバンザメ',`assets/asset_webp_525.webp`);FISH_ART_SRC['sp:コバンザメ']=FISH_ANIM_SRC['コバンザメ'];
+loadFishAnim('メガマウス',`assets/asset_webp_526.webp`);FISH_ART_SRC['sp:メガマウス']=FISH_ANIM_SRC['メガマウス'];
+loadFishAnim('シュモクザメ',`assets/asset_webp_527.webp`);FISH_ART_SRC['sp:シュモクザメ']=FISH_ANIM_SRC['シュモクザメ'];
+loadFishAnim('ノコギリザメ',`assets/asset_webp_528.webp`);FISH_ART_SRC['sp:ノコギリザメ']=FISH_ANIM_SRC['ノコギリザメ'];
+loadFishAnim('イタチザメ',`assets/asset_webp_529.webp`);FISH_ART_SRC['sp:イタチザメ']=FISH_ANIM_SRC['イタチザメ'];
+loadFishAnim('ミシマオコゼ',`assets/asset_webp_530.webp`);FISH_ART_SRC['sp:ミシマオコゼ']=FISH_ANIM_SRC['ミシマオコゼ'];
+loadFishAnim('アカグツ',`assets/asset_webp_531.webp`);FISH_ART_SRC['sp:アカグツ']=FISH_ANIM_SRC['アカグツ'];
+loadFishAnim('ニュウドウカジカ',`assets/asset_webp_532.webp`);FISH_ART_SRC['sp:ニュウドウカジカ']=FISH_ANIM_SRC['ニュウドウカジカ'];
+loadFishAnim('ダンゴウオ',`assets/asset_webp_533.webp`);FISH_ART_SRC['sp:ダンゴウオ']=FISH_ANIM_SRC['ダンゴウオ'];
+loadFishAnim('フウセンウオ',`assets/asset_webp_534.webp`);FISH_ART_SRC['sp:フウセンウオ']=FISH_ANIM_SRC['フウセンウオ'];
+loadFishAnim('ホテイウオ',`assets/asset_webp_535.webp`);FISH_ART_SRC['sp:ホテイウオ']=FISH_ANIM_SRC['ホテイウオ'];
+loadFishAnim('コンペイトウ',`assets/asset_webp_536.webp`);FISH_ART_SRC['sp:コンペイトウ']=FISH_ANIM_SRC['コンペイトウ'];
+loadFishAnim('トビウオ',`assets/asset_webp_537.webp`);FISH_ART_SRC['sp:トビウオ']=FISH_ANIM_SRC['トビウオ'];
+loadFishAnim('サヨリ',`assets/asset_webp_538.webp`);FISH_ART_SRC['sp:サヨリ']=FISH_ANIM_SRC['サヨリ'];
+loadFishAnim('ダツ',`assets/asset_webp_539.webp`);FISH_ART_SRC['sp:ダツ']=FISH_ANIM_SRC['ダツ'];
+loadFishAnim('カマス',`assets/asset_webp_540.webp`);FISH_ART_SRC['sp:カマス']=FISH_ANIM_SRC['カマス'];
+loadFishAnim('ムツ',`assets/asset_webp_541.webp`);FISH_ART_SRC['sp:ムツ']=FISH_ANIM_SRC['ムツ'];
+loadFishAnim('アカヤガラ',`assets/asset_webp_542.webp`);FISH_ART_SRC['sp:アカヤガラ']=FISH_ANIM_SRC['アカヤガラ'];
+loadFishAnim('ヘラヤガラ',`assets/asset_webp_543.webp`);FISH_ART_SRC['sp:ヘラヤガラ']=FISH_ANIM_SRC['ヘラヤガラ'];
+loadFishAnim('アオハタ',`assets/asset_webp_544.webp`);FISH_ART_SRC['sp:アオハタ']=FISH_ANIM_SRC['アオハタ'];
+loadFishAnim('キジハタ',`assets/asset_webp_545.webp`);FISH_ART_SRC['sp:キジハタ']=FISH_ANIM_SRC['キジハタ'];
+loadFishAnim('マハタ',`assets/asset_webp_546.webp`);FISH_ART_SRC['sp:マハタ']=FISH_ANIM_SRC['マハタ'];
+loadFishAnim('スジアラ',`assets/asset_webp_547.webp`);FISH_ART_SRC['sp:スジアラ']=FISH_ANIM_SRC['スジアラ'];
+loadFishAnim('アカハタ',`assets/asset_webp_548.webp`);FISH_ART_SRC['sp:アカハタ']=FISH_ANIM_SRC['アカハタ'];
+loadFishAnim('オオモンハタ',`assets/asset_webp_549.webp`);FISH_ART_SRC['sp:オオモンハタ']=FISH_ANIM_SRC['オオモンハタ'];
+loadFishAnim('チャイロマルハタ',`assets/asset_webp_550.webp`);FISH_ART_SRC['sp:チャイロマルハタ']=FISH_ANIM_SRC['チャイロマルハタ'];
+loadFishAnim('タマカイ',`assets/asset_webp_551.webp`);FISH_ART_SRC['sp:タマカイ']=FISH_ANIM_SRC['タマカイ'];
+loadFishAnim('ナポレオンフィッシュ',`assets/asset_webp_552.webp`);FISH_ART_SRC['sp:ナポレオンフィッシュ']=FISH_ANIM_SRC['ナポレオンフィッシュ'];
+loadFishAnim('ブダイ',`assets/asset_webp_553.webp`);FISH_ART_SRC['sp:ブダイ']=FISH_ANIM_SRC['ブダイ'];
+loadFishAnim('カンムリブダイ',`assets/asset_webp_554.webp`);FISH_ART_SRC['sp:カンムリブダイ']=FISH_ANIM_SRC['カンムリブダイ'];
+loadFishAnim('ウミイグアナ',`assets/asset_webp_555.webp`);FISH_ART_SRC['sp:ウミイグアナ']=FISH_ANIM_SRC['ウミイグアナ'];
+loadFishAnim('コブダイ',`assets/asset_webp_556.webp`);FISH_ART_SRC['sp:コブダイ']=FISH_ANIM_SRC['コブダイ'];
+loadFishAnim('トカゲウオ',`assets/asset_webp_557.webp`);FISH_ART_SRC['sp:トカゲウオ']=FISH_ANIM_SRC['トカゲウオ'];
+loadFishAnim('ホンソメワケベラ',`assets/asset_webp_558.webp`);FISH_ART_SRC['sp:ホンソメワケベラ']=FISH_ANIM_SRC['ホンソメワケベラ'];
+loadFishAnim('オトヒメベラ',`assets/asset_webp_559.webp`);FISH_ART_SRC['sp:オトヒメベラ']=FISH_ANIM_SRC['オトヒメベラ'];
 loadFishArt('sp:サクラヒメ',`assets/asset_webp_025.webp`);
 loadFishArt('sp:ヒマワリマンボウ',`assets/asset_webp_026.webp`);
 loadFishArt('sp:モミジニシキ',`assets/asset_webp_027.webp`);
@@ -7599,8 +7766,8 @@ loadFishArt('sp:地底の古代魚',`assets/asset_webp_271.webp`);
 loadFishArt('sp:迷宮竜王魚',`assets/asset_webp_272.webp`);
 function drawNaturalFish(x,y,size,hue,dir=1,phase=0,alpha=1,id=0,hero=false){
  // メインの魚はリアルなイラストで描く
- const artImg=hero?fishArtImage(id):null;
- if(artImg){const w2=size*2.2,h2=w2*artImg.height/artImg.width;g.save();g.globalAlpha=alpha;g.translate(x,y);if(dir<0)g.scale(-1,1);g.rotate(Math.sin(time*3+phase)*0.05);g.drawImage(artImg,-w2/2,-h2/2,w2,h2);g.restore();return}
+ const artImg=hero?fishFightArtImage(id):null;
+ if(artImg&&artImg.naturalWidth){const w2=size*2.2,h2=w2*artImg.height/artImg.width;g.save();g.globalAlpha=alpha;g.translate(x,y);if(dir<0)g.scale(-1,1);g.rotate(Math.sin(time*7+phase)*0.09);const SL=18,sw=w2/SL,ssw=artImg.width/SL;for(let i=0;i<SL;i++){const u=i/(SL-1),dy=Math.sin(time*11+phase-u*5.5)*h2*0.11*(0.3+Math.abs(u-0.32));g.drawImage(artImg,i*ssw,0,ssw+1,artImg.height,-w2/2+i*sw,-h2/2+dy,sw+1,h2)}g.restore();return}
  // 魚種ごとに体型・尾びれ・背びれ・模様を描き分ける水中用スプライト
  const name=(FISH[id]&&FISH[id][0])||'魚';
  const is=(re)=>re.test(name);
@@ -7951,10 +8118,11 @@ function drawSkyShadows(cx,cy){
  if(im&&im.complete&&im.naturalWidth&&sx>-320&&sx<VW+320){g.save();g.globalAlpha=.30;g.imageSmoothingEnabled=true;
   const w=s.kind==='shBirds'?190:260,h=w*im.naturalHeight/im.naturalWidth;g.translate(sx,sy);g.scale(-1,1);g.drawImage(im,-w/2,-h/2,w,h);g.restore()}
  if(s.x>pl.x+VW*.9)skyShadow=null}
+const __scCache=new WeakMap();function __scaled(im,w,h){let m=__scCache.get(im);if(!m){m=new Map();__scCache.set(im,m)}const k=Math.round(w)+'x'+Math.round(h);let c=m.get(k);if(!c){c=document.createElement('canvas');c.width=Math.max(1,Math.round(w*2));c.height=Math.max(1,Math.round(h*2));const x=c.getContext('2d');x.imageSmoothingEnabled=true;try{x.imageSmoothingQuality='high'}catch(e){}x.drawImage(im,0,0,c.width,c.height);m.set(k,c)}return c}
 function drawTreeObj(ox, oy, tx, ty){
  const _th=Math.abs(tx*31+ty*17)%10;let _ti=_th<5?fieldObjImgs.tree:_th<8?fieldObjImgs.pine:_th===8?fieldObjImgs.cherry:fieldObjImgs.palm;
  if(_ti===fieldObjImgs.palm){let _nearWater=false;for(let _dy=-4;_dy<=4&&!_nearWater;_dy++)for(let _dx=-4;_dx<=4;_dx++){const _t=TT[ty+_dy]&&TT[ty+_dy][tx+_dx];if(_t>=2&&_t<=5){_nearWater=true;break}}if(!_nearWater)_ti=fieldObjImgs.tree}
- if(_ti&&_ti.complete&&_ti.naturalWidth){g.save();g.fillStyle='rgba(0,0,0,.22)';g.beginPath();g.ellipse(ox,oy+3,15,4,0,0,Math.PI*2);g.fill();g.imageSmoothingEnabled=true;const _h=60,_w=_h*_ti.naturalWidth/_ti.naturalHeight;g.drawImage(_ti,ox-_w/2,oy+4-_h,_w,_h);g.restore();return}
+ if(_ti&&_ti.complete&&_ti.naturalWidth){g.save();g.fillStyle='rgba(0,0,0,.22)';g.beginPath();g.ellipse(ox,oy+3,15,4,0,0,Math.PI*2);g.fill();g.imageSmoothingEnabled=true;const _h=60,_w=_h*_ti.naturalWidth/_ti.naturalHeight;g.drawImage(__scaled(_ti,_w,_h),ox-_w/2,oy+4-_h,_w,_h);g.restore();return}
  const idx=Math.abs((tx*31+ty*17)%TREE_SPRITES.length);
  if(!drawPixelSprite(TREE_SPRITES[idx],ox,oy+3,48,58)){
    dsc(g,ox,oy-1,12,'#174d2b');dsc(g,ox-1,oy-3,10,'#26733b');dsc(g,ox+1,oy-5,7,'#39934b');
@@ -7962,7 +8130,7 @@ function drawTreeObj(ox, oy, tx, ty){
 }
 function drawRockObj(ox, oy, tx, ty){
  const _rh=Math.abs(tx*13+ty*29)%10;const _ri=_rh<3?fieldObjImgs.rockS:_rh<7?fieldObjImgs.rock:_rh<9?fieldObjImgs.rockL:fieldObjImgs.rockC;
- if(_ri&&_ri.complete&&_ri.naturalWidth){g.save();g.fillStyle='rgba(0,0,0,.20)';g.beginPath();g.ellipse(ox,oy+3,14,4,0,0,Math.PI*2);g.fill();g.imageSmoothingEnabled=true;const _h=_rh<3?26:_rh<7?40:_rh<9?56:48,_w=_h*_ri.naturalWidth/_ri.naturalHeight;g.drawImage(_ri,ox-_w/2,oy+3-_h,_w,_h);g.restore();return}
+ if(_ri&&_ri.complete&&_ri.naturalWidth){g.save();g.fillStyle='rgba(0,0,0,.20)';g.beginPath();g.ellipse(ox,oy+3,14,4,0,0,Math.PI*2);g.fill();g.imageSmoothingEnabled=true;const _h=_rh<3?26:_rh<7?40:_rh<9?56:48,_w=_h*_ri.naturalWidth/_ri.naturalHeight;g.drawImage(__scaled(_ri,_w,_h),ox-_w/2,oy+3-_h,_w,_h);g.restore();return}
  const idx=Math.abs((tx*13+ty*29)%ROCK_SPRITES.length);
  if(!drawPixelSprite(ROCK_SPRITES[idx],ox,oy+2,37,34)){
    dsc(g,ox,oy-1,6,'#777d88');dsc(g,ox-1,oy-3,4,'#a8afb8');g.fillStyle='#d7dce2';g.fillRect(ox-2,oy-5,3,1);
@@ -8043,6 +8211,7 @@ function drawParallaxBackdrop(cx, cy){
 }
 
 let dnCv=null;
+let __lampObjs=null,__lampSrcLen=-1;function __lampList(){if(!__lampObjs||__lampSrcLen!==WORLD_OBJS.length){__lampSrcLen=WORLD_OBJS.length;__lampObjs=WORLD_OBJS.filter(o=>o.type==='lamp'||o.type==='shop')}return __lampObjs}
 function drawDayNight(cx,cy){
  const k=Math.max(0,Math.min(1,sunH*1.6+.4));
  const du=Math.max(0,1-Math.abs(sunH)/.45);
@@ -8062,9 +8231,9 @@ function drawDayNight(cx,cy){
   const fl=Math.sin(time*11)*2+Math.sin(time*23)*1.5;
   const pr=S.fieldLight==='lantern'?215:S.fieldLight==='torch'?150:62;
   hole(pl.x-cx,pl.y-cy-6,pr+fl*(S.fieldLight?1:.3),Math.min(.97,dark*1.25));
-  for(const o of WORLD_OBJS){
+  for(const o of __lampList()){
    if(o.type==='lamp')hole(o.x-cx,o.y-cy-10,58+fl,.95);
-   else if(o.type==='shop')hole(o.x-cx,o.y-cy-16,88,.85);
+   else hole(o.x-cx,o.y-cy-16,88,.85);
   }
   hole(1160-cx,246-cy,52,.8);
   dc.globalCompositeOperation='source-over';
@@ -8073,7 +8242,7 @@ function drawDayNight(cx,cy){
  if(dark>.12){
   const glow=(x,y,r,s)=>{if(x<-r||x>VW+r||y<-r||y>VH+r)return;for(const prm of[[1,.05],[.66,.07],[.36,.10]])dsc(g,x,y,Math.round(r*prm[0]),'rgba(255,214,120,'+(prm[1]*s)+')')};
   const gs=Math.min(1,dark*1.3);
-  for(const o of WORLD_OBJS){if(o.type==='lamp')glow(o.x-cx,o.y-cy-10,34,gs);else if(o.type==='shop')glow(o.x-cx,o.y-cy-16,50,gs*.8)}
+  for(const o of __lampList()){if(o.type==='lamp')glow(o.x-cx,o.y-cy-10,34,gs);else glow(o.x-cx,o.y-cy-16,50,gs*.8)}
   glow(1160-cx,246-cy,30,gs*.8);
   if(S.fieldLight)glow(pl.x-cx,pl.y-cy-8,S.fieldLight==='lantern'?92:68,gs);
  }
@@ -8082,7 +8251,7 @@ function fieldLightMenu(){ensureRPG();const b=S.rpg.bag;openMenu('🔦 明かり
  ['松明をつける／消す ×'+(b.torch||0),()=>{if(!(b.torch>0)){say('松明を持っていないにゃ。迷宮の道具屋で買えるにゃ。',fieldLightMenu);return}S.fieldLight=S.fieldLight==='torch'?null:'torch';say(S.fieldLight?'松明に火をつけたにゃ。夜でも周りが見やすくなるにゃ。':'松明の火を消したにゃ。')}],
  ['ランタンをつける／消す ×'+(b.lantern||0),()=>{if(!(b.lantern>0)){say('ランタンを持っていないにゃ。迷宮の道具屋で買えるにゃ。',fieldLightMenu);return}S.fieldLight=S.fieldLight==='lantern'?null:'lantern';say(S.fieldLight?'ランタンを灯したにゃ。夜道も安心にゃ。':'ランタンの火を消したにゃ。')}],
  ['もどる',mainMenu]])}
-function draw(){renderQuestTracker();$('d3d').style.display=(mode==='dungeon'&&dungeon&&!dungeon.battle&&!dungeon.shoot&&!window.__noWebGL)?'block':'none';const _sb=(mode==='dungeon'&&dungeon&&!dungeon.battle&&!dungeon.shoot)?'':'none';const _sl=$('strafeL'),_sr=$('strafeR');if(_sl)_sl.style.display=_sb;if(_sr)_sr.style.display=_sb;const fightUI=(mode==='fish'&&fs&&fs.ph==='fight');$('fightControls').style.display=fightUI?'block':'none';if(fightUI){$('fightArrow').textContent=fs.ten>lineBreakAt()-18?'⚠️':fs.pull?'💦':'🎣';$('fightHint').textContent=fs.ten>lineBreakAt()-18?'張りすぎ！ はなして糸の力を逃がせ':fs.pull?'暴れてる！ 張りを見ながら巻くか、はなして逃がす':'おとなしい！ A長押しでリールを巻け';$('fightLeft').setAttribute('aria-label','リールを長押し')}if(!(mode==='dungeon'&&dungeon&&!dungeon.battle&&!dungeon.shoot)){g.fillStyle='#0b1830';g.fillRect(0,0,VW,VH)}else{g.clearRect(0,0,VW,VH)}if(mode=='title'){title();return}if(mode==='story'){drawStory();return}if(mode=='chase'){drawChase();return}if(mode=='sea'){drawSea();return}if(mode=='board'){drawBoard()}else if(mode=='house'){drawHouse();return}if(mode==='fish'&&fs){drawFishingCamera();drawWeatherFx();const dh=tod*24|0,dm=(tod*1440%60)|0;$('clk').textContent=dateLabel()+' '+(night?'🌙 ':'☀️ ')+String(dh).padStart(2,'0')+':'+String(dm).padStart(2,'0')+(S.weather==='rain'?' 🌧':'');$('gd').textContent='💰 '+S.gold+'G';$('cn').textContent='🪙 '+S.coins;$('hp').textContent=(swimming?'🏊 ':'❤️ ')+Math.ceil(S.hp||0)+'/100'+(S.boat?' ⛵':'');$('zn').textContent=(ferryFishing||fs.poachArea==null)?'水中ファイト':'水中ファイト　🚨密猟危険度'+Math.round(poachDanger(fs.poachArea))+'%'+(fs.poachArea===gyokyoClosedArea()?'　🚫禁漁中':'')+(gyokyoPermit(fs.poachArea)?'　🎫遊漁券':'');return}if(mode=='dungeon'){$('d3d').style.display=(dungeon&&!dungeon.battle&&!dungeon.shoot&&!window.__noWebGL)?'block':'none';if(dungeon)drawDungeonMiniMap();drawDungeon();if(dungeonFishing)drawDungeonFishingOverlay();const dh=tod*24|0,dm=(tod*1440%60)|0;$('clk').textContent=dateLabel()+' '+(night?'🌙 ':'☀️ ')+String(dh).padStart(2,'0')+':'+String(dm).padStart(2,'0')+(S.weather==='rain'?' 🌧':'');$('gd').textContent='💰 '+S.gold+'G';$('cn').textContent='🪙 '+S.coins;$('hp').textContent=(swimming?'🏊 ':'❤️ ')+Math.ceil(S.hp||0)+'/100'+(S.boat?' ⛵':'');$('zn').textContent=dungeonFishing?'迷宮の釣り場':'不思議の迷宮';return}
+function draw(){g.setTransform(RS,0,0,RS,0,0);g.imageSmoothingEnabled=false;try{g.imageSmoothingQuality='high'}catch(e){}renderQuestTracker();{const _d3=$('d3d'),_v=(mode==='dungeon'&&dungeon&&!dungeon.battle&&!dungeon.shoot&&!window.__noWebGL)?'block':'none';if(_d3.style.display!==_v)_d3.style.display=_v}const _sb=(mode==='dungeon'&&dungeon&&!dungeon.battle&&!dungeon.shoot)?'':'none';const _sl=$('strafeL'),_sr=$('strafeR');if(_sl&&_sl.style.display!==_sb)_sl.style.display=_sb;if(_sr&&_sr.style.display!==_sb)_sr.style.display=_sb;const fightUI=(mode==='fish'&&fs&&fs.ph==='fight');{const _fc=$('fightControls'),_fv=fightUI?'block':'none';if(_fc.style.display!==_fv)_fc.style.display=_fv}if(fightUI){const _fa=fs.ten>lineBreakAt()-18?'⚠️':fs.pull?'💦':'🎣',_fh=fs.ten>lineBreakAt()-18?'張りすぎ！ はなして糸の力を逃がせ':fs.pull?'暴れてる！ 張りを見ながら巻くか、はなして逃がす':'おとなしい！ A長押しでリールを巻け';const _fae=$('fightArrow'),_fhe=$('fightHint');if(_fae.textContent!==_fa)_fae.textContent=_fa;if(_fhe.textContent!==_fh)_fhe.textContent=_fh}if(!(mode==='dungeon'&&dungeon&&!dungeon.battle&&!dungeon.shoot)){g.fillStyle='#0b1830';g.fillRect(0,0,VW,VH)}else{g.clearRect(0,0,VW,VH)}if(mode=='title'){title();return}if(mode==='story'){drawStory();return}if(mode=='chase'){drawChase();return}if(mode=='sea'){drawSea();return}if(mode=='board'){drawBoard()}else if(mode=='house'){drawHouse();return}if(mode==='fish'&&fs){drawFishingCamera();drawWeatherFx();const dh=tod*24|0,dm=(tod*1440%60)|0;$('clk').textContent=dateLabel()+' '+(night?'🌙 ':'☀️ ')+String(dh).padStart(2,'0')+':'+String(dm).padStart(2,'0')+(S.weather==='rain'?' 🌧':'');$('gd').textContent='💰 '+S.gold+'G';$('cn').textContent='🪙 '+S.coins;$('hp').textContent=(swimming?'🏊 ':'❤️ ')+Math.ceil(S.hp||0)+'/100'+(S.boat?' ⛵':'');$('zn').textContent=(ferryFishing||fs.poachArea==null)?'水中ファイト':'水中ファイト　🚨密猟危険度'+Math.round(poachDanger(fs.poachArea))+'%'+(fs.poachArea===gyokyoClosedArea()?'　🚫禁漁中':'')+(gyokyoPermit(fs.poachArea)?'　🎫遊漁券':'');return}if(mode=='dungeon'){$('d3d').style.display=(dungeon&&!dungeon.battle&&!dungeon.shoot&&!window.__noWebGL)?'block':'none';if(dungeon)drawDungeonMiniMap();drawDungeon();if(dungeonFishing)drawDungeonFishingOverlay();const dh=tod*24|0,dm=(tod*1440%60)|0;$('clk').textContent=dateLabel()+' '+(night?'🌙 ':'☀️ ')+String(dh).padStart(2,'0')+':'+String(dm).padStart(2,'0')+(S.weather==='rain'?' 🌧':'');$('gd').textContent='💰 '+S.gold+'G';$('cn').textContent='🪙 '+S.coins;$('hp').textContent=(swimming?'🏊 ':'❤️ ')+Math.ceil(S.hp||0)+'/100'+(S.boat?' ⛵':'');$('zn').textContent=dungeonFishing?'迷宮の釣り場':'不思議の迷宮';return}
  if(dungeon&&dungeon.fieldMode&&dungeon.battle){drawDQBattleScene();return}
   if(dungeon&&dungeon.fieldMode&&dungeon.shoot){drawShootBattle();return}
  if(dungeon&&dungeon.fieldMode&&dungeon.turn){drawTurnBattle();drawDqNums();drawDqParts();return}
@@ -8104,7 +8273,7 @@ if(S.boat){const bt=S.boatTier||0,bImg=bt>0?sceneArt('boat'):null;
 else if(!inShop&&S.flying){const aImg=sceneArt('airship');g.fillStyle='rgba(0,0,0,.30)';g.beginPath();g.ellipse(px,py+3,20,6,0,0,PI*2);g.fill();if(aImg){const w=76,h=w*aImg.height/aImg.width;g.save();g.translate(px,py-24+Math.sin(time*2)*2);if(pl.d===3)g.scale(-1,1);g.drawImage(aImg,-w/2,-h,w,h);g.restore()}rideY=-16}
 else if(!inShop&&S.vehicle&&S.riding){const vv=VEHICLES.find(v=>v.key===S.vehicle),vImg=vv?sceneArt(vv.img):null;if(vImg){const w=vv.w,h=w*vImg.height/vImg.width;g.save();g.translate(px,py+4);if(pl.d===3)g.scale(-1,1);g.drawImage(vImg,-w/2,-h,w,h);g.restore();rideY=-8}}
 cat(px,py+pj+rideY,pl.d,pl.mv&&(walkT|0)%2,PAL,stt,S.hat|0);if(stt=='z')txt('Z',px+8,py-30-(time*8)%6,'#9ad8ff',8)}}];
- if(inShop)ents.push({y:76,f:()=>cat(128-cx,76-cy,2,(time*2|0)%2,KP)});else NP.forEach(n=>ents.push({y:n.y,f:()=>{const _na=npcArt(n.name);if(_na){const _h=52,_w=_h*_na.width/_na.height;g.imageSmoothingEnabled=true;g.imageSmoothingQuality='high';try{g.filter='contrast(1.1) saturate(1.12)'}catch(e){}g.drawImage(_na,n.x-cx-_w/2,n.y-cy+10-_h,_w,_h);try{g.filter='none'}catch(e){}}else cat(n.x-cx,n.y-cy,n.k=='elder'?1:2,0,n.p,'i',n.k=='sensei'?1:0);if(n.name)txt(n.name,n.x-cx,n.y-cy-46,'#fff2a8',7,'center')}}));
+ if(inShop)ents.push({y:76,f:()=>cat(128-cx,76-cy,2,(time*2|0)%2,KP)});else NP.forEach(n=>{if(n.x<cx-64||n.x>cx+VW+64||n.y<cy-80||n.y>cy+VH+64)return;ents.push({y:n.y,f:()=>{const _na=npcArt(n.name);if(_na){const _h=52,_w=_h*_na.width/_na.height;g.imageSmoothingEnabled=true;g.imageSmoothingQuality='high';try{g.filter='none'}catch(e){}g.drawImage(__scaled(_na,_w,_h),n.x-cx-_w/2,n.y-cy+10-_h,_w,_h);try{g.filter='none'}catch(e){}}else cat(n.x-cx,n.y-cy,n.k=='elder'?1:2,0,n.p,'i',n.k=='sensei'?1:0);if(n.name)txt(n.name,n.x-cx,n.y-cy-46,'#fff2a8',7,'center')}})});
  TRAVEL_POINTS.forEach(p=>{let mx=p[1],my=p[2];const nn=NP.find(n=>Math.hypot(n.x-mx,n.y-my)<26);if(nn){let bd=-1;for(const [ox,oy] of [[26,10],[-26,10],[0,30],[0,-26],[40,16],[-40,16],[0,46],[58,22],[-58,22],[0,66],[58,-22],[-58,-22],[0,-48]]){const ax=p[1]+ox,ay=p[2]+oy;if(solid(ax,ay))continue;const d=Math.min(...NP.map(n2=>Math.hypot(n2.x-ax,n2.y-ay)));if(d>bd){bd=d;mx=ax;my=ay}if(d>=26)break}}const sx=mx-cx,sy=my-cy;if(sx<-30||sx>VW+30||sy<-60||sy>VH+30)return;ents.push({y:my,f:()=>{const mi=fieldObjImgs.monument;g.fillStyle='rgba(0,0,0,.22)';g.beginPath();g.ellipse(sx,sy+3,14,5,0,0,7);g.fill();if(mi&&mi.complete&&mi.naturalWidth){g.save();g.imageSmoothingEnabled=true;const h=58,w=h*mi.naturalWidth/mi.naturalHeight;g.drawImage(mi,sx-w/2,sy+4-h+Math.sin(time*2+p[1])*.8,w,h);g.restore()}const pu=1+Math.sin(time*3+p[1])*.25;g.fillStyle='rgba(255,211,77,.35)';g.beginPath();g.ellipse(sx,sy-46,9*pu,11*pu,0,0,7);g.fill()}})});
  if(!inShop){
   // 迷宮入口の石碑もY座標Zソート＋多層楕円影
@@ -8152,7 +8321,7 @@ cat(px,py+pj+rideY,pl.d,pl.mv&&(walkT|0)%2,PAL,stt,S.hat|0);if(stt=='z')txt('Z',
  if(mode=='fish'&&fs)drawFish_();
  for(let i=PR.length-1;i>=0;i--){const p=PR[i];p.l-=1/60;p.x+=p.vx/60;p.y+=p.vy/60;p.vy+=120/60;g.fillStyle='#fff';g.fillRect(p.x-cx|0,p.y-cy|0,1,1);if(p.l<=0)PR.splice(i,1)}
  if(!inShop){drawDayNight(cx,cy);drawWeatherFx()}
- const h=tod*24|0,m=(tod*1440%60)|0;$('clk').textContent=dateLabel()+' '+(night?'🌙 ':'☀️ ')+String(h).padStart(2,'0')+':'+String(m).padStart(2,'0')+(S.weather==='rain'?' 🌧':'');$('gd').textContent='💰 '+S.gold+'G';$('cn').textContent='🪙 '+S.coins;$('hp').textContent=(swimming?'🏊 ':'❤️ ')+Math.ceil(S.hp||0)+'/100'+(S.boat?' ⛵':'');$('zn').textContent=inShop?'ねこ宿＆つりぐ屋':pl.y>=4096?'南の大陸':pl.x>=10400?'最東端の岬':pl.x>=8960?'東大陸':pl.x<640?'猫の村':pl.x<960?'ひだまり草原':pl.x<1280?'ささやきの森':pl.x>=3584?(pl.y<900?'風見の大草原':pl.y<1450?'古樹の森':'南の珊瑚浜'):pl.x>=2560?(pl.y<520?'風車高原':pl.y<1040?'三日月沼':'竜骨海岸'):pl.y<320?'風わたる湿原':pl.y<640?'水晶湖':pl.y<880?'星降る入江':'南の大河';if((time*8|0)!=lm){lm=time*8|0;mapDraw(mg,160,64,Math.min(160/TW,64/TH),0,0)}if(fmOpen)mapDraw(fg_,fmc.width,fmc.height,fmS,fmX,fmY);
+ if((time*8|0)!=lm){lm=time*8|0;const h=tod*24|0,m=(tod*1440%60)|0;$('clk').textContent=dateLabel()+' '+(night?'🌙 ':'☀️ ')+String(h).padStart(2,'0')+':'+String(m).padStart(2,'0')+(S.weather==='rain'?' 🌧':'');$('gd').textContent='💰 '+S.gold+'G';$('cn').textContent='🪙 '+S.coins;$('hp').textContent=(swimming?'🏊 ':'❤️ ')+Math.ceil(S.hp||0)+'/100'+(S.boat?' ⛵':'');$('zn').textContent=inShop?'ねこ宿＆つりぐ屋':pl.y>=4096?'南の大陸':pl.x>=10400?'最東端の岬':pl.x>=8960?'東大陸':pl.x<640?'猫の村':pl.x<960?'ひだまり草原':pl.x<1280?'ささやきの森':pl.x>=3584?(pl.y<900?'風見の大草原':pl.y<1450?'古樹の森':'南の珊瑚浜'):pl.x>=2560?(pl.y<520?'風車高原':pl.y<1040?'三日月沼':'竜骨海岸'):pl.y<320?'風わたる湿原':pl.y<640?'水晶湖':pl.y<880?'星降る入江':'南の大河';mapDraw(mg,160,64,Math.min(160/TW,64/TH),0,0)}if(fmOpen)mapDraw(fg_,fmc.width,fmc.height,fmS,fmX,fmY);
 function drawFish_(){const F=fs,tp=rodTip(),X=a=>a-cx,Y=a=>a-cy;let ex,ey,fp=null;const ox=pl.x-cx,oy=pl.y-5-cy;
   if(F.ph=='cast'){const u=Math.min(1,F.t/.6);ex=F.from.x+(F.tgt.x-F.from.x)*u;ey=F.from.y+(F.tgt.y-F.from.y)*u-Math.sin(u*PI)*22;F.bx=ex;F.by=ey}
   else if(F.ph=='fight'){const u=Math.max(-.1,1-F.dist/60);fp={x:F.tgt.x+(F.edge.x-F.tgt.x)*u+F.nx*F.lat,y:F.tgt.y+(F.edge.y-F.tgt.y)*u+F.ny*F.lat};if(F.jumpT>0)fp.y-=Math.sin((0.7-F.jumpT)/0.7*PI)*16;ex=fp.x;ey=fp.y;if((F.dp||F.jumpT>0)&&Math.random()<.5)PR.push({x:ex,y:ey,vx:(Math.random()-.5)*50,vy:-30-Math.random()*30,l:.5})}
@@ -8236,7 +8405,7 @@ function drawStory(){if(!story)return;const sc=story.scenes[Math.min(story.i,sto
  line.split('\n').forEach((ln,ix)=>txt(ln,bx+18,by+16+ix*26,'#fff8e6',15));
  txt('A / タップ：つぎへ　　B：スキップ',bx+bw-12,by+bh-22,'#9fb7d8',10,'right');
 }
-function begin(ld,slotIndex=0,recOverride=null){ac();bgmInit();if(!recOverride)activeSaveSlot=slotIndex;S=newS();let loaded=null;if(ld){const rec=recOverride||readSlot(slotIndex);if(rec){loaded=rec;Object.assign(S,rec.game)}else if(slotIndex===0){try{Object.assign(S,JSON.parse(localStorage.getItem(SK)))}catch(e){}}}if(ld&&!Array.isArray(S.boatOwned)&&(!loaded||!loaded.savedAt||loaded.savedAt<1796736600000)){S.boatOwned=[0];S.boatTier=0}if(ld&&loaded&&loaded.game&&!Array.isArray(loaded.game.travelUnlocked)){S.travelUnlocked=['猫の村'];const mpx=loaded.player?Number(loaded.player.x)||320:320,mpy=loaded.player?Number(loaded.player.y)||248:248;let bn=null,bd=Infinity;for(const p of TRAVEL_POINTS){const dd=(p[1]-mpx)**2+(p[2]-mpy)**2;if(dd<bd){bd=dd;bn=p[0]}}if(bn&&bn!=='猫の村')S.travelUnlocked.push(bn)}tod=S.tod;if(!['standard','mash','timing','auto'].includes(S.fishingMode))S.fishingMode='standard';if(!Array.isArray(S.bait))S.bait=[8,0,0];S.bait=BAITS.map((_,i)=>Math.max(0,Number(S.bait[i])||0));if(!Number.isInteger(S.tackle)||!TACKLES[S.tackle])S.tackle=0;if(!METHODS.some(v=>v[1]===S.method))S.method='float';if(!Number.isInteger(S.rod)||!RODS[S.rod])S.rod=0;if(!Array.isArray(S.ownedRods))S.ownedRods=Array.from({length:(S.rod||0)+1},(_,i)=>i);S.ownedRods=[...new Set([0,...S.ownedRods.filter(i=>Number.isInteger(i)&&RODS[i])])];if(!S.ownedRods.includes(S.rod))S.ownedRods.push(S.rod);if(!Number.isInteger(S.sel)||!BAITS[S.sel])S.sel=0;if(!Array.isArray(S.sp))S.sp=[];if(typeof S.instantCatch!=='boolean')S.instantCatch=true;ensureNpcQuests();ensureFishingLevel(ld,ld&&(!loaded||!loaded.game||loaded.game.fishSystemV!==2));ensureRPG();if(!Array.isArray(S.party))S.party=PARTY.map(a=>({...a,p:[...a.p]}));S.party.forEach((a,i)=>{a.x=320-(i+1)*24;a.y=248+(i+1)*10});EX.fill(0);const _exOk=S.ex&&S.ex.length===EX.length;for(let i=0;i<EX.length;i++)EX[i]=_exOk&&S.ex[i]=='1'?1:0;S.v=2;uiApply();$('mm').style.display='block';pl=loaded&&loaded.player?{x:Number(loaded.player.x)||320,y:Number(loaded.player.y)||292,d:Number.isInteger(loaded.player.d)?loaded.player.d:2}:{x:320,y:292,d:2};if(!loaded||(!loaded.inShop&&pl.x>=296&&pl.x<=344&&pl.y>=238&&pl.y<=276)){pl.x=HOME.x;pl.y=HOME.y;pl.d=HOME.d}const spawn=nearestLand(pl.x,pl.y,30);pl.x=spawn.x;pl.y=spawn.y;S.hp=Math.max(1,Math.min(100,Number(S.hp)||100));S.boat=false;swimming=false;waterEntryPending=false;time=loaded&&Number.isFinite(loaded.time)?loaded.time:0;inShop=loaded&&loaded.inShop!==undefined?loaded.inShop:(pl.x>=14&&pl.x<=242&&pl.y>=56&&pl.y<=190);mode='play';fieldBattle=null;fieldMonsters=createFieldMonsters();$('title').style.display='none';if(S.tour){S.tour=null;$('tm').style.display='none'}
+function begin(ld,slotIndex=0,recOverride=null){ac();bgmInit();if(!recOverride)activeSaveSlot=slotIndex;S=newS();let loaded=null;if(ld){const rec=recOverride||readSlot(slotIndex);if(rec){loaded=rec;Object.assign(S,rec.game)}else if(slotIndex===0){try{Object.assign(S,JSON.parse(localStorage.getItem(SK)))}catch(e){}}}if(ld&&!Array.isArray(S.boatOwned)&&(!loaded||!loaded.savedAt||loaded.savedAt<1796736600000)){S.boatOwned=[0];S.boatTier=0}if(ld&&loaded&&loaded.game&&!Array.isArray(loaded.game.travelUnlocked)){S.travelUnlocked=['猫の村'];const mpx=loaded.player?Number(loaded.player.x)||320:320,mpy=loaded.player?Number(loaded.player.y)||248:248;let bn=null,bd=Infinity;for(const p of TRAVEL_POINTS){const dd=(p[1]-mpx)**2+(p[2]-mpy)**2;if(dd<bd){bd=dd;bn=p[0]}}if(bn&&bn!=='猫の村')S.travelUnlocked.push(bn)}tod=S.tod;if(!['standard','mash','timing','auto'].includes(S.fishingMode))S.fishingMode='standard';if(!Array.isArray(S.bait))S.bait=[8,0,0];S.bait=BAITS.map((_,i)=>Math.max(0,Number(S.bait[i])||0));if(!Number.isInteger(S.tackle)||!TACKLES[S.tackle])S.tackle=0;if(!METHODS.some(v=>v[1]===S.method))S.method='float';if(!Number.isInteger(S.rod)||!RODS[S.rod])S.rod=0;if(!Array.isArray(S.ownedRods))S.ownedRods=Array.from({length:(S.rod||0)+1},(_,i)=>i);S.ownedRods=[...new Set([0,...S.ownedRods.filter(i=>Number.isInteger(i)&&RODS[i])])];if(!S.ownedRods.includes(S.rod))S.ownedRods.push(S.rod);if(!Number.isInteger(S.sel)||!BAITS[S.sel])S.sel=0;if(!Array.isArray(S.sp))S.sp=[];if(typeof S.instantCatch!=='boolean')S.instantCatch=true;ensureNpcQuests();ensureFishingLevel(ld,ld&&(!loaded||!loaded.game||loaded.game.fishSystemV!==2));ensureRPG();if(!Array.isArray(S.party))S.party=PARTY.map(a=>({...a,p:[...a.p]}));S.party.forEach((a,i)=>{a.x=320-(i+1)*24;a.y=248+(i+1)*10});EX.fill(0);window.__exVer=(window.__exVer||0)+1;window.__exDirty=[];try{for(const k in __mapSlots)__mapSlots[k].ver=-2}catch(e){}const _exOk=S.ex&&S.ex.length===EX.length;for(let i=0;i<EX.length;i++)EX[i]=_exOk&&S.ex[i]=='1'?1:0;S.v=2;uiApply();$('mm').style.display='block';pl=loaded&&loaded.player?{x:Number(loaded.player.x)||320,y:Number(loaded.player.y)||292,d:Number.isInteger(loaded.player.d)?loaded.player.d:2}:{x:320,y:292,d:2};if(!loaded||(!loaded.inShop&&pl.x>=296&&pl.x<=344&&pl.y>=238&&pl.y<=276)){pl.x=HOME.x;pl.y=HOME.y;pl.d=HOME.d}const spawn=nearestLand(pl.x,pl.y,30);pl.x=spawn.x;pl.y=spawn.y;S.hp=Math.max(1,Math.min(100,Number(S.hp)||100));S.boat=false;swimming=false;waterEntryPending=false;time=loaded&&Number.isFinite(loaded.time)?loaded.time:0;inShop=loaded&&loaded.inShop!==undefined?loaded.inShop:(pl.x>=14&&pl.x<=242&&pl.y>=56&&pl.y<=190);mode='play';fieldBattle=null;fieldMonsters=createFieldMonsters();$('title').style.display='none';if(S.tour){S.tour=null;$('tm').style.display='none'}
  if(!ld)startStory(()=>say(['（画面タップ・スワイプで移動／ファイトは左右ボタン、PCはA/D／長押しでリール）','仲間のタマとスズが一緒に旅をするにゃ！ メニューの「なかまたち」で確認できるよ。', '森の奥（東の道の先）に不思議の迷宮の入口があるにゃ。', '赤い屋根の釣具屋は、南側の扉に向かって歩くと自動で入れるにゃ。店から出る時も南側の扉に向かって歩くだけで外へ出られるにゃ。','わからない ことは ショップ前の「ものしりハカセ」に きくにゃ！ 右上の ミニマップを タップすると ちずが ひらくにゃ。','🎣 魚を釣ると釣りレベルが上がり、新しい釣り方や釣り場が解放されるにゃ。メニューの「釣りレベル」で確認できるよ。','📖 物語の目標：「はじまりの一匹」せせらぎ川で 魚を 1匹 釣ろう！']))}
 
 
