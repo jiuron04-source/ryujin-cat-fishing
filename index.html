@@ -239,13 +239,24 @@ canvas{}/*hqGraphics: 全画面CSSフィルターは毎フレーム重いので�
 @media(max-width:560px){#menu.big-menu button.menu-entry{min-height:58px}}
 /* スマホ画面整理: クエストのポップアップは出さない（詳細はメニューから） */
 #questTracker{display:none!important}
-#rotateGate{display:none;position:fixed;inset:0;z-index:10006;background:linear-gradient(160deg,#0b1830,#17456f);color:#fff6d6;align-items:center;justify-content:center;text-align:center;padding:24px;box-sizing:border-box;font-family:'Yu Gothic','Hiragino Maru Gothic ProN','Meiryo',sans-serif}
-#rotateGate .rg-in{max-width:420px}
-#rotateGate .rg-icon{font-size:64px;line-height:1.2;animation:rgTurn 1.6s ease-in-out infinite}
-#rotateGate .rg-title{font-size:24px;font-weight:900;margin:10px 0 8px}
-#rotateGate .rg-sub{font-size:15px;line-height:1.7;opacity:.92}
-@keyframes rgTurn{0%,100%{transform:rotate(0)}50%{transform:rotate(90deg)}}
-@media(pointer:coarse) and (orientation:portrait) and (max-width:900px){#rotateGate{display:flex}}
+/* スマホ縦画面でもそのまま遊べる。HUD・ミニマップ・会話・釣りゲージとA/Bボタンを被らせない */
+@media(pointer:coarse) and (orientation:portrait){
+#hud{left:6px;top:calc(6px + env(safe-area-inset-top,0px));gap:4px;max-width:calc(100vw - 126px)}
+#hud span{padding:2px 6px;font-size:11px}
+#hud #mu{min-width:36px;min-height:30px;padding:3px 6px}
+#mm{width:112px;height:45px;right:6px;top:calc(6px + env(safe-area-inset-top,0px))}
+#dstat{top:calc(60px + env(safe-area-inset-top,0px));right:6px}
+#dlgLogBtn{top:calc(60px + env(safe-area-inset-top,0px));right:8px}
+#dlgLogView{inset:3% 3%}
+#msg{bottom:calc(96px + env(safe-area-inset-bottom,0px));width:min(94vw,540px)}
+#menu{max-height:90dvh}
+#menu.battle-menu{bottom:calc(10px + env(safe-area-inset-bottom,0px));width:min(97vw,500px);max-height:42dvh}
+.menu-desc{right:6px;width:min(44vw,190px);font-size:12px}
+#fmw{inset:2% 2%;padding:4px}#fm{height:calc(100% - 40px)}#fmb{margin-top:4px}#fmb button{padding:5px 14px}#fmw #fmx{top:calc(2% + 4px);left:calc(2% + 4px)}
+body.fishing #hud,body.fishing #mm,body.fishing #questTracker,body.fishing #fightArrow,body.fishing #fightHint,body.fishing #strafeL,body.fishing #strafeR{display:none!important}
+#fight{left:calc(8px + env(safe-area-inset-left,0px));right:auto;transform:none;top:calc(8px + env(safe-area-inset-top,0px));width:min(68vw,300px);padding:6px 10px;font-size:11px}
+#fight .br{height:11px;margin:2px 0 4px}#fh{font-size:13px;font-weight:700;line-height:1.35}
+}
 /* スマホではA/Bボタンを小さく */
 @media(pointer:coarse){#pad{gap:8px;right:10px;bottom:calc(10px + env(safe-area-inset-bottom,0px))}#pad b{width:48px;height:48px;font-size:18px;border-width:2px}#pad b:last-child{margin-bottom:18px}}
 @media(pointer:coarse) and (orientation:landscape) and (max-height:520px){#pad b{width:44px;height:44px;font-size:17px}#pad b:last-child{margin-bottom:14px}}
@@ -273,17 +284,21 @@ canvas{}/*hqGraphics: 全画面CSSフィルターは毎フレーム重いので�
 <style>#achToast{position:fixed;top:14px;left:50%;transform:translate(-50%,-90px);background:linear-gradient(180deg,#ffe9a8,#ffc93e);color:#4a3200;border:2px solid #a8730a;border-radius:12px;padding:10px 18px;font-weight:bold;font-size:15px;z-index:60;transition:transform .35s ease;box-shadow:0 4px 14px rgba(0,0,0,.35);pointer-events:none;text-align:center;max-width:92vw}#achToast.show{transform:translate(-50%,0)}</style><div id="hud"><span class="bx" id="gd"></span><span class="bx" id="cn"></span><span class="bx" id="clk"></span><span class="bx" id="tm" style="display:none"></span><span class="bx" id="zn"></span><span class="bx" id="hp">❤️ 100/100</span><button class="bx" id="mu" type="button" aria-label="音を消す" title="音 ON（タップでOFF）">🔊</button></div><button id="questTracker" type="button" aria-label="受注中クエストの詳細を表示"></button>
 <div id="fight" class="bx">ライン<div class="br"><i id="tn"></i></div>さかなの たいりょく<div class="br"><i id="st" style="background:#ff7aa8"></i></div>きょり<div class="br"><i id="pg" style="background:#40a8f0"></i></div><div id="fh"></div></div>
 <canvas id="mm" width="160" height="64"></canvas><div id="fmw" class="bx"><canvas id="fm"></canvas><div id="fmb"><button id="fz1">＋</button><button id="fz2">－</button><button id="fz3">現在地</button><button id="fmx">とじる</button></div></div><div id="msg" class="bx"></div><div id="menu" class="bx"></div><div id="monsterDexView"><div class="md-head" id="mdTitle"></div><canvas class="md-art" id="mdArt" width="144" height="144"></canvas><div class="md-info" id="mdInfo"></div><button id="mdClose">図鑑にもどる</button></div><div id="statusView"><div class="sv-head">🐾 レオぽんのステータス</div><div id="statusContent" class="sv-grid"></div><button id="statusClose">とじる</button></div><div id="inventoryView"><div class="iv-head">🎒 レオぽんのもちもの</div><div id="inventoryContent" class="iv-grid"></div><button id="inventoryClose">とじる</button></div><div id="fishDetailView"><div class="fd-head" id="fdTitle">🐟 魚の詳細</div><div id="fdContent" class="fd-grid"></div><div class="fd-desc" id="fdDescription"></div><div class="fd-actions"><button id="fdBack">図鑑にもどる</button><button id="fdClose">とじる</button></div></div><div id="pop" class="bx"></div>
-<div id="fightControls"><div id="fightArrow">🎣</div><div id="fightHint">A長押しでリールを巻く。張りすぎたら、はなして糸の力を逃がす</div></div><div id="stk"><i></i></div><div id="pad"><b data-k="sl" id="strafeL" style="display:none">◀</b><b data-k="sr" id="strafeR" style="display:none">▶</b><b data-k="b">B</b><b data-k="a">A</b></div><div id="rotateGate"><div class="rg-in"><div class="rg-icon">📱</div><div class="rg-title">横画面にしてね🐱</div><div class="rg-sub">このゲームはスマホでは横画面で遊ぶにゃ。<br>端末を横に向けると、そのまま続きが遊べるよ。</div></div></div><button id="dlgLogBtn" type="button">📜 ログ</button><div id="dlgLogView"><div class="dl-head">📜 会話の過去ログ</div><div id="dlgLogBody"></div><button id="dlgLogClose" type="button">とじる</button></div>
+<div id="fightControls"><div id="fightArrow">🎣</div><div id="fightHint">A長押しでリールを巻く。張りすぎたら、はなして糸の力を逃がす</div></div><div id="stk"><i></i></div><div id="pad"><b data-k="sl" id="strafeL" style="display:none">◀</b><b data-k="sr" id="strafeR" style="display:none">▶</b><b data-k="b">B</b><b data-k="a">A</b></div><button id="dlgLogBtn" type="button">📜 ログ</button><div id="dlgLogView"><div class="dl-head">📜 会話の過去ログ</div><div id="dlgLogBody"></div><button id="dlgLogClose" type="button">とじる</button></div>
 <div id="title"><video autoplay muted loop playsinline style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover" poster="assets/title_poster.webp" src="assets/asset_mp4_001.mp4"></video><button id="b1">はじめから</button><button id="b2">つづきから</button></div>
 <script defer src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
 <script>
 const $=id=>document.getElementById(id),PI=Math.PI,cv=$('c'),g=cv.getContext('2d');
 const isCoarsePointer=()=>!!(window.matchMedia&&matchMedia('(pointer:coarse)').matches);
-/* スマホは初期表示を大きめにする（横画面の高さ360〜430pxでzoom約1.05〜1.25）。
+/* スマホは初期表示を大きめにする（短辺360〜430pxでzoom約1.05〜1.25。縦横どちらでも同じ大きさ）。
    PCは従来通りzoom=.8の横に広い表示。ピンチ／ホイールで.8〜2.4まで変えられる。 */
 const defaultZoom=()=>isCoarsePointer()?Math.max(.95,Math.min(1.3,450/Math.max(320,Math.min(innerWidth||844,innerHeight||390)))):.8;
 let VW=1200,VH=675,zoom=defaultZoom(),RS=1;
-let _rsQueued=false;function rsSoon(){if(_rsQueued)return;_rsQueued=true;requestAnimationFrame(()=>{_rsQueued=false;rs()})}
+/* リサイズ予約。canvasのwidth/heightを変えると中身が消えるので、描画ループの後で
+   実行すると暗い背景だけのフレームが挟まってピンチ中に画面が暗く見える。
+   そのため予約だけしておき、ループ先頭のrsTick()でリサイズして同じフレームで描き直す。 */
+let _rsPending=false;function rsSoon(){_rsPending=true}
+function rsTick(){if(_rsPending){_rsPending=false;rs()}}
 /* ===== オプション（画質・音量）。localStorageに保存し、再読み込みしても維持する ===== */
 const QUALITY_LEVELS={
  low:{name:'低画質',rsCap:1,pxCap:518400,dprCap:1,pr3d:.75,smooth:'low',desc:'いちばん軽い'},
@@ -298,7 +313,7 @@ function applyQuality(){rs();try{if(typeof dungeon3DRenderer!=='undefined'&&dung
 function applyVolumes(){try{Object.values(BGM).forEach(a=>{if(a)a.volume=(a._baseVol!=null?a._baseVol:.5)*OPT.bgmVol})}catch(e){}if(typeof ACGain!=='undefined'&&ACGain)try{ACGain.gain.value=soundMuted?0:OPT.seVol}catch(e){}if(typeof encounterAudio!=='undefined'&&encounterAudio)try{encounterAudio.volume=.92*OPT.seVol}catch(e){}}
 // 論理画面960×540はそのまま、実描画だけ画面の実ピクセルに合わせて最大2倍まで上げる（3倍は重くて動きがカクつく）。
 // ドット絵の輪郭は補間なしで保持し、写真系の絵だけ各描画側で高品質補間する。
-function rs(){VH=Math.round(540/zoom);VW=Math.min(1920,Math.max(VH,Math.round(VH*innerWidth/innerHeight)));const _q=qualityDef(),_dpr=Math.min(window.devicePixelRatio||1,_q.dprCap),_css=Math.min(innerWidth/VW,innerHeight/VH);RS=Math.max(1,Math.min(_q.rsCap,_css*_dpr,Math.sqrt(_q.pxCap/(VW*VH))));RS=Math.max(1,Math.round(RS*4)/4);cv.width=Math.round(VW*RS);cv.height=Math.round(VH*RS);g.setTransform(RS,0,0,RS,0,0);g.imageSmoothingEnabled=false;try{g.imageSmoothingQuality=_q.smooth}catch(e){}}addEventListener('resize',rs);
+function rs(){_rsPending=false;const _base=Math.round(540/zoom),_asp=(innerWidth||1)/Math.max(1,innerHeight||1);if(isCoarsePointer()&&_asp<1){VW=_base;VH=Math.min(1920,Math.round(VW/_asp))}else{VH=_base;VW=Math.min(1920,Math.max(VH,Math.round(VH*_asp)))}const _q=qualityDef(),_dpr=Math.min(window.devicePixelRatio||1,_q.dprCap),_css=Math.min(innerWidth/VW,innerHeight/VH);RS=Math.max(1,Math.min(_q.rsCap,_css*_dpr,Math.sqrt(_q.pxCap/(VW*VH))));RS=Math.max(1,Math.round(RS*4)/4);const _cw=Math.round(VW*RS),_ch=Math.round(VH*RS);if(cv.width!==_cw)cv.width=_cw;if(cv.height!==_ch)cv.height=_ch;g.setTransform(RS,0,0,RS,0,0);g.imageSmoothingEnabled=false;try{g.imageSmoothingQuality=_q.smooth}catch(e){}}addEventListener('resize',rsSoon);
 /* 入力 */
 const K={u:0,d:0,l:0,r:0,a:0,b:0,c:0,sl:0,sr:0},joy={x:0,y:0};let P={};
 const press=(k,v)=>{if(v&&!K[k])P[k]=1;K[k]=v?1:0;ac()};
@@ -306,23 +321,7 @@ const KM={ArrowUp:'u',KeyW:'u',ArrowDown:'d',KeyS:'d',ArrowLeft:'l',KeyA:'l',Arr
 const keyOf=e=>KM[e.code]||KM[e.key];const kbHeld={};const gpHeld=()=>window.__gpKeys||{};window.__kbHeld=kbHeld;
 addEventListener('keydown',e=>{const t=e.target;if(t&&(t.tagName==='INPUT'||t.tagName==='TEXTAREA'))return;const k=keyOf(e);if((e.code==='ArrowLeft'||e.code==='ArrowRight')&&mode==='dungeon'&&dungeon&&!dungeon.battle&&!dungeon.shoot&&!(typeof fs!=='undefined'&&fs)){e.preventDefault();const sk=e.code==='ArrowLeft'?'sl':'sr';kbHeld[sk]=1;press(sk,1);return}if(k){e.preventDefault();kbHeld[k]=1;press(k,1)}});addEventListener('keyup',e=>{const k=keyOf(e);const rel=x=>{kbHeld[x]=0;if(!gpHeld()[x])press(x,0)};if(k==='l')rel('sl');if(k==='r')rel('sr');if(k)rel(k)});
 document.querySelectorAll('[data-k]').forEach(el=>{const k=el.dataset.k;el.addEventListener('pointerdown',e=>{e.preventDefault();press(k,1)});['pointerup','pointerleave','pointercancel'].forEach(t=>el.addEventListener(t,()=>{if(!kbHeld[k]&&!gpHeld()[k])press(k,0)}))});
-/* スマホは横画面で遊ぶ: 最初のタップで全画面＋横向き固定を試みる（iOS等で効かない場合は縦画面の回転案内が出る） */
-let _landscapeTryAt=0;
-function tryLandscapeLock(){
- try{
-  if(!(window.matchMedia&&matchMedia('(pointer:coarse)').matches))return;
-  if(innerWidth>=innerHeight)return; /* すでに横画面なら全画面へ引き戻さない */
-  const now=Date.now();if(now-_landscapeTryAt<2000)return;_landscapeTryAt=now;
-  const lock=()=>{try{const p=screen.orientation&&screen.orientation.lock&&screen.orientation.lock('landscape');if(p&&p.catch)p.catch(()=>{})}catch(e){}};
-  const el=document.documentElement;
-  if(el.requestFullscreen&&!document.fullscreenElement){
-   let pr;try{pr=el.requestFullscreen({navigationUI:'hide'})}catch(e){pr=null}
-   if(pr&&pr.then)pr.then(lock).catch(()=>{try{const p2=el.requestFullscreen();if(p2&&p2.then)p2.then(lock).catch(lock);else lock()}catch(e){lock()}});
-   else lock();
-  }else lock();
- }catch(e){}
-}
-document.addEventListener('pointerdown',tryLandscapeLock,true);
+/* スマホは縦画面・横画面のどちらでも遊べる（向き固定はしない） */
 /* ===== ゲームパッド対応（XBOXコントローラー等・標準マッピング） ===== */
 (function(){
  try{const stTag=document.createElement('style');stTag.textContent='.menu-entry.gp-sel,#title button.gp-sel{outline:3px solid #ffd94d!important;outline-offset:-3px;background:rgba(255,217,77,.30)!important}';(document.head||document.body).appendChild(stTag)}catch(_){}
@@ -1674,7 +1673,7 @@ function sayAs(name,l,cb){
 function adv(){if(!dlg)return;if(++dlg.i>=dlg.l.length){const c=dlg.cb;dlg=null;$('msg').style.display='none';c&&c()}else dlgRender()}
 // メッセージ表示中は画面のどこをタップしても次へ進み、背後の操作は発生させない
 $('msg').onclick=e=>{e.stopPropagation()};
-document.addEventListener('pointerdown',e=>{if(!dlg||dlgLogOpen)return;if(e.target&&e.target.closest&&e.target.closest('#mu,#dlgLogBtn,#dlgLogView,#rotateGate'))return;e.preventDefault();e.stopImmediatePropagation();adv()},true);
+document.addEventListener('pointerdown',e=>{if(!dlg||dlgLogOpen)return;if(e.target&&e.target.closest&&e.target.closest('#mu,#dlgLogBtn,#dlgLogView'))return;e.preventDefault();e.stopImmediatePropagation();adv()},true);
 let menuMapWasVisible=false;
 function closeMenu(force){if(menuNoClose&&!force)return false;menuNoClose=false;menu=null;$('menu').classList.remove('smartphone-menu');$('menu').classList.remove('big-menu');document.querySelectorAll('.menu-desc').forEach(e=>e.remove());$('menu').style.display='none';if(menuMapWasVisible){$('mm').style.display='block'}menuMapWasVisible=false;return true}
 const ITEM_DESC={'薬草':'味方1人のHPを35回復','小さな回復薬':'味方1人のHPを18回復','上級薬草':'味方1人のHPを90回復','特大回復薬':'味方1人のHPを全回復','ねこまんま':'全員のHP+15・満腹度+30','仲間たちのごちそう':'全員のHP+25・満腹度全快','大きな焼き魚':'満腹度+35','毒消し草':'毒を治す','目薬草':'目くらましを治す','聖水':'全員の状態異常を治す','万能治療結晶':'全員の状態異常を治す','魔力草':'レオぽんのMP+15','濃縮魔力薬':'MP+30','魔力回復薬':'レオぽんのMP+50（仲間はSP+28）','特大魔力回復薬':'レオぽんのMP+150（仲間はSP+80）','魔力結晶':'MP+40','復活の実':'倒れた仲間を復活','ねこ爆弾':'周囲の敵に60ダメージ','大ねこ爆弾':'周囲の敵に180ダメージ','煙玉':'魔物の動きを止める','魔物よけの香':'魔物が襲ってこなくなる','帰還の羽':'この階の出口前へ移動','転移の巻物':'迷宮内のどこかへ転移','迷宮透視の水晶':'この階の地図が見える','松明':'7×7マスを照らす（脱出まで）','ランタン':'9×9マスを照らす（燃料1個消費）','ランタン燃料':'ランタン点灯に1個使う','睡眠よけのお守り':'眠り攻撃を1回自動で防ぐ','寝袋':'HP・MPを40%回復して休む','テント':'HP・MPを全回復して休む'};function menuDescFor(label){if(!label)return'';const s=String(label);let best='',bestLen=0;if(typeof SKILL_DEFS!=='undefined')for(const name in SKILL_DEFS){if((s.startsWith(name)||s.includes(name+'（')||s.includes(name+' '))&&name.length>bestLen){best=SKILL_DEFS[name][4]||'';bestLen=name.length}}if(typeof itemDetailForLabel==='function'){const r=itemDetailForLabel(s);if(r&&r[0]>bestLen)best=r[1]}if(!best)for(const name in ITEM_DESC){if(s.includes(name)&&name.length>bestLen){best=ITEM_DESC[name];bestLen=name.length}}return best}
@@ -4878,14 +4877,15 @@ function drawTurnBattle(){
  const bossBg=T.foes.some(e=>e.boss);
  drawBattleBg(bossBg);
  const alive=T.foes.filter(e=>e.hp>0);
- alive.slice().sort((a,b)=>(b.row||0)-(a.row||0)).forEach((e)=>{const [x,y]=tbFoePos(e);const im=e.dragonFish?fishFightArtImage(e.fishId):monsterArtImage(e.artKind||e.kind);const sz=e.dragonFish?300:e.boss?308:e.elite?220:128*(DQ_ROW_SCALE[e.row||0]||1);
+ alive.slice().sort((a,b)=>(b.row||0)-(a.row||0)).forEach((e)=>{const [x,y]=tbFoePos(e);const im=e.dragonFish?fishFightArtImage(e.fishId):monsterArtImage(e.artKind||e.kind);const _tbScale=Math.max(.55,Math.min(1,VW/900)),sz=(e.dragonFish?300:e.boss?308:e.elite?220:128*(DQ_ROW_SCALE[e.row||0]||1))*_tbScale;
   if(im){const iw=sz*im.width/im.height,sa=e._spawnT?time-e._spawnT:9,pop=sa>=.45&&sa<.75?1+Math.sin((sa-.45)/.3*Math.PI)*.18:1;g.save();if(sa<.45){g.filter='brightness(0) invert(1)';g.globalAlpha=.95}const br=pop*(1+Math.sin(time*2.6+(e._ph||(e._ph=Math.random()*6.28)))*0.025);g.drawImage(im,x-iw*br/2+Math.sin(time*2.2+(e._ph||0))*5,y-sz*br/2+Math.sin(time*2.8+(e._ph||0))*6,iw*br,sz*br);g.restore();if(sa>=.45&&sa<.75){g.save();g.strokeStyle='rgba(255,240,180,'+(1-(sa-.45)/.3)+')';g.lineWidth=3;g.beginPath();g.ellipse(x,y+sz/2+6,iw*.62,14,0,0,6.283);g.stroke();g.restore()}}else drawDungeonMonster(e,x,y+28);
   nameTxt(e.name,x,y+sz/2+7,e.boss?'#ffd94a':'#ffffff',e.boss?18:16,'center');
-  const bw=e.boss?200:110,bh=e.boss?12:8;g.fillStyle=e.boss?'#3a2a08':'rgba(0,0,0,.6)';g.fillRect(x-bw/2,y+sz/2+26,bw,bh);if(e.boss){g.strokeStyle='#ffcf3f';g.lineWidth=2;g.strokeRect(x-bw/2,y+sz/2+26,bw,bh);g.lineWidth=1}g.fillStyle=e.boss?'#ffcf3f':(e.hp/e.max>.3?'#5ad35a':'#e84a4a');g.fillRect(x-bw/2+1,y+sz/2+27,(bw-2)*Math.max(0,e.hp/e.max),bh-2);});
- g.fillStyle='rgba(8,12,28,.85)';g.fillRect(30,266,VW-60,76);g.strokeStyle='#8a7a4a';g.strokeRect(30,266,VW-60,76);
- T.log.slice(-4).forEach((ln,i)=>txt(ln,44,286+i*17,'#ffe9b0',14,'l'));drawDqFx();drawBanner();
- const many=T.party.length>3,pw3=(VW-48)/3,pw=(VW-48)/3;
- T.party.forEach((a,i)=>{const x=many?24+(i%3)*pw3:24+i*pw,y=many?350+((i/3)|0)*94:356,w=(many?pw3:pw)-8,h=many?88:150;
+  const bw=Math.min(e.boss?200:110,VW*.42),bh=e.boss?12:8;g.fillStyle=e.boss?'#3a2a08':'rgba(0,0,0,.6)';g.fillRect(x-bw/2,y+sz/2+26,bw,bh);if(e.boss){g.strokeStyle='#ffcf3f';g.lineWidth=2;g.strokeRect(x-bw/2,y+sz/2+26,bw,bh);g.lineWidth=1}g.fillStyle=e.boss?'#ffcf3f':(e.hp/e.max>.3?'#5ad35a':'#e84a4a');g.fillRect(x-bw/2+1,y+sz/2+27,(bw-2)*Math.max(0,e.hp/e.max),bh-2);});
+ const _tbPort=VH>VW*1.15,_tbLogY=_tbPort?Math.round(VH*.34):266;
+ g.fillStyle='rgba(8,12,28,.85)';g.fillRect(30,_tbLogY,VW-60,76);g.strokeStyle='#8a7a4a';g.strokeRect(30,_tbLogY,VW-60,76);
+ T.log.slice(-4).forEach((ln,i)=>txt(ln,44,_tbLogY+20+i*17,'#ffe9b0',14,'l'));drawDqFx();drawBanner();
+ const many=T.party.length>3||_tbPort,_tbCols=_tbPort?2:3,pw3=(VW-48)/_tbCols,pw=(VW-48)/_tbCols;
+ T.party.forEach((a,i)=>{const x=many?24+(i%_tbCols)*pw3:24+i*pw,y=_tbPort?Math.round(VH*.46)+((i/_tbCols)|0)*112:(many?350+((i/3)|0)*94:356),w=(many?pw3:pw)-8,h=_tbPort?104:(many?88:150);
   const cur=T.phase==='input'&&T.idx===i&&tbHp(a)>0;
   g.fillStyle=tbHp(a)<=0?'rgba(30,30,40,.92)':'rgba(16,24,52,.92)';g.fillRect(x,y,w,h);
   g.strokeStyle=cur?'#ffd94a':'#5a6a9a';g.lineWidth=cur?3:1.5;g.strokeRect(x,y,w,h);g.lineWidth=1;
@@ -5510,7 +5510,7 @@ function drawBoard(){
   txt('輪が金色の円に重なったらA！',cx,cy+62,'#fff',16,'center');
  }
  g.fillStyle='rgba(0,0,0,.6)';g.fillRect(VW/2-104,78,208,14);g.fillStyle=D.ki>=100?'#ffd23e':'#ff8a3e';g.fillRect(VW/2-100,80,200*D.ki/100,10);txt(D.ki>=100?'🐉 気合MAX！ 待機中にAで必殺・竜神斬り':'気合 '+D.ki,VW/2,106,'#ffe7c9',11,'center');txt(D.msg,VW/2,64,'#fff',15,'center');
- txt('攻めは針、守りは輪。タイミングでA！　Bで切り上げる',VW/2,VH-18,'#ffe7c9',11,'center');
+ txt('攻めは針、守りは輪。タイミングでA！　Bで切り上げる',VW/2,VH>VW*1.15?VH-104:VH-18,'#ffe7c9',11,'center');
 }
 /* ===== 海の楽しみ：漂流物/渦潮/無人島/クジラ/隠れ家/船カスタム/船員/船倉 ===== */
 let seaDrift=[],seaDriftT=8,whaleRide=null;
@@ -5715,8 +5715,9 @@ function drawSea(){
  bar(VW/2-110,34,220,B.ehp,B.emax,'#ff6a6a',(B.kind==='navy'?'⚓ 海軍軍艦':B.kind==='coast'?'🚨 海上保安庁艦隊':B.kind==='pirate'?'海賊船':'漁師船')+' '+Math.max(0,Math.ceil(B.ehp))+'/'+B.emax);
  bar(16,VH-34,190,hullNow(),hullMax(),'#6aff8a','船体 '+Math.ceil(hullNow())+'/'+hullMax());
  txt(B.msg,VW/2,58,'#fff',13,'center');
- const sw=seaWeapon();g.fillStyle='rgba(0,0,0,.62)';g.fillRect(VW/2-205,VH-56,410,23);txt('武器：'+sw.icon+' '+sw.name+'（'+sw.how+'）　B→武器切り替え',VW/2,VH-51,'#fff2b0',12,'center');
- txt('←→移動　Bでコマンド　弾薬 🪨'+ammo().stone+' 🔫'+ammo().gun+' 💣'+ammo().cannon,VW/2,VH-16,'#dff2ff',11,'center');
+ const sw=seaWeapon();const _seaPort=VH>VW*1.15,_seaW=Math.min(410,VW-32),_seaY=_seaPort?VH-150:VH-56;g.fillStyle='rgba(0,0,0,.62)';
+ g.fillRect(VW/2-_seaW/2,_seaY,_seaW,23);txt('武器：'+sw.icon+' '+sw.name+'（'+sw.how+'）　B→武器切り替え',VW/2,_seaY+5,'#fff2b0',12,'center');
+ txt('←→移動　Bでコマンド　弾薬 🪨'+ammo().stone+' 🔫'+ammo().gun+' 💣'+ammo().cannon,VW/2,_seaPort?VH-116:VH-16,'#dff2ff',11,'center');
 }
 
 function seaWin(){
@@ -5804,8 +5805,9 @@ function drawChase(){
  g.fillStyle='rgba(0,0,0,.45)';g.fillRect(10,10,250,54);
  txt('🏃 逃走劇！ あと'+remain.toFixed(1)+'秒',20,30,'#fff',16,'l');
  txt('❤️'.repeat(Math.max(0,C.hp))+'🖤'.repeat(3-Math.max(0,C.hp))+'　'+phase,20,54,'#fff',16,'l');
- g.fillStyle='#333';g.fillRect(VW/2-110,VH-26,220,12);
- g.fillStyle='#ffd54f';g.fillRect(VW/2-110,VH-26,220*Math.min(1,C.t/C.dur),12);
+ const _chaseY=VH>VW*1.15?VH-104:VH-26;
+ g.fillStyle='rgba(0,0,0,.6)';g.fillRect(VW/2-110,_chaseY,220,12);
+ g.fillStyle='#ffd54f';g.fillRect(VW/2-110,_chaseY,220*Math.min(1,C.t/C.dur),12);
 }
 function endFish(m){fs=null;fishFightVideoTick();$('fight').style.display='none';zoom=defaultZoom();rs();if(ferryFishing){ferryFishing=false;if(ferryOrigin){pl.x=ferryOrigin.x;pl.y=ferryOrigin.y;pl.d=ferryOrigin.d}ferryOrigin=null;mode='play'}else if(dungeonFishing&&dungeon){dungeonFishing=false;if(dungeonFishingOrigin){pl.x=dungeonFishingOrigin.x;pl.y=dungeonFishingOrigin.y;pl.d=dungeonFishingOrigin.d}dungeonFishingOrigin=null;mode='dungeon'}else mode='play';bp(200,.25);if(m)say(m)}
 function land(){const f=FISH[fs.id],l=fs.len,nw=!S.rec[fs.id],isRecord=!nw&&l>S.rec[fs.id],instant=!!fs.instantCatch;if(!instant)wearLine(.15+(fs.str||3)*.06);
@@ -9054,7 +9056,7 @@ function drawShootBattle(){
  for(const a of sh.allies){if(shootAllyHp(a)<=0)continue;g.fillStyle=a===me?'#ffd94d':'#57e389';g.beginPath();g.arc(mx+a.x/sh.W*mw,my+a.y/sh.H*mh,a===me?4:3,0,PI*2);g.fill()}
  txt('全体マップ',mx,my+mh+5,'#cfe8ff',8,'left');
  // HUD
- const panelW=Math.min(430,VW-16);
+ const panelW=Math.min(430,VH>VW*1.15?VW-150:VW-16);
  g.fillStyle='rgba(10,16,30,.84)';g.fillRect(8,VH-62,panelW,54);
  txt('▶ 操作中 '+me.name+'　残り敵 '+sh.list.length+'　C／Bメニューで猫切替'+(me.specialShots&&me.specialShots.length?'　✨次のショット：'+me.specialShots[0].label:''),14,VH-58,'#ffd94d',10,'left');
  sh.allies.forEach((a,i)=>{
@@ -9063,7 +9065,7 @@ function drawShootBattle(){
   g.fillStyle='#0d2b16';g.fillRect(x,y+11,86,5);
   g.fillStyle=a===me?'#ffd94d':'#57e389';g.fillRect(x,y+11,Math.round(86*Math.max(0,shootAllyHp(a))/shootAllyMax(a)),5);
  });
- drawBuffIcons(me.name,Math.min(VW-90,panelW+18),VH-58,24);
+ drawBuffIcons(me.name,VH>VW*1.15?14:Math.min(VW-90,panelW+18),VH>VW*1.15?VH-92:VH-58,24);
   if(sh.touchMode){const r=cv.getBoundingClientRect();const toL=(cx,cy)=>[(cx-r.left)*(VW/Math.max(1,r.width)),(cy-r.top)*(VH/Math.max(1,r.height))];const stick=(o,c,col,label)=>{if(!o||!c)return;const [ox,oy]=toL(o[0],o[1]),[cx,cy]=toL(c[0],c[1]);g.save();g.strokeStyle=col;g.lineWidth=3;g.globalAlpha=.75;g.beginPath();g.arc(ox,oy,42,0,PI*2);g.stroke();g.fillStyle=col;g.beginPath();g.arc(cx,cy,17,0,PI*2);g.fill();g.globalAlpha=1;txt(label,ox,oy-52,col,10,'center');g.restore()};stick(typeof so!=='undefined'?so:null,(typeof sid!=='undefined'&&sid!==null&&PT.get(sid))?[PT.get(sid)[0],PT.get(sid)[1]]:null,'#9ad8ff','移動');stick(typeof shootAimOrigin!=='undefined'?shootAimOrigin:null,typeof shootAimCur!=='undefined'?shootAimCur:null,'#ffd94d','照準＋発射')}
   txt(sh.touchMode?'左ドラッグ：移動　右ドラッグ：照準＋発射　B：コマンド':'移動：スティック／WASD　照準：マウス・右側ドラッグ・Q/E　発射：A長押し',Math.round(VW/2),8,'#eaf6ff',sh.touchMode?11:9,'center');
  if(dungeonMsg)txt(dungeonMsg,Math.round(VW/2),VH-82,'#ffe9a8',10,'center');
@@ -10283,7 +10285,7 @@ const DQ_ROW_Y=[.62,.40,.20],DQ_ROW_SCALE=[1,.8,.62];
 function dqEnemyPos(e){const sl=dqFoeSlot(e);const sp=Math.min(.088,.52/Math.max(1,sl.n));return[e.dragonFish?VW*.63:e.boss?VW*.72:VW*(.72+(sl.j-(sl.n-1)/2)*sp),VH*DQ_ROW_Y[sl.row]-30]}
 function dqFoeEffRow(e){const foes=(dungeon&&dungeon.turn&&dungeon.turn.foes)||(dungeon&&dungeon.battleEnemies)||[];let eff=0;for(let r=0;r<(e.row||0);r++)if(foes.some(f=>f.hp>0&&(f.row||0)===r))eff++;return eff}
 function dqFoeCantReach(e){return !dqIsRangedFoe(e)&&dqFoeEffRow(e)>0}
-function tbFoePos(e){const sl=dqFoeSlot(e);const sp=Math.min(.115,.72/Math.max(1,sl.n));return[e.boss?VW*.5:VW*(.5+(sl.j-(sl.n-1)/2)*sp),150-sl.row*44]}
+function tbFoePos(e){const sl=dqFoeSlot(e);const sp=Math.min(.115,.72/Math.max(1,sl.n));const port=VH>VW*1.15;return[e.boss?VW*.5:VW*(.5+(sl.j-(sl.n-1)/2)*sp),port?Math.round(VH*.19)-sl.row*54:150-sl.row*44]}
 function dqPartyYFrac(i,n){if(n<=3)return[.28,.44,.60][i]||.6;return .16+i*(.62/(n-1))}
 function dqEnemyPosOld(e){const alive=(dungeon.battleEnemies||[]).filter(x=>x.hp>0);let j=alive.indexOf(e);if(j<0)j=0;j=Math.min(5,j);return[VW*DQ_EPOS[j][0],VH*DQ_EPOS[j][1]-30]}
 function dqPartyPos(idx){const n=1+((typeof S!=='undefined'&&S.party)||[]).length;return[VW*.19,VH*dqPartyYFrac(Math.max(0,idx),n)]}
@@ -10926,9 +10928,9 @@ function drawDQBattleScene(){
   if(a.hp<=0)txt('ひんし',cxp,cyp+5,'#ff7777',7,'center');
  });
  // FF式ステータスウィンドウ (画面下部の青ウィンドウに全員のHP/MPを表示)
- {const wy=VH-52,grad=g.createLinearGradient(0,wy,0,VH);grad.addColorStop(0,'#1d3176');grad.addColorStop(1,'#0a1440');g.fillStyle=grad;g.fillRect(4,wy,VW-8,48);g.strokeStyle='#e8e8f0';g.lineWidth=2;g.strokeRect(5,wy+1,VW-10,46);g.lineWidth=1;
+ {const wy=VH-52,_dqW=VH>VW*1.15?VW-150:VW-8,grad=g.createLinearGradient(0,wy,0,VH);grad.addColorStop(0,'#1d3176');grad.addColorStop(1,'#0a1440');g.fillStyle=grad;g.fillRect(4,wy,_dqW,48);g.strokeStyle='#e8e8f0';g.lineWidth=2;g.strokeRect(5,wy+1,_dqW-2,46);g.lineWidth=1;
  const members=[{name:'レオぽん',hp:S.rpg.hp,max:S.rpg.max,sub:`MP ${S.rpg.mp}/${S.rpg.maxMp||20}`},...S.party.map(a=>({name:a.name,hp:a.hp,max:a.max,sub:`技 ${a.sp}/${a.maxSp}`}))];
- const cw=(VW-16)/members.length;
+ const cw=(_dqW-8)/members.length;
  members.forEach((a,i)=>{const x=8+i*cw,bw=cw-10;nameTxt(a.name,x+2,wy+3,a.hp>0?'#ffffff':'#ff8888',11,'left');g.fillStyle='#101827';g.fillRect(x+2,wy+17,bw,4);const dispB=(dqPBar&&dqPBar[i]!==undefined)?dqPBar[i]:a.hp;if(dispB>a.hp){g.fillStyle='#f2f5ff';g.fillRect(x+2,wy+17,Math.max(0,bw*dispB/a.max),4)}g.fillStyle=a.hp/a.max>.5?'#53d769':a.hp/a.max>.25?'#ffd34d':'#e6535b';g.fillRect(x+2,wy+17,Math.max(0,bw*a.hp/a.max),4);txt(`HP ${a.hp}/${a.max}`,x+2,wy+24,'#fff',7);txt(a.sub,x+2,wy+34,'#bcd2ff',7)});}
  // 敵は最大6匹を右側に並べる。HPバーも個別表示。
  enemies.slice().sort((a,b)=>(b.row||0)-(a.row||0)).forEach((e)=>{
@@ -10938,7 +10940,7 @@ function drawDQBattleScene(){
   const ht=time-(e._hitT||-9);let sq=1;if(ht<.25){px+=Math.round(Math.sin(ht/.25*Math.PI)*11);sq=1-Math.sin(ht/.25*Math.PI)*.09}
   const artImg=e.dragonFish?fishFightArtImage(e.fishId):monsterArtImage(e.artKind||e.kind);
   if(artImg){
-   const _maxW=e.dragonFish?VW*.72:Infinity,h=Math.round(Math.min(Math.min(VH*.82,(e.dragonFish?432:e.boss?184:e.elite?140:72*(DQ_ROW_SCALE[sl.row]||1)))*sq,_maxW*artImg.height/artImg.width)),w=h*artImg.width/artImg.height,bob=Math.round(Math.sin(time*3+sl.j*1.7)*2);
+   const _maxW=e.dragonFish?VW*.72:(VW<620?VW*(e.boss?.48:.34):Infinity),h=Math.round(Math.min(Math.min(VH*.82,(e.dragonFish?432:e.boss?184:e.elite?140:72*(DQ_ROW_SCALE[sl.row]||1)))*sq,_maxW*artImg.height/artImg.width)),w=h*artImg.width/artImg.height,bob=Math.round(Math.sin(time*3+sl.j*1.7)*2);
    {const sa=e._spawnT?time-e._spawnT:9;if(sa<.75){const pop=sa<.45?1:1+Math.sin((sa-.45)/.3*Math.PI)*.18;g.save();if(sa<.45)g.filter='brightness(0) invert(1)';g.globalAlpha=sa<.45?.95:1;g.drawImage(artImg,Math.round(px-w*pop/2),Math.round(pY-h*pop+8+bob),Math.round(w*pop),Math.round(h*pop));g.restore();if(sa>=.45&&sa<.75){g.save();g.strokeStyle='rgba(255,240,180,'+(1-(sa-.45)/.3)+')';g.lineWidth=3;g.beginPath();g.ellipse(px,pY+6,w*.62,14,0,0,6.283);g.stroke();g.restore()}}else g.drawImage(artImg,Math.round(px-w/2),pY-h+8+bob,Math.round(w),h)}
    nameTxt(e.name,px,pY-h-12+bob,'#fff0c8',e.dragonFish?15:e.boss?12:11,'center');
    const _bw=e.dragonFish?120:e.boss?88:26;g.fillStyle=e.boss?'#3a2a08':'#17121a';g.fillRect(px-_bw/2,pY-h+6+bob,_bw,e.boss?6:3);if(e.boss){g.strokeStyle='#ffcf3f';g.lineWidth=1;g.strokeRect(px-_bw/2,pY-h+6+bob,_bw,6)}const dispE=e._barHp!==undefined?e._barHp:e.hp;if(dispE>e.hp){g.fillStyle='#f2f5ff';g.fillRect(px-_bw/2+1,pY-h+7+bob,(_bw-2)*Math.max(0,dispE/e.max),1)}g.fillStyle=e.boss?'#ffcf3f':'#e6535b';g.fillRect(px-_bw/2+1,pY-h+7+bob,(_bw-2)*Math.max(0,e.hp/e.max),e.boss?4:1);
@@ -10951,7 +10953,7 @@ function drawDQBattleScene(){
  for(const e of (dungeon.battleEnemies||[])){if(e.hp>0||!e._deadT||e._sx===undefined)continue;const dp=(time-e._deadT)/.55;if(dp>=1)continue;const artImg2=monsterArtImage(e.artKind||e.kind);g.save();g.globalAlpha=1-dp;if(artImg2){const h=Math.round((e.boss?104:72)*(DQ_ROW_SCALE[e.row||0]||1)*(1-dp*.25)),w=h*artImg2.width/artImg2.height;g.drawImage(artImg2,Math.round(e._sx-w/2),Math.round(e._sy+30-h+8+dp*16),Math.round(w),h)}else drawDungeonMonster(e,e._sx,Math.round(e._sy+30+dp*16));g.restore()}
  g.fillStyle='#111a2b';g.fillRect(4,4,Math.min(VW-8,Math.max(115,VW*.43)),24);
  txt(`敵 ${enemies.length}匹　${party.length}匹で総攻撃！`,9,8,'#ffe3a0',8);
- if(dqPhaseMsg){const mw=Math.min(VW-16,600);g.fillStyle='#111827e6';g.fillRect((VW-mw)/2,VH-86,mw,26);g.strokeStyle='#b8a16a';g.lineWidth=1;g.strokeRect((VW-mw)/2,VH-86,mw,26);txt(dqPhaseMsg,VW/2,VH-81,'#ffffff',9,'center')}
+ if(dqPhaseMsg){const _dqPort=VH>VW*1.15,mw=Math.min(_dqPort?VW-150:VW-16,600),_dqMsgX=_dqPort?8:(VW-mw)/2;g.fillStyle='#111827e6';g.fillRect(_dqMsgX,VH-86,mw,26);g.strokeStyle='#b8a16a';g.lineWidth=1;g.strokeRect(_dqMsgX,VH-86,mw,26);txt(dqPhaseMsg,_dqMsgX+mw/2,VH-81,'#ffffff',9,'center')}
  dqPollBattle();drawDqFx();drawDqNums();drawDqTelegraphs();drawDqGauge();drawBanner();
  if(S.rpg.hp>0&&S.rpg.hp/S.rpg.max<=.25){const va=.16+.12*Math.sin(time*6);g.save();g.globalAlpha=Math.max(.05,va);g.strokeStyle='#ff2a3a';g.lineWidth=10;g.strokeRect(0,0,VW,VH);g.restore()}
 }
@@ -11329,8 +11331,8 @@ fmc.addEventListener('wheel',e=>{const p=fmPoint(e);fmZoom(1-e.deltaY*.002,p[0],
 $('fz1').onclick=()=>fmZoom(1.4);$('fz2').onclick=()=>fmZoom(1/1.4);$('fz3').onclick=()=>{fmX=fmc.width/2-pl.x/16*fmS;fmY=fmc.height/2-pl.y/16*fmS};$('fmx').onclick=closeMap;$('mm').onclick=openMap;
 const UIS=[1,1.2,1.4];function uiApply(){document.documentElement.style.setProperty('--fs',UIS[S.ui|0]||1)}
 function uiSize(){S.ui=((S.ui|0)+1)%3;uiApply();say('もじの おおきさを かえたにゃ！ (x'+UIS[S.ui]+')',mainMenu)}
-const TUT=[['いどうと カメラ',['画面を スワイプすると レオぽんが あるくにゃ。スマホでは見やすい大きさで始まるにゃ。','2ほんの ゆびを ひらくと かくだい、とじると しゅくしょうにゃ。PCは WASD と ホイールにゃ。','スマホでは横画面で遊ぶにゃ。縦画面だと「横画面にしてね」と出るから、端末を横に向けてね。A/Bボタンは小さめ表示で、メニューや会話などのウィンドウが開いている間は被らないようにA/Bボタンが消えるにゃ（閉じると戻るよ）。釣り画面ではA/Bボタンだけが出るにゃ（クエストのポップアップも出ないよ。クエストはメニューの「クエスト詳細」で確認してね）。','会話やメインストーリーは画面のどこをタップしても次へ進むにゃ。連打で読み飛ばしちゃったら、右上の「📜 ログ」で過去の会話を見返せるよ。','スマホの「戻る」（ブラウザバックや画面の端からのスワイプ）は、開いているウィンドウを閉じる操作になるにゃ。何も開いていない時に戻ると「もう一度戻ると離れる」と出るから、本当に離れたい時だけ3秒以内にもう一度戻ってね。すると「このページを離れますか？」というブラウザの確認が出るにゃ（タブを閉じる時やリロードの時も同じ確認が出ることがあるにゃ）。海上保安庁・海軍の返答と戦闘メニューは、戻るでは閉じられないにゃ。']],
-['つりの しかた',['水辺に着いたら、Bボタンのメニューから「🌊 水辺」を開いて「🎣 釣りをする」を選ぶにゃ。泳ぐ・船に乗るも同じ水辺メニューだよ。水へ入ろうとして「水辺でどうする？」が出た時も、「🎣 釣りをする」で岸から釣れるにゃ。慣れたら水のほうを向いてAボタンでも直接キャストできるよ。泳いでいる間だけHPが減るから気をつけてにゃ。','ウキが しずんで「アタリ！」が出たら、自動でファイトが始まるにゃ。','標準のファイトは リール・糸の張り・距離だけにゃ。専用のリールボタンはないから、A長押し（画面長押しでもOK）で巻いて引き寄せ、糸が張りすぎたら離して力を逃がすにゃ。スマホ横画面の釣り画面はA/Bボタンだけの表示で、ゲージは左側に寄って魚と被らず、下の案内コメントは大きく表示されるにゃ。','場所によって 釣れる魚が 変わるにゃ。水晶湖や東の海など、その土地ならではの魚がいるにゃ。','魚によって動きが違うにゃ。ダッシュする魚、ジャンプする魚、底に潜る魚…相手に合わせて糸を操るにゃ。ジャンプ中は巻くと危険、糸をゆるめると疲れさせられるにゃ。']],
+const TUT=[['いどうと カメラ',['画面を スワイプすると レオぽんが あるくにゃ。スマホでは見やすい大きさで始まるにゃ。','2ほんの ゆびを ひらくと かくだい、とじると しゅくしょうにゃ。PCは WASD と ホイールにゃ。','スマホは縦画面でも横画面でも遊べるにゃ。端末を回すと画面もその向きに合うよ。A/Bボタンは小さめ表示で、メニューや会話などのウィンドウが開いている間は被らないようにA/Bボタンが消えるにゃ（閉じると戻るよ）。釣り画面ではA/Bボタンだけが出るにゃ（クエストのポップアップも出ないよ。クエストはメニューの「クエスト詳細」で確認してね）。','会話やメインストーリーは画面のどこをタップしても次へ進むにゃ。連打で読み飛ばしちゃったら、右上の「📜 ログ」で過去の会話を見返せるよ。','スマホの「戻る」（ブラウザバックや画面の端からのスワイプ）は、開いているウィンドウを閉じる操作になるにゃ。何も開いていない時に戻ると「もう一度戻ると離れる」と出るから、本当に離れたい時だけ3秒以内にもう一度戻ってね。すると「このページを離れますか？」というブラウザの確認が出るにゃ（タブを閉じる時やリロードの時も同じ確認が出ることがあるにゃ）。海上保安庁・海軍の返答と戦闘メニューは、戻るでは閉じられないにゃ。']],
+['つりの しかた',['水辺に着いたら、Bボタンのメニューから「🌊 水辺」を開いて「🎣 釣りをする」を選ぶにゃ。泳ぐ・船に乗るも同じ水辺メニューだよ。水へ入ろうとして「水辺でどうする？」が出た時も、「🎣 釣りをする」で岸から釣れるにゃ。慣れたら水のほうを向いてAボタンでも直接キャストできるよ。泳いでいる間だけHPが減るから気をつけてにゃ。','ウキが しずんで「アタリ！」が出たら、自動でファイトが始まるにゃ。','標準のファイトは リール・糸の張り・距離だけにゃ。専用のリールボタンはないから、A長押し（画面長押しでもOK）で巻いて引き寄せ、糸が張りすぎたら離して力を逃がすにゃ。スマホの釣り画面は縦横どちらでもA/Bボタンだけの表示で、ゲージは左側に寄って魚と被らず、下の案内コメントは大きく表示されるにゃ。','場所によって 釣れる魚が 変わるにゃ。水晶湖や東の海など、その土地ならではの魚がいるにゃ。','魚によって動きが違うにゃ。ダッシュする魚、ジャンプする魚、底に潜る魚…相手に合わせて糸を操るにゃ。ジャンプ中は巻くと危険、糸をゆるめると疲れさせられるにゃ。']],
 ['釣りレベルと解放',['魚を釣ると釣り経験値が増えて、釣りレベルが上がるにゃ。大きさ・希少度・引きの強さ・価値で経験値が変わるよ。','レベルが上がると、新しい釣り方・仕掛け・竿・釣り場が解放されるにゃ。最初は川と池から始めて、湖、海、秘境、深海へ広がっていくよ。','メニューの「🎣 釣りレベル」で、現在レベル、次までの経験値、習得済み／未習得の技術、解放済み／未解放の釣り場を確認できるにゃ。','釣りレベル5からは、圧倒的に格下の魚を一瞬で釣り上げられるにゃ（経験値は入らないよ。初回・ぬし級は対象外）。釣具メニューでON/OFFもできるにゃ。','釣りレベル5でイケメンの泉（ダンジョン入口の東南の立札付きの泉と星降る入江）も解放にゃ。イケメン魚16種だけが釣れて、売値は300〜3,300Gにゃ。','生物図鑑とモンスター図鑑は、発見済みの画像をタップすると＋ボタンで最大10倍まで拡大できるにゃ。','持っている魚の匹数は、メニューの「もちもの（魚かご○匹）」で確認できるにゃ。開くと魚かごの匹数／上限・種類ごとの匹数と大きさ、図鑑の発見数（全'+FISH.length+'種）も見られるよ。生物図鑑の見出しでも魚かごの匹数が分かるにゃ。']],
 ['つり方式（長押しとタイミング）',['長押しタイプは つなひきにゃ！ Aボタン長押しで ゲージが 増えて、魚の力で 少しずつ 減っていくにゃ。','魚が「あばれてる」間に 押しっぱなしにすると ゲージが さらに 減るにゃ！ あばれたら はなして、しのぎきれば「つかれた」チャンスタイム。その間に 長押しで 一気に 巻き上げるにゃ。','スタンダードは リール・糸の張り・引き寄せ距離だけにゃ。A長押しでリールを巻いて引き寄せ、糸が張りすぎたら はなして力を逃がすにゃ。魚が暴れている間は張りが一気に上がるから、張りを見ながら巻くか逃がすか選ぶにゃ。釣りレベルと竿が良くなるほど、どの魚でもゲージが進みやすくなるにゃ。','糸はメートルで買う消耗品にゃ。切れると魚が持っていった分だけ短くなって、傷むと切れやすくなるにゃ。釣具屋で巻き替えるか、先端を切って傷みを取るにゃ。ナイロンは伸びて扱いやすく、フロロは岩に強く魚に見えにくく、PEは強いけど岩で傷みやすいにゃ。','強い魚ほど あばれる力が 強くて 長い戦いに なるにゃ。ゲージが 空っぽになると 逃げられるにゃ。','タイミングバーは 緑のゾーンが ゆらゆら 動くにゃ。成功するたび ゾーンは 狭く、線は 速くなるにゃ。','ゾーンの 真ん中は「ドンピシャ」で 2回分ヒット！ 外すと 線が 速くなって、3回 外すと 逃げられるにゃ。強い魚ほど 必要ヒット数が 多いにゃ。']],
 ['ミニマップと ちず',['右上の ミニマップは あるいた ばしょだけ ひらくにゃ。','タップすると ぜんたいマップ。スマホでは現在地を中心に大きく開くにゃ。ドラッグで うごかして、2ほんの ゆびを ひらくと かくだい、とじると ぜんたいが見えるまで しゅくしょうできるにゃ（＋－ボタンも使えるよ）。','みずいろの ふちは つりが できる みずべ、しろい てんは まだ とってない たからにゃ。']],
@@ -12589,9 +12591,9 @@ function drawFishingCamera(){
  // 大物登場：短いカットインと揺れでサイズ感を強調。
  if(F.big&&(F.cueTime||0)>0){const q=F.cueTime,alpha=Math.min(1,q*2);g.save();g.globalAlpha=alpha;g.fillStyle='rgba(2,8,24,.48)';g.fillRect(0,h*.17,w,h*.27);g.strokeStyle=F.len>95?'#ffe28a':'#a8edff';g.lineWidth=2;g.strokeRect(5,h*.18,w-10,h*.25);g.textAlign='center';g.font=`bold ${Math.max(14,Math.min(25,w*.075))}px sans-serif`;g.lineWidth=4;g.strokeStyle='#13243d';g.strokeText(F.len>95?'超巨大魚 接近！！':'大物ヒット！！',w/2,h*.29);g.fillStyle=F.len>95?'#ffe58a':'#ffffff';g.fillText(F.len>95?'超巨大魚 接近！！':'大物ヒット！！',w/2,h*.29);g.font=`bold ${Math.max(9,Math.min(15,w*.043))}px sans-serif`;g.strokeText(F.len>95?'にゃにゃにゃー！！これはでかいにゃーー！！':'にゃにゃっ！？ すごく大きいにゃ！！',w/2,h*.385);g.fillStyle='#fff';g.fillText(F.len>95?'にゃにゃにゃー！！これはでかいにゃーー！！':'にゃにゃっ！？ すごく大きいにゃ！！',w/2,h*.385);g.restore()}
  // Cinematic caption and fishing state.
- const _spLand=isCoarsePointer()&&innerWidth>innerHeight,_capH=_spLand?54:30,_capY=h-5-_capH,_capFont=_spLand?Math.max(17,Math.min(23,w/38)):Math.max(7,Math.min(10,w/34));
+ const _spLand=isCoarsePointer()&&innerWidth>innerHeight,_spPort=isCoarsePointer()&&innerWidth<=innerHeight,_capH=_spLand?54:_spPort?58:30,_capY=h-5-_capH-(_spPort?92:0),_capFont=_spLand?Math.max(17,Math.min(23,w/38)):_spPort?Math.max(14,Math.min(17,w/30)):Math.max(7,Math.min(10,w/34));
  g.fillStyle='rgba(3,16,35,.78)';g.fillRect(5,_capY,w-10,_capH);g.strokeStyle='rgba(190,235,255,.8)';g.strokeRect(5.5,_capY+.5,w-11,_capH-1);
- const msg=F.ph==='instant'?'✨ 格下！ 一瞬で釣り上げた！':F.ph==='cast'?'仕掛けを投入…':F.ph==='wait'?'仕掛けが水中でプラーン… 魚が来るのを待とう':F.ph==='bite'?'食いついた！！':F.ph==='mash'?'長押し！！ あばれたら はなせ！' :F.ph==='timing'?`黄色いマーカーを緑のゾーンに合わせてA！ 成功 ${F.hits||0}/${F.need||3}`:F.ph==='auto'?`おまかせファイト中… ${Math.min(100,Math.floor((F.autoElapsed||0)/(F.autoDuration||1)*100))}%`:F.ph==='fight'?(F.ten>lineBreakAt()-18?'張りすぎ！ はなして糸の力を逃がせ！':F.pull?'暴れてる！ 張りを見ながら巻くか、はなして逃がす':'おとなしい！ A長押しでリールを巻け！'):F.big?`大物 ${F.len}cm！！`:'魚の動きを見極めろ！';txt(msg,_spLand?16:10,_capY+(_spLand?14:5),'#fff',_capFont);
+ const msg=F.ph==='instant'?'✨ 格下！ 一瞬で釣り上げた！':F.ph==='cast'?'仕掛けを投入…':F.ph==='wait'?'仕掛けが水中でプラーン… 魚が来るのを待とう':F.ph==='bite'?'食いついた！！':F.ph==='mash'?'長押し！！ あばれたら はなせ！' :F.ph==='timing'?`黄色いマーカーを緑のゾーンに合わせてA！ 成功 ${F.hits||0}/${F.need||3}`:F.ph==='auto'?`おまかせファイト中… ${Math.min(100,Math.floor((F.autoElapsed||0)/(F.autoDuration||1)*100))}%`:F.ph==='fight'?(F.ten>lineBreakAt()-18?'張りすぎ！ はなして糸の力を逃がせ！':F.pull?'暴れてる！ 張りを見ながら巻くか、はなして逃がす':'おとなしい！ A長押しでリールを巻け！'):F.big?`大物 ${F.len}cm！！`:'魚の動きを見極めろ！';txt(msg,(_spLand||_spPort)?16:10,_capY+(_spLand?14:_spPort?15:5),'#fff',_capFont);
  if(F.ph==='mash'){const bx=w*.18,bw=w*.64,by=_capY-27,gv=Math.max(0,Math.min(100,F.mashG??35));g.fillStyle='#172943';g.fillRect(bx,by,bw,10);g.fillStyle=F.mashState==='surge'?'#ff5252':F.mashState==='tired'?'#4fcf92':'#ff83ad';g.fillRect(bx,by,bw*gv/100,10);g.strokeStyle='#fff';g.strokeRect(bx+.5,by+.5,bw-1,9);txt(F.mashState==='surge'?'あばれてる！ はなせ！ 押すと減る！':F.mashState==='tired'?'つかれた！ いまがチャンス！':'Aボタン長押し！ ゲージを満タンに！',w/2,by+11,'#fff',8,'center');txt('長押し '+(F.mashHits||0).toFixed(1)+'秒',w/2,by+22,'#ffe16a',8,'center')}
  if(F.ph==='timing'){const bx=w*.18,bw=w*.64,by=_capY-28,zone=F.timingZone||.30,zc=F.zoneC??.5,pos=(Math.sin(F.t*(F.timingSpeed||2.6))+1)/2;g.fillStyle='#172943';g.fillRect(bx,by,bw,12);g.fillStyle='#4fcf92';g.fillRect(bx+bw*(zc-zone/2),by,bw*zone,12);g.fillStyle='#fff3b0';g.fillRect(bx+bw*(zc-zone*.15),by,bw*zone*.3,12);g.fillStyle='#ffe16a';g.fillRect(bx+bw*pos-3,by-4,6,20);g.strokeStyle='#fff';g.lineWidth=1.5;g.strokeRect(bx+.5,by+.5,bw-1,11);txt(F.perfectT>0?'ドンピシャ！ 2回分ヒット！':'黄色い線を緑の範囲に合わせて A！（真ん中はドンピシャ）',w/2,by+15,'#fff',8,'center')}
  if(F.ph==='auto'){const bw=w*.64,bx=w*.18,by=_capY-23;g.fillStyle='#172943';g.fillRect(bx,by,bw,8);g.fillStyle='#65d9a1';g.fillRect(bx,by,bw*Math.min(1,(F.autoElapsed||0)/(F.autoDuration||1)),8)}
@@ -12927,7 +12929,7 @@ function advanceStory(){if(!story||dlgLogOpen)return;const sc=story.scenes[story
  storyLogCurrent()}
 function startStory(scenes,done,title){if(Array.isArray(scenes))story={i:0,l:0,fade:0,scenes:scenes,done:done||null,title:title||'📖 物語'};else story={i:0,l:0,fade:0,scenes:STORY_SCENES,done:scenes||null,title:title||'🐾 序章 ― 竜神の伝説'};mode='story';storyLogCurrent()}
 /* メインストーリーは画面のどこをタップしても次へ進む（A/Bボタンとログは除く） */
-document.addEventListener('pointerdown',e=>{if(mode!=='story'||dlgLogOpen)return;if(e.target&&e.target.closest&&e.target.closest('#pad,#mu,#dlgLogBtn,#dlgLogView,#rotateGate'))return;e.preventDefault();e.stopImmediatePropagation();advanceStory()},true);
+document.addEventListener('pointerdown',e=>{if(mode!=='story'||dlgLogOpen)return;if(e.target&&e.target.closest&&e.target.closest('#pad,#mu,#dlgLogBtn,#dlgLogView'))return;e.preventDefault();e.stopImmediatePropagation();advanceStory()},true);
 function endStory(){const d=story&&story.done;story=null;mode='play';if(d)d()}
 function storyUpdate(dt){if(!story)return;story.fade=Math.min(1,story.fade+dt*1.3);
  if(P.b){P.b=0;endStory();return}
@@ -12982,6 +12984,6 @@ function begin(ld,slotIndex=0,recOverride=null){ac();bgmInit();if(!recOverride)a
 
 
 $('b1').onclick=()=>{pon();begin(false)};$('b2').onclick=()=>{if(hasSave()){pon();slotMenu('load')}else{bp(180,.12);$('b2').textContent='セーブなし'}};
-S=newS();rs();let lt=performance.now();function loop(n){const dt=Math.min(.05,(n-lt)/1000);lt=n;try{update(dt);P={};draw();if(document.body.classList.contains('in-dungeon')!==(mode==='dungeon'))document.body.classList.toggle('in-dungeon',mode==='dungeon');bgmTick();uiBackBtnTick();dlgLogTick();padWindowTick();weatherTick(dt);achTick(dt);storyTick(dt)}catch(e){if(!window.__loopErrAt||performance.now()-window.__loopErrAt>3000){window.__loopErrAt=performance.now();try{let eb=document.getElementById('errbox');if(!eb){eb=document.createElement('div');eb.id='errbox';eb.style.cssText='position:fixed;top:0;left:0;z-index:99999;background:#c00;color:#fff;font-size:13px;padding:4px 8px;max-width:96vw';document.body.appendChild(eb)}eb.textContent='エラー: '+(e&&e.message?e.message:e)}catch(_){}}}requestAnimationFrame(loop)}
+S=newS();rs();let lt=performance.now();function loop(n){const dt=Math.min(.05,(n-lt)/1000);lt=n;try{rsTick();update(dt);P={};draw();if(document.body.classList.contains('in-dungeon')!==(mode==='dungeon'))document.body.classList.toggle('in-dungeon',mode==='dungeon');bgmTick();uiBackBtnTick();dlgLogTick();padWindowTick();weatherTick(dt);achTick(dt);storyTick(dt)}catch(e){if(!window.__loopErrAt||performance.now()-window.__loopErrAt>3000){window.__loopErrAt=performance.now();try{let eb=document.getElementById('errbox');if(!eb){eb=document.createElement('div');eb.id='errbox';eb.style.cssText='position:fixed;top:0;left:0;z-index:99999;background:#c00;color:#fff;font-size:13px;padding:4px 8px;max-width:96vw';document.body.appendChild(eb)}eb.textContent='エラー: '+(e&&e.message?e.message:e)}catch(_){}}}requestAnimationFrame(loop)}
 (document.fonts&&document.fonts.load?document.fonts.load('12px DotGothic16'):Promise.resolve()).catch(()=>{}).then(()=>requestAnimationFrame(loop));
 </script><script>(function(){var t=document.getElementById('title');if(!t)return;var v=t.querySelector('video');function ready(){t.classList.add('ready')}if(v){v.addEventListener('canplay',ready);v.addEventListener('playing',ready);if(v.readyState>=3)ready()}setTimeout(ready,4000);})();</script><script>if('serviceWorker' in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).catch(()=>{});</script></body></html>
