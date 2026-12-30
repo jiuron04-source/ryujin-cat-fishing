@@ -234,7 +234,7 @@ canvas{}/*hqGraphics: 全画面CSSフィルターは毎フレーム重いので�
 @media(max-width:560px){#menu.big-menu{width:80vw;max-height:80dvh}#menu.big-menu button.menu-entry{min-height:64px;padding:14px 14px}}
 /* ===== シンキングタイム専用フィールド（レオぽん単独のターン制交渉） ===== */
 body.thinking-field #mm,body.thinking-field #questTracker,body.thinking-field #strafeL,body.thinking-field #strafeR{display:none!important}
-#menu.thinking-menu{left:50%;right:auto;top:auto;bottom:calc(8px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);width:min(96vw,980px);max-height:58dvh;overflow-y:auto;padding:12px 14px;border-radius:18px;z-index:20;background:linear-gradient(160deg,rgba(23,32,54,.96),rgba(39,52,78,.96) 58%,rgba(17,24,43,.97));box-shadow:0 12px 36px rgba(0,0,0,.62),inset 0 1px 0 rgba(255,255,255,.16)}
+#menu.thinking-menu{left:50%;right:auto;top:auto;bottom:calc(8px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);width:min(96vw,980px);max-height:78dvh;overflow-y:auto;padding:12px 14px;border-radius:18px;z-index:20;background:linear-gradient(160deg,rgba(23,32,54,.96),rgba(39,52,78,.96) 58%,rgba(17,24,43,.97));box-shadow:0 12px 36px rgba(0,0,0,.62),inset 0 1px 0 rgba(255,255,255,.16)}
 #menu.thinking-menu .menu-head{white-space:pre-line;font-size:16px;line-height:1.35;margin-bottom:4px}
 #menu.thinking-menu .menu-speaker{padding:5px 9px;margin:4px 0}
 #menu.thinking-menu .menu-speaker+.menu-speaker{display:none}
@@ -254,22 +254,36 @@ body.thinking-field #mm,body.thinking-field #questTracker,body.thinking-field #s
 .thinking-meter.interest i{background:#ffd34d}
 .thinking-state-note{grid-column:1/-1;font-size:12px;line-height:1.35;color:#dbe7ff}
 @media(max-width:700px){
- #menu.thinking-menu{width:98vw;max-height:58dvh;bottom:calc(4px + env(safe-area-inset-bottom,0px));padding:10px}
- #menu.thinking-menu .menu-head{font-size:16px}
- #menu.thinking-menu .menu-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+ #menu.thinking-menu{width:98vw;max-height:92dvh;bottom:calc(4px + env(safe-area-inset-bottom,0px));padding:8px}
+ #menu.thinking-menu .menu-head{font-size:14px;line-height:1.25;margin:-8px -8px 5px;padding:8px 6px;top:-8px}
+ #menu.thinking-menu .menu-speaker{padding:4px 7px;margin:3px 0;gap:7px}
+ #menu.thinking-menu .menu-speaker-face{width:36px;height:36px}
+ #menu.thinking-menu .menu-speaker-name{font-size:15px}
+ #menu.thinking-menu .menu-speaker-line{font-size:13px;line-height:1.3}
+ .thinking-summary{font-size:13px;padding:4px 7px;margin-top:2px}
+ .thinking-state{grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;margin:4px 0 6px;padding:5px 6px}
+ .thinking-meter{min-height:22px;line-height:22px;font-size:11px}
+ .thinking-state-note{display:none}
+ #menu.thinking-menu .menu-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
  #menu.thinking-menu.thinking-gift .menu-grid{grid-template-columns:1fr}
- #menu.thinking-menu button.menu-entry{min-height:58px;padding:10px;font-size:15px}
- #menu.thinking-menu .menu-label{font-size:15px}
- #menu.thinking-menu .menu-speaker-face{width:44px;height:44px}
- .thinking-state{grid-template-columns:1fr;gap:4px}
+ #menu.thinking-menu button.menu-entry{min-height:54px;padding:7px 5px;font-size:13px;gap:4px}
+ #menu.thinking-menu .menu-no{display:none}
+ #menu.thinking-menu .menu-label{font-size:13px;line-height:1.25}
+ #menu.thinking-menu.thinking-gift button.menu-entry{min-height:58px;padding:10px;font-size:15px}
+ #menu.thinking-menu.thinking-gift .menu-label{font-size:15px;line-height:1.35}
 }
 @media(max-height:520px) and (orientation:landscape){
- #menu.thinking-menu{max-height:54dvh;padding:8px 12px}
- #menu.thinking-menu .menu-head{font-size:15px;line-height:1.3}
+ #menu.thinking-menu{max-height:92dvh;padding:7px 10px}
+ #menu.thinking-menu .menu-head{font-size:14px;line-height:1.22;margin:-7px -10px 4px;padding:7px 8px;top:-7px}
  #menu.thinking-menu .menu-speaker{display:none}
- #menu.thinking-menu button.menu-entry{min-height:48px;padding:8px 10px}
- .thinking-state{grid-template-columns:repeat(3,minmax(0,1fr));margin:4px 0 6px;padding:5px 7px}
+ .thinking-summary{font-size:13px;padding:3px 7px;margin-top:1px}
+ .thinking-state{grid-template-columns:repeat(3,minmax(0,1fr));margin:3px 0 5px;padding:4px 6px}
+ .thinking-meter{min-height:22px;line-height:22px;font-size:11px}
  .thinking-state-note{display:none}
+ #menu.thinking-menu .menu-grid{gap:6px}
+ #menu.thinking-menu button.menu-entry{min-height:46px;padding:6px 7px;font-size:14px;gap:5px}
+ #menu.thinking-menu .menu-no{flex-basis:22px}
+ #menu.thinking-menu .menu-label{font-size:14px;line-height:1.2}
 }
 
 /* スマホ画面整理: クエストのポップアップは出さない（詳細はメニューから） */
@@ -2105,7 +2119,7 @@ function townMenu(t){
  if(t.art==='bazaar')rows.push(['迷宮用品を買う',()=>dungeonSupplyShop(back)],['✨ とんでもアイテム',()=>curioMenu(back)],['📦 密輸品を売る（所持'+(S.smuggle||0)+'個・船の大きさで値段が変わる）',()=>{if((S.smuggle||0)>0){const n=S.smuggle;const v=S.smuggleVal||n*12500;S.smuggle=0;S.smuggleVal=0;S.gold+=v;say('📦 密輸品'+n+'個を '+v.toLocaleString()+'G で売った！',back)}else say('密輸品を持っていない。海賊船を倒すと手に入るよ。',back)}]);
  if(t.art==='shrine')rows.push(['🛏️ 社で休む（全回復・'+innPrice()+'G）',()=>innRest(back)],['🍶 旅の酒場',()=>tavernMenu(back)],['おまもり',()=>charm(back)]);
  rows.push(['🐟 魚を売る',()=>sell(back)],['💰 換金アイテム・素材を売る',()=>treasureSellMenu(back)],['🎣 釣具を買う',()=>buy(back)]);
- ensureMonsterAllies();rows.push(['🏠 モンスター収容所（同行 '+S.monsterParty.length+'/6・預かり '+S.monsterStorage.length+'）',()=>monsterShelterMenu(back),'仲間モンスターの編成・入れ替え・全回復／蘇生ができるにゃ。猫の仲間とは別枠で最大6体同行にゃ。']);
+ ensureMonsterAllies();rows.push(['🏠 モンスター収容所（同行 '+S.monsterParty.length+'/'+MONSTER_PARTY_MAX+'・預かり '+S.monsterStorage.length+'/'+MONSTER_STORAGE_MAX+'）',()=>monsterShelterMenu(back),'仲間モンスターの編成・入れ替え・有料の全回復／蘇生・自然に帰すことができるにゃ。猫の仲間とは別枠で最大'+MONSTER_PARTY_MAX+'体同行、同じ種類は合わせて'+MONSTER_SPECIES_MAX+'体までだにゃ。']);
  rows.push([t.npc+'と話す',()=>say([t.npc+'「'+t.name+'へようこそ。'+t.desc+'だよ」','「竜神の羽根（1枚100,000G）を使うと、調べた石碑の場所へ飛べるよ」'],()=>townMenu(t))]);
  rows.push(['🪶 竜神の羽根を使う',useTravelFeather]);const _h=HOUSES.find(h=>t.name&&t.name.includes(h.town.replace('港町','').replace('雪国宿','').replace('砂漠',''))||h.town===t.name);if(_h)rows.push(['🏠 自分の小屋（'+_h.town+'）',()=>houseMenu(_h,back)]);
  rows.push(['やめる',()=>{}]);
@@ -7170,6 +7184,8 @@ function dungeonCorridorStub(x,y){
 
 /* ===== モンスター仲間（遭遇シンキングタイム／別枠6体／収容所） ===== */
 const MONSTER_PARTY_MAX=6;
+const MONSTER_STORAGE_MAX=24;
+const MONSTER_SPECIES_MAX=3;
 const MONSTER_PERSONALITIES=['ほめられ好き','おしゃべり','食いしん坊','警戒心が強い','のんびり'];
 function monsterPartyList(){if(!Array.isArray(S.monsterParty))S.monsterParty=[];return S.monsterParty}
 function monsterStorageList(){if(!Array.isArray(S.monsterStorage))S.monsterStorage=[];return S.monsterStorage}
@@ -7177,6 +7193,51 @@ function monsterAllies(){return monsterPartyList()}
 function allAllyMembers(){return [S.rpg,...(S.party||[]),...monsterPartyList()]}
 function monsterHash(str){let h=2166136261;const t=String(str||'');for(let i=0;i<t.length;i++){h^=t.charCodeAt(i);h=Math.imul(h,16777619)}return h>>>0}
 function monsterPersonalityOf(e){return (e&&e.personality)||MONSTER_PERSONALITIES[monsterHash((e&&e.name||'')+'/'+(e&&e.kind||''))%MONSTER_PERSONALITIES.length]}
+function monsterStatCaps(lv){
+ lv=Math.max(1,Math.min(99,Math.round(Number(lv)||1)));
+ const n=lv-1,late=Math.max(0,lv-40);
+ return {
+  max:Math.round(54+8*n+2*late),
+  atk:Math.round(15+2*n+.5*Math.max(0,lv-50)),
+  def:Math.round(6+.7*n+.25*late),
+  agi:Math.round(18+1.2*n),int:Math.round(18+1.2*n),luk:Math.round(18+1.2*n),
+  maxSp:24+lv
+ };
+}
+function monsterSpeciesKey(a){
+ const name=String((a&&a.name)||'').replace(/^さまよう/,'');
+ return name+'/'+((a&&(a.artKind||a.kind))||'');
+}
+function monsterSpeciesCount(e){
+ const key=monsterSpeciesKey(e);
+ return [...monsterPartyList(),...monsterStorageList()].filter(a=>monsterSpeciesKey(a)===key).length;
+}
+function monsterRecruitBlockReason(e){
+ ensureMonsterAllies();
+ if(monsterSpeciesCount(e)>=MONSTER_SPECIES_MAX)
+  return '同じ種類のモンスターは同行・預かり合わせて'+MONSTER_SPECIES_MAX+'体までだにゃ';
+ if(monsterPartyList().length>=MONSTER_PARTY_MAX&&monsterStorageList().length>=MONSTER_STORAGE_MAX)
+  return 'モンスター収容所の預かり枠（'+MONSTER_STORAGE_MAX+'体）がいっぱいだにゃ';
+ return '';
+}
+function canRecruitMonster(e){return !monsterRecruitBlockReason(e)}
+function monsterShelterHealCost(a){
+ if(!a)return 0;
+ normalizeMonsterAlly(a);
+ const missingHp=Math.max(0,a.max-Math.max(0,a.hp));
+ const missingSp=Math.max(0,a.maxSp-Math.ceil(a.sp||0));
+ if(!missingHp&&!missingSp)return 0;
+ const ratio=Math.max(missingHp/a.max,missingSp/a.maxSp);
+ return Math.ceil((24+a.lv*4)*ratio)+(a.hp<=0?90+a.lv*2:0);
+}
+function monsterShelterHealOne(a){
+ const cost=monsterShelterHealCost(a);
+ if(cost<=0)return {ok:true,cost:0};
+ if((S.gold||0)<cost)return {ok:false,cost};
+ S.gold-=cost;
+ a.hp=a.max;a.sp=a.maxSp;a.poisoned=0;a.blind=0;a.sleep=0;
+ return {ok:true,cost};
+}
 function monsterElementOf(a){const k=(a&&(a.artKind||a.kind))||'';return (typeof KIND_ELEMENT!=='undefined'&&KIND_ELEMENT[k])||(a&&a.element)||'水'}
 function monsterSkillsFor(e){
  const k=e.kind||'',el=monsterElementOf(e),out=[];
@@ -7198,11 +7259,18 @@ function normalizeMonsterAlly(a){
  if(!a.artKind)a.artKind=a.kind;
  a.lv=Math.max(1,Math.min(99,Math.round(Number(a.lv)||1)));
  a.jobLv=a.lv;a.jobExp=Number(a.jobExp)||0;a.exp=Number(a.exp)||0;
- a.max=Math.max(1,Math.round(Number(a.max)||30));
- a.hp=Math.max(0,Math.min(a.max,Math.round(Number.isFinite(a.hp)?a.hp:a.max)));
- a.atk=Math.max(1,Math.round(Number(a.atk)||8));a.def=Math.max(0,Math.round(Number(a.def)||2));
- a.agi=Math.max(1,Math.round(Number(a.agi)||10));a.int=Math.max(1,Math.round(Number(a.int)||8));a.luk=Math.max(1,Math.round(Number(a.luk)||8));
- a.maxSp=Math.max(6,Math.round(Number(a.maxSp)||16));a.sp=Math.max(0,Math.min(a.maxSp,Number.isFinite(a.sp)?a.sp:a.maxSp));
+ const caps=monsterStatCaps(a.lv);
+ const rawMax=Math.max(1,Math.round(Number(a.max)||30));
+ const rawHp=Number.isFinite(a.hp)?a.hp:rawMax;
+ a.max=Math.min(rawMax,caps.max);
+ a.hp=rawHp<=0?0:Math.max(1,Math.min(a.max,Math.round(rawHp*a.max/rawMax)));
+ a.atk=Math.min(caps.atk,Math.max(1,Math.round(Number(a.atk)||8)));
+ a.def=Math.min(caps.def,Math.max(0,Math.round(Number(a.def)||2)));
+ a.agi=Math.min(caps.agi,Math.max(1,Math.round(Number(a.agi)||10)));
+ a.int=Math.min(caps.int,Math.max(1,Math.round(Number(a.int)||8)));
+ a.luk=Math.min(caps.luk,Math.max(1,Math.round(Number(a.luk)||8)));
+ a.maxSp=Math.min(caps.maxSp,Math.max(6,Math.round(Number(a.maxSp)||16)));
+ a.sp=Math.max(0,Math.min(a.maxSp,Number.isFinite(a.sp)?a.sp:a.maxSp));
  if(!Array.isArray(a.skills)||!a.skills.length)a.skills=monsterSkillsFor(a);
  a.skill=a.skills[0]||'ねこパンチ';
  if(!a.p)a.p=['#8a6a4a','#6a4a2a','#f2e2c8','#c94f4f'];
@@ -7243,10 +7311,13 @@ function makeMonsterAlly(e){
 }
 function recruitMonster(e){
  ensureMonsterAllies();
+ const reason=monsterRecruitBlockReason(e);
+ if(reason)return {ally:null,where:'full',reason};
  const a=makeMonsterAlly(e);
  let where='party';
  if(S.monsterParty.length<MONSTER_PARTY_MAX)S.monsterParty.push(a);
- else{S.monsterStorage.push(a);where='storage'}
+ else if(S.monsterStorage.length<MONSTER_STORAGE_MAX){S.monsterStorage.push(a);where='storage'}
+ else return {ally:null,where:'full',reason:'モンスター収容所の預かり枠（'+MONSTER_STORAGE_MAX+'体）がいっぱいだにゃ'};
  if(typeof monsterDexRemember==='function')monsterDexRemember(e);
  return {ally:a,where};
 }
@@ -7254,7 +7325,7 @@ function gainMonsterExp(a,amount){
  if(!a||!a.isMonster)return;
  a.exp=(a.exp||0)+Math.max(0,Math.round(amount||0));let up=0;
  while(a.lv<99&&a.exp>=a.lv*22){a.exp-=a.lv*22;a.lv++;up++;
-  a.max+=Math.max(4,Math.round(a.max*.07));a.atk+=Math.max(1,Math.round(a.atk*.045));a.def+=Math.max(0,Math.round(a.def*.04));a.agi+=1;a.int+=1;a.maxSp+=1;a.sp=a.maxSp;a.hp=a.max;}
+  a.max+=Math.max(4,Math.round(a.max*.07));a.atk+=Math.max(1,Math.round(a.atk*.045));a.def+=Math.max(0,Math.round(a.def*.04));a.agi+=1;a.int+=1;a.maxSp+=1;normalizeMonsterAlly(a);a.sp=a.maxSp;a.hp=a.max;}
  a.jobLv=a.lv;
  if(up&&typeof dungeonMsg!=='undefined')dungeonMsg+=' '+a.name+'もLv'+a.lv+'に上がった！';
 }
@@ -7271,13 +7342,21 @@ function monsterShelterMenu(back){
  rows.push(['― 同行モンスター（別枠 '+S.monsterParty.length+'/'+MONSTER_PARTY_MAX+'）―',()=>monsterShelterMenu(back),'戦闘に参加するモンスター。猫の仲間とは別枠だにゃ。']);
  S.monsterParty.forEach((a,i)=>rows.push(['🐾 '+a.name+'　'+monsterStatusText(a),()=>monsterShelterDetail(a,'party',back),monsterDetailText(a)]));
  if(!S.monsterParty.length)rows.push(['（同行モンスターはいない）',()=>monsterShelterMenu(back),'敵と遭遇したとき、レオぽんがターン制で交渉して仲間にできることがあるにゃ。']);
- rows.push(['― 収容所で預かり中（'+S.monsterStorage.length+'）―',()=>monsterShelterMenu(back),'同行枠が溢れたモンスターはここで編成できるにゃ。']);
+ rows.push(['― 収容所で預かり中（'+S.monsterStorage.length+'/'+MONSTER_STORAGE_MAX+'）―',()=>monsterShelterMenu(back),'同行枠が溢れたモンスターはここで編成できるにゃ。同じ種類は同行・預かり合わせて'+MONSTER_SPECIES_MAX+'体までだにゃ。']);
  S.monsterStorage.forEach((a,i)=>rows.push(['🏠 '+a.name+'　'+monsterStatusText(a),()=>monsterShelterDetail(a,'storage',back),monsterDetailText(a)]));
  if(!S.monsterStorage.length)rows.push(['（預かり中のモンスターはいない）',()=>monsterShelterMenu(back)]);
- rows.push(['💚 みんな休ませる（同行・預かり全回復／蘇生）',()=>{for(const a of [...S.monsterParty,...S.monsterStorage]){a.hp=a.max;a.sp=a.maxSp;a.poisoned=0;a.blind=0;a.sleep=0}say('モンスターたちは収容所でゆっくり休んだにゃ！\nHP・SPが全回復し、倒れていた子も元気になったにゃ。',()=>monsterShelterMenu(back))},'モンスターだけを無料で全回復・蘇生するにゃ。']);
+ const shelterAll=[...S.monsterParty,...S.monsterStorage];
+ const shelterCost=shelterAll.reduce((sum,a)=>sum+monsterShelterHealCost(a),0);
+ rows.push(['💚 みんな休ませる（'+shelterCost.toLocaleString()+'G・全回復／蘇生）',()=>{
+  if(shelterCost<=0){say('モンスターたちはみんな元気いっぱいだにゃ。',()=>monsterShelterMenu(back));return}
+  if((S.gold||0)<shelterCost){say('お金が足りないにゃ… みんな休ませるには'+shelterCost.toLocaleString()+'G必要だよ（所持金 '+(S.gold||0).toLocaleString()+'G）。',()=>monsterShelterMenu(back));return}
+  S.gold-=shelterCost;
+  for(const a of shelterAll){a.hp=a.max;a.sp=a.maxSp;a.poisoned=0;a.blind=0;a.sleep=0}
+  say('モンスターたちは収容所でゆっくり休んだにゃ！\nHP・SPが全回復し、倒れていた子も元気になったにゃ。（'+shelterCost.toLocaleString()+'G）',()=>monsterShelterMenu(back));
+ },'傷つき具合とレベルで料金が変わるにゃ。所持金は'+(S.gold||0).toLocaleString()+'Gだにゃ。']);
  rows.push(['もどる',back||(()=>{})]);
- openMenu('🏠 モンスター収容所（同行 '+S.monsterParty.length+'/'+MONSTER_PARTY_MAX+'・預かり '+S.monsterStorage.length+'）',rows,{big:true});
- decorateMonsterMenu(S.monsterParty[0]||S.monsterStorage[0],'猫の仲間とは別枠で最大6体まで同行できるにゃ。');
+ openMenu('🏠 モンスター収容所（同行 '+S.monsterParty.length+'/'+MONSTER_PARTY_MAX+'・預かり '+S.monsterStorage.length+'/'+MONSTER_STORAGE_MAX+'）',rows,{big:true});
+ decorateMonsterMenu(S.monsterParty[0]||S.monsterStorage[0],'猫の仲間とは別枠で最大'+MONSTER_PARTY_MAX+'体まで同行、預かりは'+MONSTER_STORAGE_MAX+'体まで。同じ種類は合わせて'+MONSTER_SPECIES_MAX+'体までだにゃ。');
 }
 function monsterShelterDetail(a,where,back){
  ensureMonsterAllies();
@@ -7290,7 +7369,23 @@ function monsterShelterDetail(a,where,back){
   rows.push(['― 同行枠がいっぱい。入れ替える相手を選んでね ―',()=>monsterShelterDetail(a,where,back)]);
   S.monsterParty.forEach((b,i)=>rows.push(['⇄ '+b.name+'と入れ替える',()=>{const j=S.monsterStorage.indexOf(a);if(j>=0){S.monsterStorage.splice(j,1);S.monsterParty[i]=a;S.monsterStorage.push(b)}say(b.name+'を預けて、'+a.name+'を同行させたにゃ！',()=>monsterShelterMenu(back))},monsterDetailText(b)]));
  }
- rows.push(['💚 休ませる（HP・SP全回復／蘇生）',()=>{a.hp=a.max;a.sp=a.maxSp;a.poisoned=0;a.blind=0;a.sleep=0;say(a.name+'は元気いっぱいになったにゃ！',()=>monsterShelterDetail(a,where,back))}]);
+ const healCost=monsterShelterHealCost(a);
+ rows.push(['💚 休ませる（'+healCost.toLocaleString()+'G・HP・SP全回復／蘇生）',()=>{
+  const res=monsterShelterHealOne(a);
+  if(!res.ok){say('お金が足りないにゃ… '+a.name+'を休ませるには'+res.cost.toLocaleString()+'G必要だよ（所持金 '+(S.gold||0).toLocaleString()+'G）。',()=>monsterShelterDetail(a,where,back));return}
+  say(a.name+'は元気いっぱいになったにゃ！'+(res.cost?'（'+res.cost.toLocaleString()+'G）':''),()=>monsterShelterDetail(a,where,back));
+ },'傷つき具合とレベルで料金が変わるにゃ。所持金は'+(S.gold||0).toLocaleString()+'Gだにゃ。']);
+ rows.push(['🌿 自然に帰す',()=>{
+  openMenu(a.name+'を自然に帰す？\n同行・預かり枠が1つ空くにゃ。',[
+   ['🌿 帰す',()=>{
+    const list=where==='party'?S.monsterParty:S.monsterStorage;
+    const i=list.indexOf(a);if(i>=0)list.splice(i,1);
+    say(a.name+'は元気に走っていったにゃ。またどこかで会えるといいね。',()=>monsterShelterMenu(back));
+   }],
+   ['やめる',()=>monsterShelterDetail(a,where,back)]
+  ],{big:true});
+  decorateMonsterMenu(a,monsterDetailText(a));
+ },'枠を空けたい時に使うにゃ。帰したモンスターは戻ってこないにゃ。']);
  rows.push(['もどる',()=>monsterShelterMenu(back)]);
  openMenu((where==='party'?'🐾 同行中：':'🏠 預かり中：')+a.name+'\n'+monsterDetailText(a),rows,{big:true});
  decorateMonsterMenu(a,monsterDetailText(a));
@@ -9369,14 +9464,14 @@ function dungeonRelocateEnemyFar(e){
  e.x=pos.x;e.y=pos.y;e.asleep=false;
  return true;
 }
-function startDungeonEscapeChase(e,areaBoss,source,begin){
+function startDungeonEscapeChase(e,areaBoss,source,begin,secondaryEnemy){
  if(!dungeon)return;
  const isBoss=!!(e.areaBoss||areaBoss),dur=isBoss?15:10;
  const name=(isBoss&&areaBoss)?areaBoss.name:e.name;
  say(['🏃 '+name+' から逃げろ！','岩と蜘蛛の巣とバリケードをよけて '+dur+'秒 逃げ切れ！（左右キー／スティック）ハートが尽きたら戦闘にゃ。'],()=>{
   if(!dungeon)return;
   battleZoomReset();mode='chase';
-  chase={kind:'dungeon',source:source||(isBoss?'areaBoss':'normal'),enemy:e,areaBoss:areaBoss||null,begin,t:0,dur,x:VW/2,hp:3,obs:[],spawn:.4,inv:0,area:null,shake:0,ix:VW/2,pursuer:isBoss?'👹':'👁️',pursuerName:name};
+  chase={kind:'dungeon',source:source||(isBoss?'areaBoss':'normal'),enemy:e,areaBoss:areaBoss||null,secondaryEnemy:secondaryEnemy||null,begin,t:0,dur,x:VW/2,hp:3,obs:[],spawn:.4,inv:0,area:null,shake:0,ix:VW/2,pursuer:isBoss?'👹':'👁️',pursuerName:name};
   bp(220,.3);
  });
 }
@@ -9388,6 +9483,7 @@ function endDungeonEscapeChase(C,escaped){
   const boss=(C.areaBoss&&C.areaBoss.hp>0)?C.areaBoss:null;
   if(boss)dungeonRelocateEnemyFar(boss);
   if(C.enemy&&C.enemy!==boss&&C.enemy.hp>0)dungeonRelocateEnemyFar(C.enemy);
+  if(C.secondaryEnemy&&C.secondaryEnemy!==boss&&C.secondaryEnemy!==C.enemy&&C.secondaryEnemy.hp>0)dungeonRelocateEnemyFar(C.secondaryEnemy);
   jg([784,988,1175,1568]);
   if(boss){
    const tiles=Math.max(1,Math.round(Math.hypot(boss.x-dungeon.x,boss.y-dungeon.y)/16));
@@ -9465,7 +9561,26 @@ function negotiationOpeningLine(ctx,N){
 function ensureNegotiation(ctx){
  if(!ctx)return null;
  if(ctx.negotiation)return ctx.negotiation;
- const e=ctx.e,pers=monsterPersonalityOf(e);
+ const e=ctx.e;
+ if(e&&e._negotiationState){
+  const N=e._negotiationState;
+  ctx.negotiation=N;
+  ctx.attempts=N.attempts||0;
+  if(N.settledOutcome){
+   N.pendingOffer=null;N.finalDemand=false;
+   N.enemyLine='「また会ったにゃ。もう争うつもりはないにゃ」';
+  }else{
+   // 戦闘・逃走を挟んでも好感・敵意・要求・繰り返し回数はリセットしない。
+   N.turn=1;N.finalDemand=false;
+   if(N.demandSatisfied){N.demand=null;N.knownDemand=false}
+   N.ultimatum=N.hostility>=82;
+   negotiationDeriveMood(ctx,N.pendingOffer?'pleased':null);
+   N.enemyLine=negotiationOpeningLine(ctx,N);
+  }
+  negotiationSync(ctx);
+  return N;
+ }
+ const pers=monsterPersonalityOf(e);
  const boss=!!(e.areaBoss||e.boss||ctx.areaBoss),trap=ctx.source==='trap';
  const partyLv=Math.max(1,(S.rpg&&S.rpg.lv)||1),floor=(dungeon&&dungeon.floor)||1;
  const powerDiff=Math.max(-30,Math.min(30,(partyLv-floor)*2));
@@ -9501,10 +9616,12 @@ function ensureNegotiation(ctx){
   affinity,hostility,interest,respect,mood,demand,
   knownPersonality:false,knownDemand:!!demand,pendingOffer:null,
   counts:{},history:[],lastAction:null,ultimatum:false,finalDemand:false,
+  attempts:0,settledOutcome:null,demandSatisfied:false,
   enemyLine:'',leoLine:'ぼくが話すにゃ。みんなは見守ってて。'
  };
  N.enemyLine=negotiationOpeningLine(ctx,N);
  ctx.negotiation=N;
+ if(e){e._negotiationState=N;e._negotiationAttempted=true}
  ctx.affinity=Math.round(affinity/25);ctx.anger=hostility>=72?1:0;ctx.attempts=0;
  return N;
 }
@@ -9553,12 +9670,18 @@ function negotiationChoiceDefs(ctx){
  const N=ensureNegotiation(ctx),e=ctx.e,defs=[],seen=new Set();
  const add=(key,icon,label,desc)=>{if(seen.has(key))return;seen.add(key);defs.push({key,icon,label,desc})};
  const boss=!!(e.areaBoss||e.boss||ctx.areaBoss),dur=boss?15:10;
- if(N.pendingOffer==='join'){
+ if(N.settledOutcome){
+  add('acceptPass','🚪','そのまま通してもらう','前に和解・見逃しが済んだ相手だにゃ。お礼や仲間化の再交渉はできないにゃ。');
+  add('fight','⚔️','戦う','交渉済みの相手とも、戦うことはできるにゃ。');
+  add('escape','🏃','逃げる（'+dur+'秒ミニゲーム）','逃走ミニゲームで逃げ切るにゃ。失敗したら戦闘にゃ。');
+  return defs;
+ }
+ if(N.pendingOffer==='join'&&canRecruitMonster(e)){
   add('acceptJoin','🐾','仲間として迎える','相手から「一緒に行きたい」と言ってきたにゃ。');
   add('declineJoin','🤝','仲間には誘わず、和解する','同行は断って、友好的に別れるにゃ。');
  }else if(N.pendingOffer==='peace'){
   add('acceptPeace','🕊️','和解を受け入れる','戦わずに友好的に別れるにゃ。');
-  if(encounterRecruitable(e))add('invite','🐾','仲間にならないか誘う','和解の流れで、一緒に来ないか聞くにゃ。');
+  if(encounterRecruitable(e)&&canRecruitMonster(e))add('invite','🐾','仲間にならないか誘う','和解の流れで、一緒に来ないか聞くにゃ。');
   add('declinePeace','💬','もう少し話す','和解を急がず、交渉を続けるにゃ。');
  }else if(N.pendingOffer==='pass'){
   add('acceptPass','🚪','逃がしてもらう','相手が見逃してくれるにゃ。戦闘も逃走ミニゲームもなしだにゃ。');
@@ -9575,7 +9698,8 @@ function negotiationChoiceDefs(ctx){
  }
  if(N.mood==='friendly'||N.mood==='pleased'||N.affinity>=58){
   add('reconcile','🕊️','友好的に和解を申し出る','戦わずに別れる提案だにゃ。好感が高いほど受け入れられやすいにゃ。');
-  if(encounterRecruitable(e))add('invite','🐾','仲間にならないか誘う','好感と関心が高いと、一緒に来てくれるかもしれないにゃ。');
+  if(encounterRecruitable(e)&&canRecruitMonster(e))add('invite','🐾','仲間にならないか誘う','好感と関心が高いと、一緒に来てくれるかもしれないにゃ。');
+  else if(encounterRecruitable(e))add('pass','🚪','通してくれるよう頼む',monsterRecruitBlockReason(e)+'。仲間には誘えないけど、見逃してくれるかもしれないにゃ。');
   else add('pass','🚪','通してくれるよう頼む','ボスは仲間にならないけど、見逃してくれるかもしれないにゃ。');
  }
  if(N.mood==='hostile'||N.hostility>=58){
@@ -9612,15 +9736,23 @@ function encounterStopTimer(ctx){
 }
 function encounterFinish(ctx){if(!ctx)return;encounterStopTimer(ctx);ctx.done=true;if(dungeon&&dungeon._thinkCtx===ctx)dungeon._thinkCtx=null;if(typeof thinkingField!=='undefined'&&thinkingField&&thinkingField.ctx===ctx)thinkingField.phase='result'}
 function encounterStartBattle(ctx,msg){
- if(!ctx||ctx.done)return;encounterFinish(ctx);
+ if(!ctx||ctx.done)return;
+ if(ctx.negotiation&&!ctx._negotiationBattleMarked){
+  const N=ctx.negotiation;
+  N.pendingOffer=null;N.finalDemand=false;N.hostility=Math.min(100,N.hostility+15);
+  if(ctx.e)ctx.e._negotiationState=N;
+  negotiationSync(ctx);ctx._negotiationBattleMarked=true;
+ }
+ encounterFinish(ctx);
  if(msg){dungeonMsg=msg;say(msg,()=>{if(dungeon)ctx.begin()})}
  else ctx.begin();
 }
 function encounterLeave(ctx,lines,msg){
- if(!ctx||ctx.done)return;const e=ctx.e,boss=ctx.areaBoss;
+ if(!ctx||ctx.done)return;const e=ctx.e,boss=ctx.areaBoss,secondary=ctx.secondaryEnemy;
  encounterFinish(ctx);dungeon._escapeChoice=false;
  if(boss&&boss!==e&&boss.hp>0)dungeonRelocateEnemyFar(boss);
  if(e&&e.hp>0)dungeonRelocateEnemyFar(e);
+ if(secondary&&secondary!==e&&secondary!==boss&&secondary.hp>0)dungeonRelocateEnemyFar(secondary);
  dungeonMsg=msg||e.name+'は離れていった。';
  jg([784,988,1175]);
  say(lines);
@@ -9628,9 +9760,14 @@ function encounterLeave(ctx,lines,msg){
 function encounterJoin(ctx,lines){
  if(!ctx||ctx.done)return;const e=ctx.e,boss=ctx.areaBoss;
  const res=recruitMonster(e);
+ if(res.where==='full'){
+  encounterLeave(ctx,[...lines,'🏠 '+res.reason+'。友好的に別れるにゃ。'],e.name+'と友好的に別れた。');
+  return;
+ }
  encounterFinish(ctx);dungeon._escapeChoice=false;
  if(dungeon.enemies)dungeon.enemies=dungeon.enemies.filter(q=>q!==e);
  if(boss&&boss!==e&&boss.hp>0)dungeonRelocateEnemyFar(boss);
+ if(ctx.secondaryEnemy&&ctx.secondaryEnemy!==e&&ctx.secondaryEnemy!==boss&&ctx.secondaryEnemy.hp>0)dungeonRelocateEnemyFar(ctx.secondaryEnemy);
  dungeonMsg=e.name+'が仲間になった！';
  jg([659,784,988,1319]);
  const place=res.where==='party'
@@ -9640,11 +9777,14 @@ function encounterJoin(ctx,lines){
 }
 function encounterEscape(ctx,lines){
  if(!ctx||ctx.done)return;
- const run=()=>{if(dungeon&&!ctx.done){encounterFinish(ctx);startDungeonEscapeChase(ctx.e,ctx.areaBoss,ctx.source,ctx.begin)}};
+ const run=()=>{if(dungeon&&!ctx.done){encounterFinish(ctx);startDungeonEscapeChase(ctx.e,ctx.areaBoss,ctx.source,ctx.begin,ctx.secondaryEnemy)}};
  if(lines&&lines.length)say(lines,run);else run();
 }
 function negotiationPeaceReward(ctx,lines){
- const e=ctx.e,N=ensureNegotiation(ctx),roll=Math.random();
+ const e=ctx.e,N=ensureNegotiation(ctx);
+ if(e._negotiationPeaceRewardClaimed)return lines;
+ e._negotiationPeaceRewardClaimed=true;
+ const roll=Math.random();
  if(roll<.38){
   const gold=Math.max(30,Math.round((e.gold||50)*(.7+Math.random()*.9)));
   S.gold=(S.gold||0)+gold;
@@ -9661,7 +9801,20 @@ function negotiationPeaceReward(ctx,lines){
  return lines;
 }
 function negotiationOutcome(ctx,kind,lines){
- const e=ctx.e;
+ const e=ctx.e,N=ensureNegotiation(ctx);
+ if(kind==='join'&&!canRecruitMonster(e)){
+  const reason=monsterRecruitBlockReason(e);
+  return negotiationOutcome(ctx,'peace',[...lines,e.name+'「一緒に行きたかったけど……」','🏠 '+reason+'。友好的に別れるにゃ。']);
+ }
+ if(['join','peace','letgo','enemyFlee','indifferentLeave'].includes(kind)){
+  N.settledOutcome=kind;N.pendingOffer=null;N.finalDemand=false;
+  e._negotiationSettled=true;e._negotiationOutcome=kind;e._negotiationState=N;
+ }else if(kind==='battle'||kind==='escape'){
+  N.pendingOffer=null;N.finalDemand=false;
+  if(kind==='battle'){N.hostility=Math.min(100,N.hostility+15);ctx._negotiationBattleMarked=true}
+  e._negotiationState=N;
+  negotiationSync(ctx);
+ }
  if(kind==='join'){encounterJoin(ctx,lines);return true}
  if(kind==='peace'){
   encounterLeave(ctx,negotiationPeaceReward(ctx,lines.slice()),e.name+'と和解した。');
@@ -9723,7 +9876,7 @@ function negotiationNextTurn(ctx,lines){
 }
 function negotiationFinalDecision(ctx,lines){
  const N=ensureNegotiation(ctx),e=ctx.e;
- if(encounterRecruitable(e)&&N.affinity>=76&&N.interest>=42&&N.hostility<=42){
+ if(encounterRecruitable(e)&&canRecruitMonster(e)&&N.affinity>=76&&N.interest>=42&&N.hostility<=42){
   N.turn=N.maxTurns;N.pendingOffer='join';N.mood='pleased';N.enemyLine=negotiationEnemyResponse(ctx,'final');
   negotiationNextTurn(ctx,[...lines,e.name+N.enemyLine]);
   return;
@@ -9753,7 +9906,7 @@ function encounterNegotiationAction(ctx,action,gift){
  if(action==='gift'&&!gift){encounterGiftMenu(ctx);return}
  if(action==='acceptDemand'&&N.demand&&['fish','food','shiny'].includes(N.demand.type)){encounterGiftMenu(ctx);return}
  encounterStopTimer(ctx);
- ctx.attempts=(ctx.attempts||0)+1;
+ ctx.attempts=(ctx.attempts||0)+1;N.attempts=ctx.attempts;
  const repeat=N.counts[action]||0;
  N.counts[action]=repeat+1;N.lastAction=action;
  const repeatFactor=repeat===0?1:repeat===1?.55:.28;
@@ -9882,7 +10035,7 @@ function encounterNegotiationAction(ctx,action,gift){
  }else if(action==='invite'){
   leoLine='レオぽん「よかったら、一緒に旅しないかにゃ？」';
   const threshold=e.elite?88:e.rare?82:76;
-  if(encounterRecruitable(e)&&N.affinity>=threshold&&N.interest>=42&&N.hostility<=42&&Math.random()<.88)outcome='join';
+  if(encounterRecruitable(e)&&canRecruitMonster(e)&&N.affinity>=threshold&&N.interest>=42&&N.hostility<=42&&Math.random()<.88)outcome='join';
   else{
    add(3,4,7,0);
    if(!N.demand){N.demand=negotiationDemandFor(ctx);N.knownDemand=true}
@@ -9906,9 +10059,9 @@ function encounterNegotiationAction(ctx,action,gift){
  }
  N.affinity+=variance;negotiationSync(ctx);
  if(demandSatisfied){
-  const satisfied=N.demand;N.demand=null;N.knownDemand=false;N.finalDemand=false;
+  const satisfied=N.demand;N.demand=null;N.knownDemand=false;N.finalDemand=false;N.demandSatisfied=true;
   N.affinity+=5;N.hostility-=8;negotiationSync(ctx);
-  if(encounterRecruitable(e)&&N.affinity>=76&&N.interest>=40&&N.hostility<=42){
+  if(encounterRecruitable(e)&&canRecruitMonster(e)&&N.affinity>=76&&N.interest>=40&&N.hostility<=42){
    N.pendingOffer='join';
   }else if(N.affinity>=62&&N.hostility<=44){
    N.pendingOffer='peace';
@@ -9936,7 +10089,7 @@ function encounterNegotiationAction(ctx,action,gift){
   const chance=N.personality==='食いしん坊'?.34:N.personality==='ほめられ好き'?.27:.18;
   if(Math.random()<chance){N.demand=negotiationDemandFor(ctx);N.knownDemand=true}
  }
- if(!N.pendingOffer&&encounterRecruitable(e)&&N.affinity>=84&&N.interest>=46&&N.hostility<=38){
+ if(!N.pendingOffer&&encounterRecruitable(e)&&canRecruitMonster(e)&&N.affinity>=84&&N.interest>=46&&N.hostility<=38){
   N.pendingOffer='join';
  }else if(!N.pendingOffer&&N.affinity>=74&&N.hostility<=38&&Math.random()<.66){
   N.pendingOffer='peace';
@@ -9990,11 +10143,12 @@ function encounterGiftMenu(ctx){
  if(typeof thinkingField!=='undefined'&&thinkingField&&thinkingField.ctx===ctx&&typeof decorateThinkingGiftMenu==='function')decorateThinkingGiftMenu(ctx);
  else decorateMonsterMenu(ctx.e,'あげる物を選んでね。もどれば交渉に戻るにゃ。');
 }
-function dungeonEncounterChoice(e,areaBoss,source,begin,ctx){
+function dungeonEncounterChoice(e,areaBoss,source,begin,ctx,secondaryEnemy){
  if(!dungeon)return;
  dungeon._escapeChoice=true;
  ctx=ctx||{e,areaBoss,source,begin,remaining:ENCOUNTER_THINK_SECONDS,affinity:0,anger:0,attempts:0,done:false};
  ctx.e=e;ctx.areaBoss=areaBoss;ctx.source=source;ctx.begin=begin;
+ if(secondaryEnemy!==undefined)ctx.secondaryEnemy=secondaryEnemy;
  dungeon._thinkCtx=ctx;
  ensureNegotiation(ctx);
  const isBoss=!!(e.areaBoss||areaBoss),dur=isBoss?15:10;
@@ -10066,8 +10220,7 @@ function thinkingFieldActive(){
  return true;
 }
 function thinkingEnemyName(T){
- const e=T.e,boss=T.areaBoss;
- return (boss&&boss!==e&&boss.hp>0)?boss.name:e.name;
+ return T.e.name;
 }
 function decorateThinkingMenu(T){
  try{
@@ -10119,6 +10272,8 @@ function openThinkingPlanner(){
  const e=T.e,ctx=T.ctx,enemyName=thinkingEnemyName(T),N=ensureNegotiation(ctx),mood=negotiationMood(ctx);
  const isBoss=!!(e.areaBoss||T.areaBoss);
  let title=(isBoss?'👹 '+enemyName+' と鉢合わせた！':T.source==='trap'?'⚠️ '+e.name+' が飛び出してきた！':'⚠️ '+e.name+' と鉢合わせた！')
+  +(ctx.secondaryEnemy?'\n近くに'+ctx.secondaryEnemy.name+'もいるけど、交渉相手はエリアボス本人だにゃ。':'')
+  +(encounterRecruitable(e)&&monsterRecruitBlockReason(e)?'\n🏠 '+monsterRecruitBlockReason(e):'')
   +'\n'+enemyName+N.enemyLine
   +'\n🧠 シンキングタイム '+Math.min(N.turn,N.maxTurns)+'ターン目：あと '+Math.ceil(Math.max(0,ctx.remaining||THINKING_FIELD_SECONDS))+' 秒（0になると戦闘）'
   +'\n'+mood.icon+' 相手の様子：'+mood.label+(N.knownPersonality?'　性格：'+N.personality:'')
@@ -10296,19 +10451,21 @@ function drawThinkingField(){
 function startDungeonEncounter(e,opts){
  if(!dungeon||dungeon._intro||dungeon._escapeChoice||dungeon.battle||dungeon.turn||dungeon.shoot)return;
  const areaBoss=(dungeon.enemies||[]).find(q=>q.areaBoss&&q.hp>0)||null;
- const nearBoss=!!(areaBoss&&Math.hypot(areaBoss.x-e.x,areaBoss.y-e.y)<=150);
- const bossRef=nearBoss?areaBoss:null;
+ const nearBoss=!!(areaBoss&&e!==areaBoss&&Math.hypot(areaBoss.x-e.x,areaBoss.y-e.y)<=150);
+ const bossRef=(e.areaBoss||nearBoss)?areaBoss:null;
+ const target=nearBoss?areaBoss:e;
+ const secondaryEnemy=nearBoss?e:null;
  const isBoss=!!(e.areaBoss||nearBoss);
  const source=(opts&&opts.source)||(isBoss?'areaBoss':'normal');
- const canEscapeChoice=!e.gateBoss&&!(e.boss&&!e.areaBoss&&!nearBoss);
+ const canEscapeChoice=!target.gateBoss&&!(target.boss&&!target.areaBoss);
  const begin=()=>{if(!dungeon)return;dungeon._escapeChoice=false;
-  if(dungeon.combatStyle===6){startTurnBattle(e);return}
-  if(dungeon.combatStyle===5){startShootBattle(e);return}
+  if(dungeon.combatStyle===6){startTurnBattle(target);return}
+  if(dungeon.combatStyle===5){startShootBattle(target);return}
   if(dungeon.combatStyle===1)dqAuto=true;
-  startDQBattle(e);};
- const afterIntro=()=>{if(canEscapeChoice)dungeonEncounterChoice(e,bossRef,source,begin);else begin()};
+  startDQBattle(target);};
+ const afterIntro=()=>{if(canEscapeChoice)dungeonEncounterChoice(target,bossRef,source,begin,null,secondaryEnemy);else begin()};
  if(e.areaBoss)showEncounterIntro('やばいぞ！エリアボスと遭遇してしまった',e.name+' が あらわれた！',true,afterIntro);
- else if(isBoss)showEncounterIntro('やばいぞ！エリアボスと遭遇してしまった','エリアボスの気配が近い…！',true,afterIntro);
+ else if(isBoss)showEncounterIntro('やばいぞ！エリアボスと遭遇してしまった',areaBoss.name+' が あらわれた！（交渉相手はエリアボス本人だにゃ）',true,afterIntro);
  else showEncounterIntro('敵に遭遇した！！！',e.name+' が あらわれた！',false,afterIntro);
 }
 function fieldStyleName(){return S.fieldBattleStyle==='turn'?'ターン制':'シューティング'}
@@ -12628,7 +12785,7 @@ const TUT=[['いどうと カメラ',['画面を スワイプすると レオぽ
 ['せんとう (れんけい)',['戦闘は ターン制と シューティングの 2つにゃ。こうげきが 当たるたび コンボが たまって ダメージが 上がるにゃ。','コンボ6以上で「連携：トリプルにゃんこラッシュ」が 使えるにゃ！ 3匹で 敵全体を 一斉こうげきにゃ。','必殺ゲージは 戦うほど 溜まって、MAXで「🌟 にゃんこ大連携」が 使えるにゃ。','ぼうぎょ中は ダメージ半減に 加えて、攻撃してきた 敵に 反撃するにゃ。','状態コンボ： 水で 濡れた 敵に 雷→感電、毒の 敵に 炎→引火爆発、眠った 敵に 特技→不意打ちにゃ。','賢い 敵は 弱った 味方を 狙ったり、回復役が 仲間を 癒したり、臆病な 敵は 逃げたりするにゃ。妖精・魔法使い・植物・小悪魔・鬼火・キノコ系の回復役は、弱った仲間を回復したり、倒れた仲間（ボス以外）を最大HPの35%で蘇らせることもあるにゃ。ただし回復は1体につき3回まで、蘇生は1体につき1回まで、回復役の回復は敵全体で6回・蘇生は2回までで、続けては使えないにゃ。ボスもHPが3分の2と3分の1を切った時に、1戦闘で最大2回だけ再生するにゃ（エリアボス8%・階層ボス7%・深淵ボス6%・超巨龍と原初竜神5%）。ターン制でもシューティングでも同じにゃ。回復役やボスを先に倒すのが大事にゃ。','シューティングは 広いフィールドで 避けて撃つ アクションにゃ。味方は 下の中央から、敵は 上から 向かってくるにゃ。照準を 回して 全方向に 撃てるにゃ（マウス・Q/E、スマホは左ドラッグで移動・右ドラッグで照準＋発射）。仲間は バラけて AIで 戦って、弾も避けるけど、撃っている間は動きが鈍くなって被弾しやすいにゃ。超巨龍は渦巻き・扇・輪の弾幕に加えて、大型のゆっくりした弾と、素早い棘状の弾も撃ってくるよ。HPが減るほど激しくなって、HPが4分の1以下になると棘弾の弾幕になって、大型弾も速くなるよ。敵の弾はどれも痛くて、防御が高くても弾の攻撃力の45%は必ず通るから油断できないにゃ。弾の威力は階層ボス＞エリアボス＞普通の敵の順に強いよ。普通の敵も種類ごとに、扇状弾・蛇行弾・高速連射弾・弧を描く弾・分裂弾・弱い追尾弾・跳ね返る弾・十字散弾を撃ってくるよ。階層ボスは扇状弾・隙間のある輪状弾・渦巻き弾、エリアボスは回転十字弾・蛇行扇状弾・分裂弾を順に使い分けて、HPが減るほど激しくなるにゃ。深淵ボス（110F〜）は蛇行双扇弾・分裂十字弾・弧描き挟撃弾・追尾蛇行弾、無限深淵の原初竜神は逆回転双渦弾・分裂輪弾・蛇行扇＋追尾・大型分裂弾という別格の弾道にゃ。取り巻きが多い時は、敵の基本弾とボスの特殊弾の間隔が少し空くけど、敵は速く動き回って弾も多めに撃ってくるから油断できないよ。スマホでは敵弾が少し遅く、発射間隔も少し空いて、威力も少しだけ低くなるよ。Cキーか Bメニューで 操作する猫を 替えられるにゃ。Bボタンで コマンドが 開いて 一時停止するにゃ。蘇生特技と 復活の実も シューティングで 使えて、倒れた仲間1人を 最大HPの半分で 蘇らせるにゃ。']],
 ['ぞくせい と じゃくてん',['敵も猫も 炎・水・雷・氷の 属性を 持つにゃ。弱点は 炎→氷→雷→水→炎 の順で つながっているにゃ (氷の敵には炎、水の敵には雷が弱点)。','弱点を つくと 1.5倍ダメージにゃ！ レオぽんは水、タマは炎、スズは氷、魔法使いの特技は雷にゃ。']],
 ['さかなアタック',['釣った魚は 戦闘で 投げて こうげき できるにゃ！ 大きい魚ほど 痛いにゃ。','90cm以上の 大物は「召喚」になって 敵全体こうげきにゃ。投げた魚は なくなるから 売るか投げるか 考えてにゃ。','魚図鑑に 登録した 種類が 増えるほど 戦闘ダメージが 上がる「釣りボーナス」も あるにゃ (最大+20%)。']],
-['モンスター',['モンスターは ダンジョンの中にいるにゃ。フィールドでは出ないから、釣りと探索に集中できるにゃ。','ダンジョンの中では魔法が封じられていて、「まほう」は使えないにゃ。でも「✨ とくぎ」は探索中も戦闘中も従来通り使えるよ。','深い階ほど強いモンスターが出るにゃ。各階には行商人もいて、深い階ほど良い武具を売るにゃ。','迷宮道具は迷宮道具屋で買えるにゃ。薬草70G、上級薬草270G、帰還の羽390G、転移の巻物330G、復活の実390G、魔力回復薬300G、特大魔力回復薬1,080G、テント1,350Gくらいにゃ。行商人から買うと2割増しになるよ。','階段で次の階へ進むとき、階と階の間に釣り堀（地底の釣り場）があることがあるにゃ。その時は「🎣 釣り堀に行く」か「このまま次の階へ進む」かを選べるよ。釣り堀に寄っても、釣り終わったら階段から次の階へ進めるにゃ。やめてこの階に残ることもできるよ。','普通の魔物は姿が見えないにゃ。歩いていて鉢合わせると「敵に遭遇した！！！」の後、シンキングタイム（考える時間）になるよ。ダンジョンの内装みたいな専用フィールドに移って、敵と向かい合ってレオぽんと仲間たちが並ぶけど、対話はレオぽんのみで仲間は見守るにゃ。交渉は最大6ターンのターン制で、1ターンごとに30秒考えられるよ。最初は「戦う／逃げる／干渉する／褒める／対話する／物をあげる」などから選ぶにゃ。相手も敵意・好意・無関心・交渉・アイテム要求などで返事をして、好感・敵意・関心や要求に応じて次ターンの選択肢が変わるよ。0秒になると戦闘にゃ。シンキングタイム中は専用BGM「maou_bgm_cyber29」が流れて、交渉が終わると元の曲に戻るにゃ。「逃げる」を選ぶと10秒の逃走ミニゲームで、逃げ切れば魔物は遠くへ離れるよ。','各階には赤いシンボルのエリアボスがいて、レオぽんの開始地点から通路をたどって一番遠い場所に出現するにゃ。その後はレオぽんが1歩動くごとにランダムに1歩動くよ。ミニマップの黄色い矢印が向いている方向にゃ。鉢合わせると同じ専用フィールドで、レオぽんだけがエリアボスとターン制交渉するよ。ボスは仲間にならないけど、和解したり、通してくれたり、遠くへ退いたりすることがあるにゃ。「逃げる」を選ぶと15秒の逃走ミニゲームで、逃げ切ればエリアボスは遠くへ離れるよ。奇襲やミミックなど罠で魔物に出くわした時も同じで、逃走は10秒にゃ。階段を守る階層ボスは、階段前で「戦う／今はやめておく」を選ぶ形のままにゃ。','交渉では、相手の性格（ほめられ好き・おしゃべり・食いしん坊・警戒心が強い・のんびり）に合った言葉や、要求に合う魚・食べ物・きらきらした物・お金を渡すと好感が上がるにゃ。相手が魚やアイテム、お金、面白い話、戦わない約束などを要求してくることもあって、応える・別の条件で交渉する・断るで次の展開が変わるよ。好感が高まると友好的に和解して戦闘を回避したり、相手から仲間になりたいと言ってきたり、逃がしてくれたりするにゃ。無関心な相手はそのまま去ることもあるし、敵意を上げすぎたり要求を断ったりすると戦闘になるよ。相手が逃げることもあるにゃ。ボスは仲間にはならないけど、和解や見逃しで去ってくれることがあるよ。','仲間になったモンスターは、猫の仲間とは別枠で最大6体まで半永久的に同行して、ターン制・コマンド・シューティングの戦闘に参加するにゃ。HPが減ったり倒れたりしたら、回復アイテム・回復／蘇生の特技・宿屋・キャンプで他の仲間と同じように回復・蘇生できるよ。経験値でレベルも上がるにゃ。同行枠が溢れた分は街の「🏠 モンスター収容所」に預けられて、そこで編成（入れ替え）や全回復・蘇生ができるにゃ。収容所はどの街のメニューにもあるよ。','ダンジョンのイベントは全部で300種類にゃ。光るイベントポイントも、歩いている時の出来事も、同じ階では同じイベントは一度だけしか起きないよ。泉・祠・迷子の子猫みたいな昔からのイベントは光るポイントで毎階少なくとも1つ出て、歩いている時の出来事でも半分くらいは昔からのものになるよ。イベントで受けるダメージは最大HPの15%までしか受けないにゃ。アイテムがもらえるイベントは深い階ほど良い品が出て、使えないコレクト小判は1割くらいだよ。泉・祠・水晶・迷子の子猫のほか、苔むした祭壇・歌う貝殻・眠る石猫・浮かぶ地図・青い炎のランプ・笑う仮面・星空キノコなど色々あるにゃ。地底の水たまりは岸の隣に実際の水辺があって、その場で釣りができるよ（釣りレベルやエサの条件は通常通り）。報酬も薬草ばかりじゃなく、毒消し草・ねこまんま・魔力草・聖水など色々出るにゃ。迷宮アイテムは使えるものが600種類あって、ボスを倒すと桜霞や星海みたいな珍しい品を落とすこともあるよ。ほかに、使う効果のないコレクトアイテムが150種類あるにゃ。魔物のドロップやイベントで集めて、もちもの画面で何種類集めたか確認できるよ。ドロップではまだ持っていない種類が出やすくなっているにゃ。換金アイテムは地下1階〜深淵200Fの全200階に各階2種で400種類あって、その階の魔物が落とすにゃ（通常約8%・希少種約18%・ボス約40%）。モンスター素材は全317種のモンスターごとに欠片・魔核・宝素材の3種で951種類あって、倒したモンスターが落とすよ（通常約20%・希少種約40%・ボス約50%）。換金アイテムと素材は町・ねこ宿・地下の万屋・行商人に売ってお金になるにゃ。遺物や種で攻撃力・防御力が永久に上がるアイテムは、攻撃・防御それぞれ合計+20までだよ。上限に達したらアイテムは減らないにゃ。歩いているだけでも落とし物・罠・魔力の風など色んな出来事が起きるにゃ。','地下99階を踏破すると深淵ダンジョン100F〜200Fが開くにゃ。110Fから10Fごとに凶悪なボスが待っていて、200Fには無限深淵の原初竜神がいるよ。','釣りレベル25で船から超深海に届くにゃ。120〜350mの太古の壮絶超巨龍が眠っていて、大きいほど凶悪化するよ。']],['ねこ銀行',['ねこ宿の 銀行では お金を 預けたり 引き出したり できるにゃ。持って歩くのが 不安なときに 使ってにゃ。','預金には 1日0.1%の利息が付くにゃ（利息が付くのは100万Gまで）。銀行を開いたときに まとめて入るにゃ。宿代は釣りレベルで上がるにゃ（Lv1で30G、Lv30で494G）。']],['戦闘方式',['戦闘は ターン制と シューティングの2方式にゃ。ダンジョン入り口で選べるにゃ。','ターン制では「1ターンオート」で全員こうげきを自動でくりかえせるにゃ。シューティングでは照準を回して全方向に撃ち、仲間はAIで戦うにゃ。CキーかBメニューで操作する猫を替えられて、Bボタンで特技・アイテム・逃げるのメニューも開くにゃ。単体攻撃の特技は全体には当たらず、使った猫の次のショットが特別弾になるにゃ（ねこパンチなら肉球が飛んでいくよ。連撃は複数の特別弾、毒・吸収・盗むも当たった敵1体だけに効くにゃ）。全体攻撃の特技は今まで通り敵全体に当たるにゃ。攻撃力アップの強化特技もシューティングで効くにゃ。通常弾・特別弾・全体特技ぜんぶダメージが上がるよ（効果は3〜4ターン分＝約30〜40秒。防御アップも被ダメージが減るにゃ）。']],['のりもの',['乗り物屋は 港町ミャオポートの 船大工ゴローのところにゃ。船・自転車・バイク・車・飛空艇が 買えるにゃ。速い乗り物ほど 高いにゃ (1G=1円)。最初の船（タライ船）は 魚を10種類釣ると ゴローが くれるにゃ。','船は ランクを 上げるほど 水の上で 速くなるにゃ。地上の乗り物は 買ったあと、フィールドで メニューの「○○に乗る」か Cキーで 乗り降りできるにゃ。複数持っていたら「乗り物を選んで乗る」で 選べるにゃ。降りると 徒歩で、仲間が 後ろに ついてくるにゃ。水陸両用車以外は 水には 入れないにゃ。']],['てきの とくちょう と 特殊こうげき',['敵には 種類ごとに 特殊こうげきが あるにゃ！ ドラゴンの「かえんブレス」は 全員こうげき、ロボットの「サンダービーム」は 大ダメージにゃ。','毒・目くらまし・眠りの 状態異常も あるにゃ。毒は 毎ターン HPが 減り、目くらましは 攻撃が 外れやすく、眠ると そのターンは 行動できないにゃ。','治すには 僧侶のキュアー、毒消し、目薬草、聖水が 効くにゃ。','グリフィンや騎士の 連続こうげき、ミミックの「まるのみ」(HP吸収)も 要注意にゃ。弱点属性で 早めに 倒すのが コツにゃ。','ブレスや 大技は、敵が 1ターン 溜めてから 放ってくるにゃ。頭の上に 予告が出たら、「ぼうぎょ」で 備えたり、先に 倒しきるのが 大事にゃ。✦マークは 次に 特殊こうげきが 来る 合図にゃ。','ボスは HPが 半分を 切ると 本気を 出して 攻撃が 強くなるにゃ。最終ボスは 残り 4分の1で さらに 凶暴化するにゃ。']],['時間帯と 天気の さかな',['魚には 活動する 時間帯が あるにゃ。朝（5〜10時）だけ／夜（18〜5時）だけ 出てくる 魚が いるにゃ。','天気も 大事にゃ。雨の 日だけ 出てくる 魚も いれば、「雨の 夜」にしか 出ない 特別な 魚も いるにゃ。','天気は 数時間ごとに 変わるにゃ。画面の 時計に 🌧 が ついていたら 雨にゃ。','どの 魚が いつ 出るかは、魚図鑑の「出現条件」に 書いてあるにゃ。寝る 時間を 工夫すると 狙いの 時間帯に 合わせやすいにゃ。']],['職業と転職・パーティ編成',['職業は全部で102種類にゃ。10系統がそれぞれ10段階で分岐が2つ。系統自体の変更もできるにゃ（そうりょ系から せんし系、みたいに）。転職は無料で、いつでもなかまたち画面からOKにゃ。新しい系統は第1段階の条件なし・Lv1から始めて、同じ系統の1つ前をLv20まで上げると次の段階に進めるにゃ。そうりょ系の召喚士とまほうつかい系の元素術士は第4段階の分岐で、そこからでも第5段階に進めるにゃ。','特技は職業Lv3/6/9/…/30で覚えるにゃ。初めての上位職はLv1からだけど、ステータスは下位職Lv20から大きくは落ちないにゃ。前に育てた職業に戻ると、その時のLvから再開できるにゃ。習得した特技と固有スキルはそのまま使えるにゃ。','職業ごとに、初めて転職で離れる時に攻撃・防御・すばやさ・かしこさ・運+5%。到達Lvが10/20/30/40/50だとMP初期値+2/+4/+6/+9/+12、HP+10/+20/+30/+45/+60のボーナスが付くにゃ。同じ職業を行き来しても重複しないにゃ。最高レベルは50にゃ。','レオぽんも転職できるにゃ。なかまたち画面から変更できるにゃ。','パーティはレオぽん＋5人まで。酒場の「パーティ編成」で控えの仲間と入れ替えできるにゃ。満員でも新しい仲間は控えに入るにゃ。','すばやさは行動順と回避、かしこさは特技と回復の威力、運は会心の一撃・獲得ゴールド・逃走成功率に影響するにゃ。','全体攻撃の特技は、基本は前列・中列・後列のどれか1列に当たるにゃ。その分1体あたりの威力は上がってるにゃ。後列の回復役を狙うのも手にゃ。転職の上位職（第2段階以上）は全員、前・中・後列すべてに当たる全列全体攻撃を1つ以上覚えるにゃ。特技の説明には攻撃力の何倍か、攻撃力・防御力が何倍に上がるかが書いてあるにゃ。']],['暦と季節・季節の魚',['この世界には 暦が あるにゃ。画面の 時計に 月日と 曜日、季節の 印が 出るにゃ。','季節は 春🌸 夏☀️ 秋🍁 冬❄️。冬は 雪が 降るにゃ。春は 花びら、秋は 紅葉が 舞うにゃ。','季節限定の 魚も いるにゃ。春は せせらぎ川の サクラヒメ、夏は 青の入り江の ヒマワリマンボウ、秋は 神秘の湖の モミジニシキ、冬は 月の池の コオリリュウにゃ（月の池は 夜だけ 釣れるにゃ）。','酒場の 客も 日によって 入れ替わるにゃ。季節の客が 来ていたら 話を聞くと いいことが あるにゃ。','日付は 夜中を 過ぎるか、寝て 起きると 進むにゃ。']],
+['モンスター',['モンスターは ダンジョンの中にいるにゃ。フィールドでは出ないから、釣りと探索に集中できるにゃ。','ダンジョンの中では魔法が封じられていて、「まほう」は使えないにゃ。でも「✨ とくぎ」は探索中も戦闘中も従来通り使えるよ。','深い階ほど強いモンスターが出るにゃ。各階には行商人もいて、深い階ほど良い武具を売るにゃ。','迷宮道具は迷宮道具屋で買えるにゃ。薬草70G、上級薬草270G、帰還の羽390G、転移の巻物330G、復活の実390G、魔力回復薬300G、特大魔力回復薬1,080G、テント1,350Gくらいにゃ。行商人から買うと2割増しになるよ。','階段で次の階へ進むとき、階と階の間に釣り堀（地底の釣り場）があることがあるにゃ。その時は「🎣 釣り堀に行く」か「このまま次の階へ進む」かを選べるよ。釣り堀に寄っても、釣り終わったら階段から次の階へ進めるにゃ。やめてこの階に残ることもできるよ。','普通の魔物は姿が見えないにゃ。歩いていて鉢合わせると「敵に遭遇した！！！」の後、シンキングタイム（考える時間）になるよ。ダンジョンの内装みたいな専用フィールドに移って、敵と向かい合ってレオぽんと仲間たちが並ぶけど、対話はレオぽんのみで仲間は見守るにゃ。交渉は最大6ターンのターン制で、1ターンごとに30秒考えられるよ。最初は「戦う／逃げる／干渉する／褒める／対話する／物をあげる」などから選ぶにゃ。相手も敵意・好意・無関心・交渉・アイテム要求などで返事をして、好感・敵意・関心や要求に応じて次ターンの選択肢が変わるよ。0秒になると戦闘にゃ。シンキングタイム中は専用BGM「maou_bgm_cyber29」が流れて、交渉が終わると元の曲に戻るにゃ。「逃げる」を選ぶと10秒の逃走ミニゲームで、逃げ切れば魔物は遠くへ離れるよ。','各階には赤いシンボルのエリアボスがいて、レオぽんの開始地点から通路をたどって一番遠い場所に出現するにゃ。その後はレオぽんが1歩動くごとにランダムに1歩動くよ。ミニマップの黄色い矢印が向いている方向にゃ。鉢合わせると同じ専用フィールドで、レオぽんだけがエリアボスとターン制交渉するよ。ボスは仲間にならないけど、和解したり、通してくれたり、遠くへ退いたりすることがあるにゃ。「逃げる」を選ぶと15秒の逃走ミニゲームで、逃げ切ればエリアボスは遠くへ離れるよ。奇襲やミミックなど罠で魔物に出くわした時も同じで、逃走は10秒にゃ。階段を守る階層ボスは、階段前で「戦う／今はやめておく」を選ぶ形のままにゃ。','交渉では、相手の性格（ほめられ好き・おしゃべり・食いしん坊・警戒心が強い・のんびり）に合った言葉や、要求に合う魚・食べ物・きらきらした物・お金を渡すと好感が上がるにゃ。相手が魚やアイテム、お金、面白い話、戦わない約束などを要求してくることもあって、応える・別の条件で交渉する・断るで次の展開が変わるよ。好感が高まると友好的に和解して戦闘を回避したり、相手から仲間になりたいと言ってきたり、逃がしてくれたりするにゃ。無関心な相手はそのまま去ることもあるし、敵意を上げすぎたり要求を断ったりすると戦闘になるよ。相手が逃げることもあるにゃ。ボスは仲間にはならないけど、和解や見逃しで去ってくれることがあるよ。通常の魔物の近くにエリアボスがいる時は、交渉相手はエリアボス本人になるにゃ。一度和解・見逃しが済んだ同じ個体とは、再び会ってもお礼や仲間化の交渉はできず、通してもらうか戦うか逃げるかになるよ。和解のお礼も同じ個体からは初回だけだにゃ。','仲間になったモンスターは、猫の仲間とは別枠で最大6体まで半永久的に同行して、ターン制・コマンド・シューティングの戦闘に参加するにゃ。HPが減ったり倒れたりしたら、回復アイテム・回復／蘇生の特技・宿屋・キャンプで他の仲間と同じように回復・蘇生できるよ。経験値でレベルも上がるにゃ。仲間モンスターの強さはレベルに応じた上限までで、強い敵を仲間にしても猫たちを圧倒するほどにはならないにゃ。同行枠が溢れた分は街の「🏠 モンスター収容所」に24体まで預けられて、そこで編成（入れ替え）や、料金を払って全回復・蘇生、自然に帰すことができるにゃ。同じ種類は同行・預かり合わせて3体までだよ。収容所はどの街のメニューにもあるよ。','ダンジョンのイベントは全部で300種類にゃ。光るイベントポイントも、歩いている時の出来事も、同じ階では同じイベントは一度だけしか起きないよ。泉・祠・迷子の子猫みたいな昔からのイベントは光るポイントで毎階少なくとも1つ出て、歩いている時の出来事でも半分くらいは昔からのものになるよ。イベントで受けるダメージは最大HPの15%までしか受けないにゃ。アイテムがもらえるイベントは深い階ほど良い品が出て、使えないコレクト小判は1割くらいだよ。泉・祠・水晶・迷子の子猫のほか、苔むした祭壇・歌う貝殻・眠る石猫・浮かぶ地図・青い炎のランプ・笑う仮面・星空キノコなど色々あるにゃ。地底の水たまりは岸の隣に実際の水辺があって、その場で釣りができるよ（釣りレベルやエサの条件は通常通り）。報酬も薬草ばかりじゃなく、毒消し草・ねこまんま・魔力草・聖水など色々出るにゃ。迷宮アイテムは使えるものが600種類あって、ボスを倒すと桜霞や星海みたいな珍しい品を落とすこともあるよ。ほかに、使う効果のないコレクトアイテムが150種類あるにゃ。魔物のドロップやイベントで集めて、もちもの画面で何種類集めたか確認できるよ。ドロップではまだ持っていない種類が出やすくなっているにゃ。換金アイテムは地下1階〜深淵200Fの全200階に各階2種で400種類あって、その階の魔物が落とすにゃ（通常約8%・希少種約18%・ボス約40%）。モンスター素材は全317種のモンスターごとに欠片・魔核・宝素材の3種で951種類あって、倒したモンスターが落とすよ（通常約20%・希少種約40%・ボス約50%）。換金アイテムと素材は町・ねこ宿・地下の万屋・行商人に売ってお金になるにゃ。遺物や種で攻撃力・防御力が永久に上がるアイテムは、攻撃・防御それぞれ合計+20までだよ。上限に達したらアイテムは減らないにゃ。歩いているだけでも落とし物・罠・魔力の風など色んな出来事が起きるにゃ。','地下99階を踏破すると深淵ダンジョン100F〜200Fが開くにゃ。110Fから10Fごとに凶悪なボスが待っていて、200Fには無限深淵の原初竜神がいるよ。','釣りレベル25で船から超深海に届くにゃ。120〜350mの太古の壮絶超巨龍が眠っていて、大きいほど凶悪化するよ。']],['ねこ銀行',['ねこ宿の 銀行では お金を 預けたり 引き出したり できるにゃ。持って歩くのが 不安なときに 使ってにゃ。','預金には 1日0.1%の利息が付くにゃ（利息が付くのは100万Gまで）。銀行を開いたときに まとめて入るにゃ。宿代は釣りレベルで上がるにゃ（Lv1で30G、Lv30で494G）。']],['戦闘方式',['戦闘は ターン制と シューティングの2方式にゃ。ダンジョン入り口で選べるにゃ。','ターン制では「1ターンオート」で全員こうげきを自動でくりかえせるにゃ。シューティングでは照準を回して全方向に撃ち、仲間はAIで戦うにゃ。CキーかBメニューで操作する猫を替えられて、Bボタンで特技・アイテム・逃げるのメニューも開くにゃ。単体攻撃の特技は全体には当たらず、使った猫の次のショットが特別弾になるにゃ（ねこパンチなら肉球が飛んでいくよ。連撃は複数の特別弾、毒・吸収・盗むも当たった敵1体だけに効くにゃ）。全体攻撃の特技は今まで通り敵全体に当たるにゃ。攻撃力アップの強化特技もシューティングで効くにゃ。通常弾・特別弾・全体特技ぜんぶダメージが上がるよ（効果は3〜4ターン分＝約30〜40秒。防御アップも被ダメージが減るにゃ）。']],['のりもの',['乗り物屋は 港町ミャオポートの 船大工ゴローのところにゃ。船・自転車・バイク・車・飛空艇が 買えるにゃ。速い乗り物ほど 高いにゃ (1G=1円)。最初の船（タライ船）は 魚を10種類釣ると ゴローが くれるにゃ。','船は ランクを 上げるほど 水の上で 速くなるにゃ。地上の乗り物は 買ったあと、フィールドで メニューの「○○に乗る」か Cキーで 乗り降りできるにゃ。複数持っていたら「乗り物を選んで乗る」で 選べるにゃ。降りると 徒歩で、仲間が 後ろに ついてくるにゃ。水陸両用車以外は 水には 入れないにゃ。']],['てきの とくちょう と 特殊こうげき',['敵には 種類ごとに 特殊こうげきが あるにゃ！ ドラゴンの「かえんブレス」は 全員こうげき、ロボットの「サンダービーム」は 大ダメージにゃ。','毒・目くらまし・眠りの 状態異常も あるにゃ。毒は 毎ターン HPが 減り、目くらましは 攻撃が 外れやすく、眠ると そのターンは 行動できないにゃ。','治すには 僧侶のキュアー、毒消し、目薬草、聖水が 効くにゃ。','グリフィンや騎士の 連続こうげき、ミミックの「まるのみ」(HP吸収)も 要注意にゃ。弱点属性で 早めに 倒すのが コツにゃ。','ブレスや 大技は、敵が 1ターン 溜めてから 放ってくるにゃ。頭の上に 予告が出たら、「ぼうぎょ」で 備えたり、先に 倒しきるのが 大事にゃ。✦マークは 次に 特殊こうげきが 来る 合図にゃ。','ボスは HPが 半分を 切ると 本気を 出して 攻撃が 強くなるにゃ。最終ボスは 残り 4分の1で さらに 凶暴化するにゃ。']],['時間帯と 天気の さかな',['魚には 活動する 時間帯が あるにゃ。朝（5〜10時）だけ／夜（18〜5時）だけ 出てくる 魚が いるにゃ。','天気も 大事にゃ。雨の 日だけ 出てくる 魚も いれば、「雨の 夜」にしか 出ない 特別な 魚も いるにゃ。','天気は 数時間ごとに 変わるにゃ。画面の 時計に 🌧 が ついていたら 雨にゃ。','どの 魚が いつ 出るかは、魚図鑑の「出現条件」に 書いてあるにゃ。寝る 時間を 工夫すると 狙いの 時間帯に 合わせやすいにゃ。']],['職業と転職・パーティ編成',['職業は全部で102種類にゃ。10系統がそれぞれ10段階で分岐が2つ。系統自体の変更もできるにゃ（そうりょ系から せんし系、みたいに）。転職は無料で、いつでもなかまたち画面からOKにゃ。新しい系統は第1段階の条件なし・Lv1から始めて、同じ系統の1つ前をLv20まで上げると次の段階に進めるにゃ。そうりょ系の召喚士とまほうつかい系の元素術士は第4段階の分岐で、そこからでも第5段階に進めるにゃ。','特技は職業Lv3/6/9/…/30で覚えるにゃ。初めての上位職はLv1からだけど、ステータスは下位職Lv20から大きくは落ちないにゃ。前に育てた職業に戻ると、その時のLvから再開できるにゃ。習得した特技と固有スキルはそのまま使えるにゃ。','職業ごとに、初めて転職で離れる時に攻撃・防御・すばやさ・かしこさ・運+5%。到達Lvが10/20/30/40/50だとMP初期値+2/+4/+6/+9/+12、HP+10/+20/+30/+45/+60のボーナスが付くにゃ。同じ職業を行き来しても重複しないにゃ。最高レベルは50にゃ。','レオぽんも転職できるにゃ。なかまたち画面から変更できるにゃ。','パーティはレオぽん＋5人まで。酒場の「パーティ編成」で控えの仲間と入れ替えできるにゃ。満員でも新しい仲間は控えに入るにゃ。','すばやさは行動順と回避、かしこさは特技と回復の威力、運は会心の一撃・獲得ゴールド・逃走成功率に影響するにゃ。','全体攻撃の特技は、基本は前列・中列・後列のどれか1列に当たるにゃ。その分1体あたりの威力は上がってるにゃ。後列の回復役を狙うのも手にゃ。転職の上位職（第2段階以上）は全員、前・中・後列すべてに当たる全列全体攻撃を1つ以上覚えるにゃ。特技の説明には攻撃力の何倍か、攻撃力・防御力が何倍に上がるかが書いてあるにゃ。']],['暦と季節・季節の魚',['この世界には 暦が あるにゃ。画面の 時計に 月日と 曜日、季節の 印が 出るにゃ。','季節は 春🌸 夏☀️ 秋🍁 冬❄️。冬は 雪が 降るにゃ。春は 花びら、秋は 紅葉が 舞うにゃ。','季節限定の 魚も いるにゃ。春は せせらぎ川の サクラヒメ、夏は 青の入り江の ヒマワリマンボウ、秋は 神秘の湖の モミジニシキ、冬は 月の池の コオリリュウにゃ（月の池は 夜だけ 釣れるにゃ）。','酒場の 客も 日によって 入れ替わるにゃ。季節の客が 来ていたら 話を聞くと いいことが あるにゃ。','日付は 夜中を 過ぎるか、寝て 起きると 進むにゃ。']],
 ['密猟危険度と漁業組合',['同じ釣り場で釣り続けると密猟危険度が上がるにゃ。高いほど食いつきは遅くなるけど、レア・ぬしは出やすくなるよ。100%になると監視員ねこに追われる逃走ミニゲームにゃ（20秒、網・犬・バリケードを避ける、ハート3つ）。','漁業組合（ねこ宿の支部・港町の本部）に加入すると、ランクが上がるほど危険度が上がりにくくなって、魚の売値も上がるにゃ。','遊漁券を買うと7日間、危険度が上がりにくく80で止まるにゃ（追われないよ）。季節ごとの禁漁区は🚫マークで、危険度3倍だけどレアが出やすいにゃ。','小さい魚は放流すると組合ポイントが貰えて危険度も下がるにゃ。放流募金と資源調査（1日1回）でもポイントが貯まるよ。']],
 ['町とゴン太の渡し船',['最初からファストトラベルはないにゃ。歩くか、船頭ゴン太の渡し船（有料）を使うにゃ。石碑を見つけて調べると行き先に追加されるけど、飛ぶには竜神の羽根（1枚100,000G）が1回に1枚要るにゃ。羽根はメニューの「🪶 竜神の羽根を使う」窓の中で買えるよ。各町の自分の小屋（町で値段が違う）に入ると室内画面になって、歩いて台所・生け簀・テーブル・ねこちぐら（寝る？はい／いいえ）・釣具の調整・復活ポイント設定を調べられるにゃ。ダンジョンでも迷宮メニューからその階を復活ポイントにできるよ（設定に10,000G、同じ階なら取り直しなし）。','港町ミャオポートは船大工ゴロー・武器屋・漁協本部・朝の競り市、雪国宿ユキノヤは防具とお守り、砂漠バザールは道具と骨董品、竜神の社は回復と旅の酒場（仲間の勧誘・入れ替え）にゃ。酒場の仲間候補やタマ・スズとは、レオぽんとの掛け合いで世間話ができて、お目当ての代物の出どころ・入手先も聞けるにゃ。仲間になった後も酒場の「仲間と世間話する」と「なかまたち」画面で世間話できるにゃ。NPCと話す時もレオぽんが返事をするにゃ。どの町でも魚を売ったり、釣具（エサ・糸・竿・リール）を買ったりできるよ。','ゴン太の行き先には「迷宮前（ダンジョン）」もあって、基本運賃は800Gにゃ。迷宮前にもゴン太がいるから、帰りも有料の渡し船に乗れるよ。朝夕の定期便は半額で、乗るほど顔なじみ割引（最大50%）にゃ。10回乗ると最東の小屋への特別便も出るよ。歩いて町に着くと旅の足跡ポイントが貰えるにゃ。']],
 ['海と船上バトル',['船で海に出ると漁師船と海賊船が近づいてくるにゃ。漁師は謝る／魚を3匹分ける／言い返す（船上バトル）、海賊はぶつかると船上バトルにゃ。勝つとお宝と密輸品が貰えるよ。砂漠バザールでの値段は勝った時の船の大きさで変わって、タライ1,000G・小型2,500G・クルーザー5,000G・ヨット8,500G・ジェット12,500Gにゃ。','船上バトルは船を動かして弾を避けながらAで撃つアクションにゃ。武器はBメニューの「武器切り替え」で選べるよ（スリングショットは最初から、機銃は釣りクルーザー以上、大砲は豪華ヨット以上。ヨット・ジェットでも機銃だけに切り替えられる）。','弾薬（石・機銃の弾・砲弾）は消耗品にゃ。ゴローの店で石×20が400G・機銃×100が1,200G・砲弾×5が1,500Gで補給して、無くなったらBメニューで別の武器に切り替えるか、白兵戦か逃げるにゃ。船体HPの修理もゴローだよ（ダメージ×30G）。','白兵戦は単体版『猫の白兵戦』そのままにゃ。攻めは針が金色ゾーンに来たら押して斬る、守りは縮む輪が金色の円に重なったら押して受け流すよ。気合MAXの次の斬撃は必殺・竜神斬り、焼き魚で回復もできるにゃ。敵は小型2人・中型4人・大型6人で、海上保安庁・海軍は船の規模によらず専用の精鋭6人が出てきて攻撃も強いよ。勝てば船上バトルも勝利、負けると船体-25で船に戻るよ。漂流物・渦潮・クジラの背中釣りも海の楽しみにゃ。','船でも水陸両用車アクアキャットでも、海に出ると漁師・海賊・海上保安庁・海軍がランダムに近づいてくるにゃ。海上保安庁と海軍は話しかけられて、5つの返答から選ぶよ（返答を選ぶまで閉じられないにゃ）。警戒度（密猟危険度と指名手配で決まる。左上のゲージはその実際の警戒度だよ）が50%以上で間違った反応をすると戦闘になるにゃ。正しい返答なら警戒度が下がって見逃してくれるよ。海軍は海上保安庁より強くて、敬礼・停船・身分提示・演習海域の迂回が正解にゃ。勝っても指名手配Lvが上がるけど上限はLv5で、補給品の報酬も海軍で最大11,000Gまでだよ。負けると逮捕・拿捕されて罰金＋魚没収、港で釈放にゃ。水辺ではメニューの「🌊 水辺」から釣りをする・泳ぐ・船に乗る・船の乗り換えができるにゃ。']],
